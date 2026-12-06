@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#112c3a">
+  <meta name="description" content="PPG-Bench 论文深读：可穿戴 PPG 基础模型，是否真的胜过简单基线？">
+  <title>PPG-Bench｜AI 论文雷达图文样刊</title>
+  <style>
+    :root { color-scheme: light; --ink:#16303a; --muted:#607681; --line:#dce7e5; --paper:#f7faf8; --teal:#087e76; --mint:#d9f2e9; --navy:#112c3a; --orange:#ed9d55; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:#e9f0ee; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.74; }
+    a { color:var(--teal); text-underline-offset:3px; }
+    .page { max-width:760px; min-height:100vh; margin:auto; background:#fff; box-shadow:0 10px 44px #1a3a3a16; }
+    .hero { position:relative; overflow:hidden; min-height:480px; color:#fff; background:linear-gradient(138deg,#102d3b 0%,#174c55 61%,#0b7876 100%); padding:38px 34px 32px; }
+    .hero::after { content:""; position:absolute; inset:auto -40px -140px auto; width:370px; height:370px; border-radius:50%; border:1px solid #ffffff26; box-shadow:0 0 0 40px #ffffff0a,0 0 0 95px #ffffff08; }
+    .topline { display:flex; justify-content:space-between; gap:12px; align-items:center; font-size:12px; letter-spacing:.08em; color:#d3e9e7; }
+    .topline .brand { font-weight:800; letter-spacing:.14em; }
+    .hero h1 { position:relative; z-index:1; margin:40px 0 16px; font-size:clamp(32px,8.5vw,56px); line-height:1.16; letter-spacing:-.04em; }
+    .hero .deck { position:relative; z-index:1; max-width:550px; font-size:18px; line-height:1.55; color:#dff8f0; margin:0 0 28px; }
+    .tags { display:flex; gap:7px; flex-wrap:wrap; position:relative; z-index:1; }
+    .tag { padding:5px 10px; border-radius:999px; background:#ffffff1c; color:#ecfffa; border:1px solid #ffffff35; font-size:12px; }
+    .hero-wave { display:block; width:100%; height:118px; margin-top:24px; opacity:.9; }
+    .meta { display:flex; gap:16px; flex-wrap:wrap; margin-top:10px; color:#cee8e5; font-size:12px; }
+    main { padding:32px 32px 76px; }
+    .lede { margin:0 0 26px; font-size:17px; font-weight:560; }
+    .reader-note { border-left:4px solid #1ca18f; background:#ecf7f2; padding:16px 18px; border-radius:0 12px 12px 0; color:#244d4c; }
+    section { margin-top:52px; }
+    .eyebrow { font-size:12px; font-weight:800; letter-spacing:.13em; color:var(--teal); text-transform:uppercase; }
+    h2 { margin:6px 0 13px; font-size:27px; line-height:1.3; letter-spacing:-.02em; }
+    h3 { font-size:18px; margin:26px 0 8px; }
+    p { margin:10px 0 15px; }
+    .soft { color:var(--muted); }
+    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:11px; margin:22px 0; }
+    .kpi { padding:18px 15px; border:1px solid var(--line); border-radius:16px; background:#fbfdfc; }
+    .kpi strong { display:block; font-size:29px; color:var(--teal); line-height:1.1; }
+    .kpi span { display:block; color:var(--muted); font-size:12px; margin-top:8px; line-height:1.4; }
+    figure { margin:23px 0 13px; }
+    .figbox { padding:22px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(180deg,#f7fbf9,#f3f8f6); }
+    figcaption { font-size:12px; color:var(--muted); line-height:1.55; margin:9px 4px 0; }
+    .flow { display:flex; align-items:stretch; gap:7px; }
+    .flow-step { flex:1; min-width:0; padding:12px 9px; border-radius:12px; background:#fff; border:1px solid #d8e8e5; text-align:center; }
+    .flow-step b { display:block; font-size:17px; color:#136e6b; }
+    .flow-step span { display:block; font-size:11px; color:var(--muted); margin-top:5px; line-height:1.3; }
+    .flow-arrow { align-self:center; color:#7fb3aa; font-size:22px; font-weight:800; }
+    .control-list { display:grid; gap:9px; margin:20px 0; }
+    .control { display:flex; align-items:center; gap:13px; padding:13px 15px; border-radius:13px; border:1px solid var(--line); }
+    .control .number { width:28px; height:28px; flex:none; display:grid; place-items:center; border-radius:50%; background:#ddf3ec; color:#0c776c; font-size:12px; font-weight:800; }
+    .control b { font-size:14px; }
+    .control small { display:block; color:var(--muted); font-size:12px; line-height:1.4; }
+    .big-result { display:grid; grid-template-columns:1fr 1fr; gap:11px; margin:18px 0; }
+    .result { border-radius:17px; padding:21px 19px; color:#fff; background:#133b46; }
+    .result.alt { background:#116a6b; }
+    .result .n { display:block; font-size:40px; line-height:1; font-weight:800; }
+    .result .denom { font-size:12px; color:#b9dbd9; margin-top:5px; }
+    .result p { font-size:13px; line-height:1.55; margin:13px 0 0; }
+    .barlabel { display:flex; justify-content:space-between; font-size:12px; color:#49646a; font-weight:700; margin-top:17px; }
+    .track { height:11px; border-radius:999px; background:#dce9e6; overflow:hidden; margin-top:6px; }
+    .track i { display:block; height:100%; border-radius:999px; background:#0c8077; }
+    .track.orange i { background:#e6a062; }
+    .caution { border-radius:13px; padding:13px 15px; background:#fff6ea; border:1px solid #f3d8b3; color:#74512f; font-size:13px; }
+    .task-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:20px 0; }
+    .task { border:1px solid var(--line); border-radius:13px; padding:13px 12px; background:#fff; }
+    .task .kind { display:block; font-size:11px; color:var(--teal); font-weight:800; }
+    .task strong { display:block; font-size:15px; line-height:1.3; margin:7px 0; }
+    .task small { display:block; color:var(--muted); font-size:11px; line-height:1.45; }
+    .split { padding:20px; border:1px solid var(--line); border-radius:17px; background:#f7faf9; }
+    .split-row { display:flex; align-items:center; gap:9px; margin:7px 0; }
+    .split-row b { width:55px; font-size:12px; color:#446269; }
+    .person { display:grid; place-items:center; width:34px; height:34px; flex:none; border-radius:50%; font-size:10px; font-weight:800; color:#fff; background:#328f85; }
+    .person.test { background:#db8b52; }
+    .split-row .desc { font-size:12px; color:var(--muted); margin-left:5px; }
+    .arrow-down { color:#9ab9b1; text-align:center; font-size:19px; line-height:1.2; }
+    .windows { display:flex; gap:5px; margin-left:66px; }
+    .window { width:25px; height:12px; border-radius:4px; background:#75bdb1; }
+    .window.test { background:#e7b184; }
+    blockquote { margin:18px 0; padding:18px 20px; background:#f5f9f8; border-left:4px solid #2c9c8b; border-radius:0 12px 12px 0; font-size:15px; }
+    blockquote small { display:block; color:var(--muted); font-size:11px; margin-top:8px; }
+    .check { display:grid; gap:9px; margin:18px 0; }
+    .check-item { display:flex; gap:11px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; }
+    .check-item .tick { color:#0f9284; font-weight:900; }
+    .check-item span { font-size:14px; }
+    .verdict { margin-top:34px; padding:23px; border-radius:18px; color:#fff; background:linear-gradient(130deg,#153a44,#137c73); }
+    .verdict h2 { color:#fff; margin:0 0 10px; font-size:23px; }
+    .verdict p { margin:0; color:#e9faf5; }
+    .source { border-top:1px solid var(--line); padding-top:22px; margin-top:36px; font-size:12px; color:var(--muted); }
+    .source a { overflow-wrap:anywhere; }
+    .source p { margin:6px 0; }
+    .footer { padding:22px 32px 40px; background:#f2f7f5; color:#658087; font-size:11px; }
+    @media(max-width:600px){ .hero{padding:27px 23px 25px;min-height:445px}.hero h1{margin-top:39px}.hero .deck{font-size:17px}main{padding:27px 21px 65px}.grid3,.task-cards{grid-template-columns:1fr 1fr}.grid3 .kpi:last-child,.task-cards .task:last-child{grid-column:1/-1}.flow{flex-direction:column}.flow-arrow{transform:rotate(90deg);line-height:14px}.flow-step{padding:10px}.big-result{grid-template-columns:1fr 1fr}.result{padding:17px 13px}.result .n{font-size:34px}.result p{font-size:12px}h2{font-size:24px}section{margin-top:44px} }
+    @media(max-width:360px){.big-result{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.grid3 .kpi:last-child{grid-column:auto}.task-cards{grid-template-columns:1fr}.task-cards .task:last-child{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header class="hero">
+      <div class="topline"><span class="brand">AI 论文雷达 · 深读样刊</span><span>2026 / 12 / 07</span></div>
+      <h1>PPG 基础模型<br>真的更强吗？</h1>
+      <p class="deck">一篇基准研究给出了意外的答案：在多数评测组合里，专用大模型没能同时超过简单的生理特征和通用时序模型。</p>
+      <div class="tags"><span class="tag">可穿戴 · PPG</span><span class="tag">基础模型评测</span><span class="tag">推荐精读</span></div>
+      <svg class="hero-wave" viewBox="0 0 700 120" role="img" aria-label="原创 PPG 波形示意图" preserveAspectRatio="none">
+        <defs><pattern id="grid" width="35" height="30" patternUnits="userSpaceOnUse"><path d="M 35 0 L 0 0 0 30" fill="none" stroke="#a9ded8" stroke-opacity=".12"/></pattern></defs>
+        <rect width="700" height="120" fill="url(#grid)"/>
+        <path d="M0 81 C30 83 45 80 55 78 C66 73 72 25 84 15 C91 9 103 58 115 78 C127 87 144 78 153 67 C162 61 175 74 188 80 C218 84 239 81 251 78 C265 72 269 26 282 18 C292 11 306 60 318 78 C327 85 343 78 353 67 C362 62 376 75 388 80 C419 84 441 81 452 78 C466 73 474 24 486 15 C495 11 507 57 519 78 C530 86 545 79 555 67 C567 63 578 76 592 80 C630 84 670 81 700 81" fill="none" stroke="#81e2cd" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <div class="meta"><span>论文：PPG-Bench</span><span>arXiv v2 · 2026-11-26</span><span>阅读约 6 分钟</span></div>
+    </header>
+
+    <main>
+      <p class="lede">如果你正在训练 PPG 表征模型，这篇论文最有价值的不是“哪一个模型第一”，而是它展示了一个更公平的比较方法：固定任务定义，按受试者划分数据，并把简单基线放到同一张表上。</p>
+      <div class="reader-note"><strong>先看结论：</strong>值得精读「评测协议、基线设计、受试者级聚合」三个部分。模型在某些任务有亮点，但现在还不能据此宣称 PPG 基础模型普遍优于轻量方法。</div>
+
+      <section id="question">
+        <div class="eyebrow">01 · 为什么要做这项研究</div>
+        <h2>过去的“模型更好”，可能只是评测方法不同</h2>
+        <p>作者指出，现有 PPG 基础模型常在不同数据集、预处理流程、下游分类器和调参预算上各自报告成绩。这样的数字很难横向比较，更无法回答一个实际问题：<strong>复杂的预训练表征，究竟比脉率变异性等现成特征多带来了多少价值？</strong></p>
+        <div class="grid3">
+          <div class="kpi"><strong>5</strong><span>个公开 PPG 基础模型</span></div>
+          <div class="kpi"><strong>9</strong><span>个开放数据集</span></div>
+          <div class="kpi"><strong>26</strong><span>项任务，含 17 项主要任务</span></div>
+        </div>
+        <p class="soft">任务涵盖心血管估计、活动、情绪、睡眠、筛查和身份识别。作者保留了一些科学意义需谨慎解释的任务，例如年龄和 BMI 预测，同时明确讨论了标签定义的问题。</p>
+      </section>
+
+      <section id="method">
+        <div class="eyebrow">02 · 方法图解</div>
+        <h2>同一赛道，四种下游适配能力</h2>
+        <p>基准不是只做一个线性探针，而是逐步增加下游模型的自由度。这样能区分“表征本身就有信息”和“需要复杂分类器或微调才能挖出来”。</p>
+        <figure>
+          <div class="figbox">
+            <div class="flow" aria-label="四种评测方式示意图">
+              <div class="flow-step"><b>① 线性探针</b><span>冻结编码器<br>测试信息是否直接可读</span></div><div class="flow-arrow">›</div>
+              <div class="flow-step"><b>② 随机森林</b><span>冻结编码器<br>加入非线性决策边界</span></div><div class="flow-arrow">›</div>
+              <div class="flow-step"><b>③ 冻结 MLP</b><span>冻结编码器<br>学习非线性映射</span></div><div class="flow-arrow">›</div>
+              <div class="flow-step"><b>④ 端到端微调</b><span>编码器也更新<br>看能否适配目标任务</span></div>
+            </div>
+          </div>
+          <figcaption>图 1｜依据论文方法绘制的原创示意图。箭头表示下游适配能力增加，并非性能必然增加。</figcaption>
+        </figure>
+        <h3>真正关键的是三类对照</h3>
+        <div class="control-list">
+          <div class="control"><span class="number">1</span><div><b>随机／常数预测</b><small>先确认任务比“无信息预测”有意义。</small></div></div>
+          <div class="control"><span class="number">2</span><div><b>PRV 生理特征</b><small>检验预训练表征能否超过脉率与搏间变异等简单特征。</small></div></div>
+          <div class="control"><span class="number">3</span><div><b>MOMENT 通用时序模型</b><small>检验专门的 PPG 预训练是否显示额外价值。</small></div></div>
+        </div>
+        <blockquote>方法段落意译：评测基础模型时，除了比较不同模型，也应问它是否真的超过简单、易解释的生理特征和通用时序表征。<small>依据论文第 4 节 Controls 整理；为中文意译，非逐字引文。</small></blockquote>
+      </section>
+
+      <section id="results">
+        <div class="eyebrow">03 · 结果拆解</div>
+        <h2>两个数字，揭示“通用表征”还不稳</h2>
+        <div class="big-result">
+          <div class="result"><span class="n">57 / 68</span><span class="denom">83.8% 的任务 × 适配方式</span><p>没有 PPG 专用基础模型同时胜过 PRV 和 MOMENT 两个对照。</p></div>
+          <div class="result alt"><span class="n">24 / 68</span><span class="denom">35.3% 的任务 × 适配方式</span><p>没有模型对随机／常数基线表现出有意义的优势。</p></div>
+        </div>
+        <figure>
+          <div class="figbox">
+            <div class="barlabel"><span>未同时胜过两个强对照</span><span>83.8%</span></div><div class="track"><i style="width:83.8%"></i></div>
+            <div class="barlabel"><span>未明显胜过无信息基线</span><span>35.3%</span></div><div class="track orange"><i style="width:35.3%"></i></div>
+          </div>
+          <figcaption>图 2｜依据论文第 5 节汇总重绘。两组统计可重叠，不能相加；68 是 17 项主要任务 × 4 种适配方式。</figcaption>
+        </figure>
+        <div class="caution"><strong>别误读：</strong>这不是说“所有模型都没用”。结论只针对这篇论文纳入的公开模型、数据和实验协议，也不能单凭此结果推断“PPG 专用预训练本身无效”。</div>
+        <h3>具体任务的成绩差异很大</h3>
+        <div class="task-cards">
+          <div class="task"><span class="kind">心率估计 · Dalia</span><strong>AnyPPG 有优势</strong><small>线性探针 MAE 7.39；MOMENT 为 8.24，数值越低越好。</small></div>
+          <div class="task"><span class="kind">身份识别 · RealWorldPPG</span><strong>模型表现突出</strong><small>PulsePPG 平衡准确率 0.909；MOMENT 为 0.904。</small></div>
+          <div class="task"><span class="kind">睡眠分期 · DREAMT</span><strong>优势有限</strong><small>线性探针最佳平衡准确率 0.250；随机基线 0.200。</small></div>
+        </div>
+        <blockquote>结果段落意译：当线性探针已经能从表征中读出有效信息时，更灵活的下游模型常有帮助；若起点接近无信息基线，增加模型容量反而可能放大过拟合。<small>依据论文第 5 节 Evaluation methods 整理。</small></blockquote>
+      </section>
+
+      <section id="design">
+        <div class="eyebrow">04 · 对可穿戴研究最有用的一点</div>
+        <h2>按“人”划分，而不是把信号窗随机打散</h2>
+        <p>同一人的多个 PPG 窗口高度相关。若训练集和测试集都出现这个人的窗口，模型可能学到个人或设备特征，离“对新用户有效”还有距离。作者使用受试者独立的五折外层交叉验证；对糖尿病等受试者级标签，先汇总同一人的窗口预测，再评价这个人的结果。</p>
+        <figure>
+          <div class="split" aria-label="按受试者划分和汇总预测的原创示意图">
+            <div class="split-row"><b>训练人群</b><span class="person">A</span><span class="person">B</span><span class="person">C</span><span class="desc">这些人的窗口只用于训练</span></div>
+            <div class="split-row"><b>测试人群</b><span class="person test">D</span><span class="person test">E</span><span class="desc">测试人群完全独立</span></div>
+            <div class="arrow-down">↓ 每人的多个 PPG 窗口</div>
+            <div class="windows"><span class="window test"></span><span class="window test"></span><span class="window test"></span><span class="window test"></span><span class="window test"></span></div>
+            <div class="arrow-down">↓ 汇总为一人一个预测，再计算指标</div>
+          </div>
+          <figcaption>图 3｜原创评测流程示意图；A–E 为说明用的虚构受试者，不是论文真实样本。</figcaption>
+        </figure>
+        <p>对腕部 PPG 的疾病筛查、长期风险、睡眠表型等任务，这个评测单位尤其重要。论文还指出：提高分类头容量并不能可靠地挽救无效表征，所以先做线性探针和简单特征对照，往往更省实验资源。</p>
+      </section>
+
+      <section id="action">
+        <div class="eyebrow">05 · 读完后怎么用</div>
+        <h2>把这篇论文变成你的实验清单</h2>
+        <div class="check">
+          <div class="check-item"><span class="tick">✓</span><span>先定任务标签的粒度：是每个窗口、每晚，还是每位受试者？</span></div>
+          <div class="check-item"><span class="tick">✓</span><span>做受试者独立划分；跨设备研究再加设备或采集场景的外部验证。</span></div>
+          <div class="check-item"><span class="tick">✓</span><span>同一任务同时报告无信息基线、PRV 特征、通用时序模型和你的模型。</span></div>
+          <div class="check-item"><span class="tick">✓</span><span>比较线性探针与微调；如果线性探针已经接近随机水平，先查标签、数据和表征。</span></div>
+          <div class="check-item"><span class="tick">✓</span><span>报告置信区间、预处理和调参预算；避免因实验设置不同误判模型优劣。</span></div>
+        </div>
+        <div class="verdict"><h2>我的阅读建议：值得下载精读</h2><p>优先看第 3–5 节和表 1／表 2。若你正在做腕部 PPG 表征学习，这篇论文对“怎样证明自己的方法真的有增益”比对“该用哪一个网络结构”更有帮助。</p></div>
+      </section>
+
+      <div class="source">
+        <strong>来源与说明</strong>
+        <p>原文：Kulkarni 等，<em>PPG-Bench: A Unified Benchmark for PPG Foundation Models</em>，arXiv:2610.13435v2，2026-11-26。<a href="https://arxiv.org/html/2610.13435v2" target="_blank" rel="noopener">查看论文 HTML 正文</a> · <a href="https://arxiv.org/pdf/2610.13435" target="_blank" rel="noopener">下载 PDF</a> · <a href="https://github.com/mannas-ai/ppg-bench" target="_blank" rel="noopener">代码</a></p>
+        <p>图 1–3 为依据论文信息绘制的原创解释图，不是论文原图。译读采用中文意译，研究建议是对论文结果的应用推断。此文是推送样刊，用于展示未来的阅读体验。</p>
+      </div>
+    </main>
+    <footer class="footer">AI 论文雷达 · 为生理信号与可穿戴算法研究整理</footer>
+  </article>
+</body>
+</html>
