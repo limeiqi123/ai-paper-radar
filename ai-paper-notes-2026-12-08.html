@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="从 HERON、Deep PPG 和 Audio-MAE 读多传感器融合、腕部心率基线与遮挡预训练。2026 年 12 月 8 日，3 篇精读、5 篇扫读。">
+<title>多一条信号，怎样才真的有用？｜AI 论文手记</title>
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>多一条信号，怎样才真的有用？</h1>
+<p class="dek">从光学脉搏重建 ECG，再回看腕表心率基线和音频遮挡预训练。</p>
+<div class="byline"><time datetime="2026-12-08">2026 年 12 月 8 日</time><span>3 篇精读 · 5 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期八篇</h2><ol><li><a href="#heron">HERON｜加速度跟着时间走，皮温走另一条路</a></li><li><a href="#deep-ppg">Deep PPG｜腕表端的好基线，先把算量算清</a></li><li><a href="#audio-mae">Audio-MAE｜该遮什么，取决于想让模型学会什么</a></li><li><a href="#trace">TRACE｜旧 ECG 留不下来，新标签怎么加？</a></li><li><a href="#phone">手机摄像头 PPG｜同一模型覆盖多个健康结局</a></li><li><a href="#sleepxa">SleepXA｜把 EEG 和 ECG 的现成编码器拼起来</a></li><li><a href="#ecg-fm">ECG-FM｜少标签 ECG 实验的开放起点</a></li><li><a href="#belief">BeliefPPG｜输出心率，也输出有多不确定</a></li></ol></nav>
+<main id="main" class="article"><p class="lead">腕表同时拿到了光学脉搏、加速度和皮温，怎么知道多出来的通道真的帮了忙？这期从一篇新预印本开始，搭配两篇值得补读的论文。三篇可以放在一张实验计划里：选一套简单心率基线，再决定怎样合并传感器、怎样用无标签数据做预训练。</p>
+<h2 id="reading">精读 3 篇</h2>
+
+<section id="heron">
+<h3>01　HERON｜加速度跟着时间走，皮温走另一条路</h3>
+<p class="meta">可穿戴 · 生成式建模 ｜ 2026 年 arXiv 预印本，11 月 30 日提交 v1 ｜ Koyama、Suzuki、Nagashima</p>
+<p>同一条腕部 PPG 里，摆臂会让波形瞬间变样，皮温却更像一段时间里的背景。HERON 用条件流匹配从噪声生成单导联 ECG。模型把 PPG 和同步加速度送入时序分支，把窗口平均温度送入全局调制分支，用可用性位标记传感器缺失。</p>
+<p class="sidenote"><strong>译读 · §3.2 与图 1（节译）</strong><br>加速度有逐时刻的信息，温度主要反映窗口整体状态。将二者分别送入时序条件和全局条件，可在缺少辅助信号时继续使用同一个模型。</p>
+<figure class="figure"><a href="assets/2026-12-08/heron.png" aria-label="打开大图"><img src="assets/2026-12-08/heron.png" alt="HERON 双路条件示意以及四个数据集的心率 MAE 对照" loading="lazy"></a><figcaption>方法示意据 §3.2 自绘。结果据原文表 1 重绘，使用同一受试者划分下重新训练的 PENGUIN 作对照。MAE 越低越好，单位 bpm。</figcaption></figure>
+<p><strong>先看表 3。</strong> PPG-DaLiA 上，相同输入全部在入口拼接时 MAE 为 16.39 bpm，分两路后是 10.07 bpm。在 PTT-PPG，表 4 里同一模型只给 PPG 反而得到 3.75 bpm，低于通道齐全时的 4.34 bpm。辅助信息的收益随数据集和输入方式变化。</p>
+<p><strong>边界。</strong> 该文每个数据集只报告一次划分和随机种子，PPG-DaLiA 仅一位测试受试者。R 峰按 50 ms 容差匹配，在该数据集上 HERON 的 F1 只有 0.153。心率误差衡量节律估计的一部分，生成波形的临床形态与诊断用途需要独立验证。</p>
+<p><strong>在自己的数据上试。</strong> 固定训练种子和跨人、留设备测试，做三组：PPG 单路、PPG＋加速度入口拼接、加速度＋皮温分路。分别在通道齐全、缺皮温、加速度错位时测 MAE 与 R 峰 F1；有 ECG 参考时另验形态，检查收益是否只来自估计平均心率。</p>
+<p class="sources">Shuitsu Koyama et al. <a href="https://arxiv.org/html/2612.00225v1">原文 HTML</a> · <a href="https://arxiv.org/pdf/2612.00225">PDF（图 1、表 1–4）</a></p>
+</section>
+
+<section id="deep-ppg">
+<h3>02　Deep PPG｜腕表端的好基线，先把算量算清</h3>
+<p class="meta">经典补读 · 心率 ｜ Sensors，2019 年 7 月 12 日正式发表 ｜ Reiss 等</p>
+<p>拿到一个新 PPG 模型时，先问它击败的是哪一种基线。Deep PPG 给出了一套可复现的起点：用 8 秒窗、2 秒步长切同步的腕部 PPG 和三轴加速度，对四路分别做 FFT，保留 0–4 Hz，归一化后交给 CNN 估计心率。PPG-DaLiA 采集 15 人的日常活动，胸部 ECG 给出参考。</p>
+<p class="sidenote"><strong>译读 · §3.2（节译）</strong><br>日常佩戴时没有参考心率供算法按个人或单次佩戴调参。留一会话评估把被留出的会话当作测试数据，参数只在其余会话上拟合。</p>
+<figure class="figure"><a href="assets/2026-12-08/deep-ppg.png" aria-label="打开大图"><img src="assets/2026-12-08/deep-ppg.png" alt="Deep PPG 预处理流程和三种基线在 PPG-DaLiA 与 WESAD 的心率误差" loading="lazy"></a><figcaption>流程据 §4 自绘。原文表 12 的 MAE 重绘，CNN 集成模型约 6000 万参数，小 CNN 约 2.6 万参数。</figcaption></figure>
+<p><strong>最值得保存的是表 12。</strong> 在 PPG-DaLiA，SpaMaPlus 为 11.06 bpm，小 CNN 为 9.99 bpm，集成 CNN 为 7.65 bpm。移到 WESAD 三者分别为 9.45、8.20、7.47 bpm。这是留一会话评估，且分别在各自数据集上训练与测试。原文 §4.2 的 IEEE_Test 另有反例：集成 CNN 16.51 bpm，SpaMaPlus 12.31 bpm，先别把集成的收益预设到所有活动。</p>
+<p><strong>在自己的数据上试。</strong> 建一个 8 秒频谱 CNN 和一个同等算量的时域 CNN，两条线都保留 PPG-only 与 PPG＋ACC 版本。按受试者和设备留出，分别报静坐、走路、快速动作的 MAE、有效覆盖率和实际端侧耗时。与开篇 HERON 同用 DaLiA 也要各看各的划分和输出目标，两个 MAE 不能直接排序。</p>
+<p class="sources">Attila Reiss et al. <a href="https://doi.org/10.3390/s19143079">期刊原文</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6679242/">全文（§3.2、§4、表 12）</a> · <a href="https://archive.ics.uci.edu/dataset/495/ppg%2Bdalia">PPG-DaLiA 数据</a></p>
+</section>
+
+<section id="audio-mae">
+<h3>03　Audio-MAE｜该遮什么，取决于想让模型学会什么</h3>
+<p class="meta">跨领域方法 · 音频自监督 ｜ NeurIPS 2022 正式发表，2022 年 7 月 13 日预印本初版，2023 年 1 月 12 日修订 ｜ Huang 等</p>
+<p>如果手里有一批没人标的整夜 EEG，很自然会想到遮挡重建。Audio-MAE 把音频转为 log-Mel 频谱，再切成小块。预训练随机遮掉 80%，编码器只处理可见块。解码器放回遮挡标记，在时间和频率局部窗口内重建，用被遮掉区域的均方误差训练；下游丢掉解码器，使用较低比例的结构化遮挡微调。</p>
+<p class="sidenote"><strong>译读 · §4.4、图 4（节译）</strong><br>音频预训练中，遮住较多随机块表现较好；到了具体分类任务的微调阶段，较低比例的成片时间与频率遮挡更合适。两阶段的默认策略分别来自消融实验。</p>
+<figure class="figure"><a href="assets/2026-12-08/audio-mae.png" aria-label="打开大图"><img src="assets/2026-12-08/audio-mae.png" alt="音频频谱遮挡到重建的流程与 AudioSet-2M 随机遮挡比率消融" loading="lazy"></a><figcaption>方法示意据 §3 自绘。结果点来自论文图 4a 的随机遮挡曲线；纵轴为 AudioSet-2M mAP，截取 46.5–47.5 便于读差值。</figcaption></figure>
+<p><strong>看消融的差值。</strong> 同是 AudioSet-2M 下游 mAP，随机预训练遮挡 80% 为 47.3，90% 回落到 46.7。表 1a 里，16×16 的无重叠切片与重叠切片都是 47.3，计算量分别是 48.6 与 130.5 GFLOPs。表 1c 的局部解码器与全局解码器同时改变了深度，不能单独归因给注意力。</p>
+<p><strong>迁移设想。</strong> 睡眠分期可先对比原始波形 1D 遮挡与 EEG 时频随机遮挡，再加一组同遮挡量的连续时间缺口。固定可见比例、受试者划分和下游训练预算，单报 N1 F1 与受试者级 macro-F1。若目标是发现纺锤或异常瞬态，时间下采样与遮挡都可能抹掉事件，须另验事件召回。</p>
+<p class="sources">Po-Yao Huang et al. <a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/b89d5e209990b19e33b418e14f323998-Abstract-Conference.html">会议原文与 PDF</a> · <a href="https://arxiv.org/abs/2207.06405">版本记录</a> · <a href="https://github.com/facebookresearch/AudioMAE">作者代码</a></p>
+</section>
+
+<h2 id="briefs">扫读 5 篇</h2>
+<section id="trace">
+<h3>04　TRACE｜旧 ECG 留不下来，新标签怎么加？</h3>
+<p class="meta">ECG · 持续学习 ｜ 2026 年 arXiv 预印本，12 月 3 日提交 v1</p>
+<p>在不能回放旧波形的多标签协议下，作者给冻结的 ECG 表征补上形态和导联特征，再为各标签校准决策阈值。HuBERT-ECG 作骨干时，对 RanPAC 的 Macro-AUC 增幅为 6.09–8.28 个百分点，具体数值随数据集变化。<strong>按需下载。</strong> 如果你的变化主要是新设备上线，先看协议是否覆盖设备漂移，再考虑搬用；排名指标之外要测实际阈值下的召回。</p>
+<p class="sources"><a href="https://arxiv.org/abs/2612.05106">原文</a> · <a href="https://github.com/IMLfsv/TRACE/">作者代码</a></p>
+</section>
+<section id="phone">
+<h3>05　手机摄像头 PPG｜同一模型覆盖多个健康结局</h3>
+<p class="meta">PPG · 采集域 ｜ 2026 年 arXiv 预印本，12 月 1 日提交 v1</p>
+<p>研究用 57,740 人的 539,372 次手机测量预训练。六项核心结局在留出人群的平均 AUROC 为 0.768，独立测试只有五项可评估，其平均为 0.750。两组任务分母不同。<strong>先看摘要和独立测试设计。</strong> 手指拍照与腕部连续佩戴的采集条件差异很大。统计代码可查，数据与训练好的编码器未公开。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.01357v1">原文</a> · <a href="https://github.com/measure-labs/foundation_model_publication_code">作者统计代码</a></p>
+</section>
+<section id="sleepxa">
+<h3>06　SleepXA｜把 EEG 和 ECG 的现成编码器拼起来</h3>
+<p class="meta">睡眠 · 多模态 ｜ 2026 年 arXiv 预印本，11 月 22 日提交 v1</p>
+<p>作者用三个队列 9,230 次整夜 PSG 对齐独立预训练的 EEG 与 ECG 编码器，并为其他信号加轻量编码器。论文在 27 个下游任务中有 22 项排前二。<strong>做多模态睡眠才下载。</strong> 优先看同架构从头训练和不同通道组合的对照，再核对你能否提供同步信号和相同分期标签。</p>
+<p class="sources"><a href="https://arxiv.org/html/2611.29364v1">原文</a> · <a href="https://arxiv.org/pdf/2611.29364">PDF</a></p>
+</section>
+<section id="ecg-fm">
+<h3>07　ECG-FM｜少标签 ECG 实验的开放起点</h3>
+<p class="meta">ECG · 开放权重 ｜ JAMIA Open，2025 年 10 月 16 日正式发表，2024 年 8 月 9 日预印本初版</p>
+<p>把对比学习和重建任务放到同一预训练框架，验证了心电判读与低射血分数预测，还提供 MIMIC-IV-ECG 判读基准。<strong>做 ECG 迁移可直接下载。</strong> 用作者权重跑一条冻结编码器＋线性探针，再评端到端；若输入来自可穿戴单导联，要另测导联缺失、运动和设备分布偏移。</p>
+<p class="sources"><a href="https://doi.org/10.1093/jamiaopen/ooaf122">期刊原文</a> · <a href="https://github.com/bowang-lab/ECG-FM/">权重与教程</a></p>
+</section>
+<section id="belief">
+<h3>08　BeliefPPG｜输出心率，也输出有多不确定</h3>
+<p class="meta">经典方法 · PPG 质量 ｜ UAI 2023 正式发表，2023 年 6 月 13 日预印本初版，6 月 14 日修订</p>
+<p>让网络输出每个窗口的心率分布，再用隐马尔可夫模型的状态转移和信念传播结合邻近窗口。<strong>做质量门控值得下载。</strong> 可以在相同覆盖率下对比固定 SQI 阈值与模型拒测，再单独评估运动起停时的延迟，检验平滑是否掩盖了真实的心率变化。</p>
+<p class="sources"><a href="https://proceedings.mlr.press/v216/bieri23a.html">会议原文</a> · <a href="https://arxiv.org/abs/2306.07730">版本记录</a> · <a href="https://github.com/eth-siplab/BeliefPPG">作者代码</a></p>
+</section>
+</main>
+<footer class="footer"><a href="index.html">往期目录</a>　·　<a href="ppg-bench-2026-12-07.html">12 月 7 日 · PPG-Bench</a></footer>
+</div>
+</body>
+</html>
