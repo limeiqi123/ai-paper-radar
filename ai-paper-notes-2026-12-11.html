@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="从腕部 PPG 的区间校准，到压力识别的留人验证，再到用视觉模型读脑电。">
+<title>腕表给的心率区间，跑起来还准吗？｜AI 论文手记</title>
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>腕表给的心率区间，跑起来还准吗？</h1>
+<p class="dek">从腕部 PPG 的区间校准，到压力识别的留人验证，再到用视觉模型读脑电。</p>
+<div class="byline"><time datetime="2026-12-11">2026 年 12 月 11 日</time><span>3 篇精读 · 5 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期八篇</h2><ol><li><a href="#ppg-calibration">腕部 PPG · 心率区间校准</a></li>
+<li><a href="#wesad">WESAD · 压力识别基准</a></li>
+<li><a href="#eeg-vision">视觉预训练 · EEG 可逆折叠</a></li>
+<li><a href="#w3-ppg">W3-PPG · 同步三设备数据</a></li>
+<li><a href="#sdi-3d">SDI-3D · 单导 ECG 睡眠轨迹</a></li>
+<li><a href="#wearable-query">自然语言查询 · 可穿戴平台</a></li>
+<li><a href="#forecast">运动心率 · 跨活动预测</a></li>
+<li><a href="#ppg-height">腕部 PPG · 手臂高度与质量</a></li></ol></nav>
+<main id="main" class="article">
+<p class="lead">腕表显示心率是 140，并给出一个预测区间。接下来要问的是，这个区间对换了一块表的人、对跑步的人，分别能覆盖多少真实心率？这期第一篇直接拆开这两个问题。再读一个经典的压力识别基准，以及一种把视觉预训练搬到 EEG 的做法。</p>
+<h2>精读 3 篇</h2>
+<section id="ppg-calibration" class="deep" data-paper-id="arXiv:2612.08719">
+<h3>把人当作校准单位，漏掉的人少了多少？</h3>
+<p class="meta">腕部 PPG · 2026 年 arXiv 预印本 · v1 提交于 12 月 5 日（UTC）</p>
+<p class="meta">Person-Based Conformal Calibration of Heart Rate Prediction Intervals from Wrist Photoplethysmography Across Wearers and Activities · arXiv:2612.08719</p>
+<p>跑步时，手腕动作的节奏有时比脉搏还突出。算法可以照常给出心率，但用所有滑窗一起校准，少数人的误差容易被大量安静窗口掩盖。论文用每个人的有效覆盖率做检查，也把同一个人的不同活动拆开看。</p>
+<p>先得到一个心率点估计，再用频谱信噪比、腕部运动强度和时域与频域估计的分歧，预测该窗的误差尺度。做校准时先将绝对误差除以预计尺度。将归一化误差按人汇总后，分位数的有限样本修正按人数计算。上线时用校准系数乘上当前窗的误差尺度，给出随信号质量变化的区间。</p>
+<figure class="figure"><a href="assets/2026-12-11/ppg-person-calibration.png" aria-label="放大图片"><img src="assets/2026-12-11/ppg-person-calibration.png" alt="心率区间校准流程。表格对比达标人数和区间宽度，下方列出安静、步行、慢跑、跑步的覆盖率。" width="1000" height="870" loading="lazy"></a><figcaption>以同一归一化误差对照三种校准。下方活动覆盖率只对应按人校准，安静指静息、打字和压力任务。对照依据 §2.5、表 2 和图 3 重绘。 点击图片放大。</figcaption></figure>
+<p>表 2 使用相同的 MAST 心率估计器和归一化误差，在 PPG-DaLiA 与 WESAD 上拟合尺度、校准阈值，整个 GalaxyPPG 留作外测。逐窗校准有 14/23 人达到至少 90% 的覆盖率，区间中位宽度为 15 bpm。改为按人校准后是 21/23 人和 18 bpm。更保守的个人分位数版本达到 23/23 人，中位宽度增至 20 bpm。它比按人校准多覆盖两人，但人数差的自举区间包含零。</p>
+<p>按人校准后，GalaxyPPG 的逐人平均覆盖率为 94.0%，图 3 中的慢跑和跑步窗合并覆盖率分别只有 52% 和 46%。测试协议以安静活动为主，作者也在看过 GalaxyPPG 后才加做个人分位数等变体。理论保证要求严格拆分校准并假设人员可交换，表 2 是跨数据集的经验结果。作为基线的 MAST 实现还用了整段零相位滤波，端侧实时复验时要换成仅用当前和历史信号的处理。</p>
+<blockquote class="sidenote"><strong>§2.5，按人校准，节译</strong><br>把校准集里每个人的误差分布先等权混合，有限样本修正所用的规模是参与者人数。于是同一个人多贡献一些相邻窗，也不会被当成新招募了参与者。</blockquote>
+<p class="takeaway"><strong>可以在自己的数据上试</strong>把同一款心率算法固定下来，按人做训练、校准和测试三拆分，再留一款设备作独立外测。用同样的中位区间宽度比较逐窗校准和按人校准，同时报告达标人数、最差受试者、跑步覆盖率。若两种方法在跑步都偏低，再单独对运动丰富的校准集做预先注册的复验。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.08719v1">论文正文</a>　·　<a href="https://github.com/LINAJARB/ppg-person-conformal">作者代码</a></p>
+</section>
+
+<section id="wesad" class="deep" data-paper-id="DOI:10.1145/3242969.3242985">
+<h3>WESAD｜做压力识别，先跑一遍留一人基线</h3>
+<p class="meta">经典补读 · ACM ICMI 2018 已发表 · 2018 年 10 月会议版</p>
+<p class="meta">Introducing WESAD, a Multimodal Dataset for Wearable Stress and Affect Detection · DOI:10.1145/3242969.3242985</p>
+<p>做腕表压力识别时，若训练和测试分到同一个人的相邻窗，模型可能借到个体差异。WESAD 值得补读的一点是先按人验证，再问佩戴位置和传感器组合对成绩有什么影响。</p>
+<p>15 名受试者在实验室做基线、压力、愉悦等任务。腕部记录脉搏波、皮电、皮温和加速度，胸带还包含 ECG、呼吸和肌电。作者对滑窗提特征，比较五类传统分类器。每次留一人作测试，训练数据来自其余的人。三分类和压力对非压力的二分类分别报告。</p>
+<figure class="figure"><a href="assets/2026-12-11/wesad-loso.png" aria-label="放大图片"><img src="assets/2026-12-11/wesad-loso.png" alt="WESAD 先按人划分再提取特征的评估示意。下方是固定随机森林时三种输入组合的 F1。" width="1000" height="870" loading="lazy"></a><figcaption>同为三分类和随机森林，分别输入腕部 BVP、腕部生理组合、胸部生理组合。流程依据 §5，结果来自表 3。 点击图片放大。</figcaption></figure>
+<p>表 3 的三分类中，固定随机森林，腕部 BVP 单路的 F1 为 53.83%，腕部三条生理信号一起输入时为 66.33%，胸部生理信号组合为 64.60%。若允许分类器随输入组合变化，胸部生理信号配 AdaBoost 的准确率达到 80.34%。图里固定随机森林，是为了把性能变化对应到输入组合，避免把分类器一起换掉。</p>
+<p>实验室诱发任务自带时间段和场景差别。留一人能测试陌生受试者，仍然是在同一套任务、设备和实验室流程内。腕部生理信号组合指 BVP、皮电与皮温。仅有腕部 PPG 和 IMU 的项目需要重建相应基线。</p>
+<blockquote class="sidenote"><strong>§5，评估流程，节译</strong><br>性能按留一受试者方式评估。每位参与者都轮流留作测试，比较不同输入组合和分类器，并报告准确率与 F1。</blockquote>
+<p class="takeaway"><strong>可以在自己的数据上试</strong>从同一款设备采腕部 PPG 和加速度，把每个人整段留出。固定随机森林和窗长，比 PPG 单路、IMU 单路与两路融合。再让完全不同的一批受试者按随机顺序完成办公静息、心理负荷和同强度动作。能同时区分压力与动作，才值得换更大的模型。</p>
+<p class="sources"><a href="https://www.eti.uni-siegen.de/ubicomp/papers/ubi_icmi2018.pdf">作者机构版论文 PDF</a>　·　<a href="https://www.eti.uni-siegen.de/ubicomp/home/datasets/icmi18/index.html?lang=de">作者机构数据页</a></p>
+</section>
+
+<section id="eeg-vision" class="deep" data-paper-id="arXiv:2612.03068">
+<h3>把脑电折成二维，图像模型能读到什么？</h3>
+<p class="meta">图像方法迁移 · 2026 年 arXiv 预印本 · v1 提交于 12 月 2 日（UTC）</p>
+<p class="meta">Strong EEG Decoding without EEG-Specific Pretraining: A Simple Reversible Interface for Vision Backbones · arXiv:2612.03068</p>
+<p>把少导联 EEG 交给图像模型时，直接缩放时域矩阵会改变采样点，画成幅度谱则改变输入表示。这篇论文仅重排预处理后的样本，试图给现成视觉网络一个合适的二维输入。</p>
+<p>每个导联选一个折叠因子 P，按采样索引除以 P 的余数分行，再按样本先后排到列。同一导联的各行相邻，所有输入样本都能按索引排回去。模型比较了多个视觉骨干。作者另做两组对照，一组固定折叠和训练设置只换权重初始化，另一组做同尺寸的连续分块重排来改变邻域关系。</p>
+<figure class="figure"><a href="assets/2026-12-11/eeg-vision-folding.png" aria-label="放大图片"><img src="assets/2026-12-11/eeg-vision-folding.png" alt="采样索引按余数交错排成二维，再比较视觉预训练和随机初始化的平衡准确率。" width="1000" height="870" loading="lazy"></a><figcaption>上图为 8 个采样点的交错折叠示意，下图是同一 ConvNeXt-Tiny 及折叠输入，改变初始化后的结果。依据 §3.2 和表 3 重绘。 点击图片放大。</figcaption></figure>
+<p>固定 ConvNeXt-Tiny 和折叠输入后，视觉预训练相较随机初始化在 TUEV 的平衡准确率从 41.24% 提至 72.79%，在 ISRUC 从 67.46% 提至 80.92%，而 SHU-MI 只从 61.85% 提至 63.15%。表 3 的这些是初始化消融，能看出效果因任务而异。跨文献比较里，单独微调的 ConvNeXt-Tiny 在 12 个任务中有 8 个的两项主要指标都优于最强已发表 EEG 参考，完整复现实验另见附表 20。</p>
+<p>折叠操作原样保留的是预处理后的采样值，二维邻域会变化。全量微调结果适合作为方法基线，冻结编码器的线性探测在 FACED 和 BCIC2020-3 等任务仍落后于已发表的探针。长时间依赖强或极少导联的输入也需要检查折叠因子与模型下采样是否合适。</p>
+<blockquote class="sidenote"><strong>§3.2，可逆的交错折叠，节译</strong><br>输入张量经折叠后只改变样本的位置。各导联内部按相位排行，折叠参数固定时，可以由输出坐标找回每个样本。</blockquote>
+<p class="takeaway"><strong>可以在自己的数据上试</strong>做耳戴 EEG 睡眠分期时固定采样率、窗长、模型训练预算与按人留出的测试集。先比较同一个视觉骨干在同形状下的连续分块和交错折叠，再在折叠下比较随机与视觉预训练初始化。按睡眠期报告 F1，并检查夜间翻身和接触不良样本。这样可以区分收益是来自重排、预训练，还是集中在某一种工况。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.03068v1">论文正文与附录</a></p>
+</section>
+<h2>扫读 5 篇</h2>
+<section id="w3-ppg" class="scan" data-paper-id="arXiv:2612.15102">
+<h3>W3-PPG｜同一个人同时戴三台设备</h3>
+<p class="meta">可穿戴数据集 · 2026 年 arXiv 预印本 · v1 提交于 12 月 9 日（UTC）</p>
+<p class="meta">W3-PPG: A synchronized multimodal dataset of PPG and inertial signals from multiple wearable devices · arXiv:2612.15102</p>
+<p>48 名健康成人在步行、饮水、打电话、打字等任务中，同步记录两台前臂设备和一台耳垂设备的 PPG 与惯性信号。技术验证主要衡量由各设备 PPG 得出的心率彼此有多一致。做跨外形、跨位置的伪影测试值得下载。若需要估计绝对心率误差，应另找带同步 ECG 的参考数据。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.15102v1">论文正文</a>　·　<a href="https://github.com/smilies-polito/W3-PPG">作者代码与数据入口</a></p>
+</section>
+
+<section id="sdi-3d" class="scan" data-paper-id="arXiv:2612.15030">
+<h3>SDI-3D｜给 REM 单独留一条睡眠坐标</h3>
+<p class="meta">睡眠 ECG · 2026 年 arXiv 预印本 · v1 提交于 12 月 9 日（UTC）</p>
+<p class="meta">SDI-3D: Continuous Three-Dimensional Body–Brain Sleep Trajectories as Digital Biomarkers Derived from Single-Lead ECG · arXiv:2612.15030</p>
+<p>用单导 ECG 学两条连续监督坐标，一条按 NREM 由浅至深排序，一条区分 REM 与非 REM，加上时间后画整夜轨迹。在独立的 SHHS 队列中，REM 区分的 AUROC 为 0.8882。主要队列的 ECG 来自实验室 PSG，做家用贴片或腰部 ECG 时可下载看外测定义，然后再用自己的设备核验。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.15030v1">论文正文</a></p>
+</section>
+
+<section id="wearable-query" class="scan" data-paper-id="arXiv:2612.11377">
+<h3>让研究者用一句话查询一段可穿戴数据</h3>
+<p class="meta">可穿戴数据平台 · 2026 年 arXiv 预印本，作者注明 IEEE BigData 海报接收 · v1 提交于 12 月 7 日（UTC）</p>
+<p class="meta">A Sovereign LLM Agent for Natural-Language Queries over a Wearable Analytics Platform · arXiv:2612.11377</p>
+<p>系统把自然语言请求转成窄接口里的受试者查找与窗口统计，模型和数据服务都在院内运行。论文演示的是端到端查询流程，前瞻临床评估尚待开展。若在搭研究数据门户，值得保存架构图。若只做波形建模，扫一眼摘要即可。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.11377v1">论文正文</a></p>
+</section>
+
+<section id="forecast" class="scan" data-paper-id="arXiv:2612.02827">
+<h3>运动心率提前 60 秒预测，换活动后要微调吗？</h3>
+<p class="meta">运动可穿戴 · 2026 年 arXiv 预印本，作者标注 IEEE BigData 2026 · v1 提交于 12 月 1 日（UTC）</p>
+<p class="meta">Cross-Activity Transfer Learning for Wearable Heart Rate Forecasting During Loaded Marching · arXiv:2612.02827</p>
+<p>用常规训练数据预训练，再用负重步行数据微调预测心率。严格留人设置也把测试者排除在源数据训练外。表 IV 的 60 秒预测窗轨迹 MAE 从 5.700 降到 5.060 bpm，10 秒预测窗则未改善。做室内训练迁移到户外的人值得下载，重点看轨迹误差与最后时点误差的区别。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.02827v1">论文正文</a></p>
+</section>
+
+<section id="ppg-height" class="scan" data-paper-id="DOI:10.1371/journal.pdig.0000585">
+<h3>手抬到心脏高度，PPG 有多大变化？</h3>
+<p class="meta">信号质量 · PLOS Digital Health 同行评议论文 · 2025 年 6 月 27 日发表</p>
+<p class="meta">Determinants of photoplethysmography signal quality at the wrist · DOI:10.1371/journal.pdig.0000585</p>
+<p>在 Aurora-BP 的 1,142 人数据中，作者拆开考察姿势和腕部传感器高度。坐姿时，手臂自然下垂、放腿上、举到心脏高度对应的 SNR 中位数分别约 10.5、13.7 和 15.5 dB。做腕表 SQI 或制定采集规范值得保存，尤其是按实验条件归因时。</p>
+<p class="sources"><a href="https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0000585">期刊全文</a>　·　<a href="https://github.com/peterhcharlton/PPG_quality_determinants">作者分析代码</a></p>
+</section>
+<a class="previous" href="index.html">返回论文手记首页</a>
+</main>
+</div>
+</body>
+</html>
