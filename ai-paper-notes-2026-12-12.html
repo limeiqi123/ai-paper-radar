@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="从脑电的受试者泄漏，到腕部脉搏的漏检，先看看评测把谁、把哪些样本算了进去。">
+<title>分数很高，换个人还成立吗？｜AI 论文手记</title>
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>分数很高，换个人还成立吗？</h1>
+<p class="dek">从脑电的受试者泄漏，到腕部脉搏的漏检，先看看评测把谁、把哪些样本算了进去。</p>
+<div class="byline"><time datetime="2026-12-12">2026 年 12 月 12 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期五篇</h2><ol>
+<li><a href="#bonn-eeg">Bonn EEG · 换人后还能分吗？</a></li>
+<li><a href="#ppg-beats">PPG-beats · 逐搏检测基准</a></li>
+<li><a href="#clinstab">ClinStab · ECG/EEG 抗扰训练</a></li>
+<li><a href="#pat-mci">长时程活动 · 预训练模型迁移</a></li>
+<li><a href="#sleep-modality">睡眠分期 · 传感器选型综述</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p class="lead">今天两篇精读，最值得放大的图都是对照。一张把同一模型在熟人和陌生人身上的成绩放在一起，另一张把坐着、走路和爬楼时的 PPG 与 ECG 基准画在同一个时间轴上。前者查受试者和设备是否泄漏了标签，后者查平均心率是对的时，逐搏结果是否也可信。</p>
+<h2>精读 2 篇</h2>
+<section id="bonn-eeg" class="deep" data-paper-id="arXiv:2612.15061">
+<h3>Bonn EEG｜同一个模型，为什么从 97.0% 掉到 42.7%？</h3>
+<p class="meta">2026 年 arXiv 预印本 · 12 月 9 日提交 v1（UTC） · Jeet Bandhu Lahiri 等</p>
+<p class="meta">The Bonn EEG dataset was never designed for epilepsy diagnosis · arXiv:2612.15061</p>
+<p>训练集和测试集没有重复窗口，准确率还可能虚高吗？Bonn 数据里，健康组的信号来自头皮，癫痫组的发作间期信号来自颅内。每组只有五人，且片段无法追溯到个人。模型利用采集方式就能区分两类，随机切片也挡不住同一个人进入训练和测试。</p>
+<p>作者选了十个公开模型，包含小波特征加近邻、MiniRocket 和 EEG Conformer 等。先用常见的 Bonn 片段十折交叉验证，再把 Bonn 训练好的模型拿去测另一家医院的头皮 EEG。第二组实验把训练域固定在这家医院，用同一已训练模型分别测已见人员的新片段和整人留出的片段。</p>
+<div class="protocol"><div class="unit"><strong>库内</strong>Bonn 片段十折</div><div class="arrow" aria-hidden="true">→</div><div class="unit"><strong>跨采集</strong>Bonn 训练 → 医院头皮 EEG</div><div class="arrow" aria-hidden="true">→</div><div class="unit"><strong>跨受试者</strong>医院训练 → 已见人新片段 / 整人留出</div></div>
+<figure class="figure"><a href="assets/2026-12-12/bonn-fig1.png" aria-label="放大图 1"><img src="assets/2026-12-12/bonn-fig1.png" alt="论文图 1，十个模型在 Bonn 库内与临床外测，以及已见人员与整人留出时的准确率" width="1582" height="774" loading="lazy"></a><figcaption><strong>图 1 · 原论文配图</strong>　先看右图，同一行蓝圆和橙方块之间的距离就是已见人新片段与陌生人之间的差别。左图比较的是 Bonn 库内与医院外测。 点击图片可放大。<br>Jeet Bandhu Lahiri、Puneet Aggarwal、Suman Kushwaha、Mridula Singh、Siddharth Panwar，《The Bonn EEG dataset was never designed for epilepsy diagnosis》，arXiv:2612.15061v1。 <a href="https://arxiv.org/pdf/2612.15061v1#page=7">原图出处</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 从 PDF 裁出并转 PNG，保留图内标注。</figcaption></figure>
+<p>图 1a 给出第一组结果：Bonn 库内十个模型的 AUC 为 0.99–1.00，到医院样本时降到 0.30–0.38。图 1b 更容易迁到自己的实验。训练和采集域固定，EEG Conformer 在已见人员的新片段上准确率是 97.0%，换成整人留出降到 42.7%。表 2 对比的是两套测试片段，每套有 1,000 个阳性片段和 1,000 个对照片段。</p>
+
+<p>临床队列来自单中心、共 30 人。研究只用 23.6 秒、单通道发作间期片段，片段继承人的诊断标签，其中未必有典型放电。论文的片段级自举区间也低估了受试者层面的不确定性。这组结果适合用来审查评测协议，结论限定在所用数据、划分和任务。</p>
+<blockquote class="sidenote"><strong>论文 §2.3，实验 2，节译</strong><br>用部分参与者的数据训练模型，再做两次评估。第一次使用这些人从未用于训练的片段，第二次使用训练从未接触过的参与者。两次分别模拟按片段划分和在陌生人身上测试。</blockquote>
+<p class="takeaway"><strong>可以在自己的数据上试</strong>做耳戴 EEG 睡眠分期或 ECG 质量分类时，用同一个模型跑三个预设测试。先按窗口随机划分作为对照，再按人整段留出，最后留出一款设备或一个采集点。归一化与调参都限于训练及验证人群。给每人单独算宏 F1，用人作自举抽样单位。若设备类型能单独预测标签，先重采或重配对照组。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.15061v1">论文正文</a>　·　<a href="https://github.com/jeetblahiri/bonn-epilepsy-diagnosis">作者代码与固定划分</a></p>
+</section>
+
+<section id="ppg-beats" class="deep" data-paper-id="DOI:10.1088/1361-6579/ac826d">
+<h3>PPG 逐搏｜平均心率差不多，漏掉的搏动去哪了？</h3>
+<p class="meta">经典补读 · Physiological Measurement 2022 年同行评议论文 · 8 月 19 日在线发表 · Charlton 等</p>
+<p class="meta">Detecting beats in the photoplethysmogram: benchmarking open-source algorithms · DOI:10.1088/1361-6579/ac826d</p>
+<p>做腕部脉率变异性时，平均心率接近 ECG 只是第一关。多检和漏检可以在窗平均里互相抵消，但搏间期会错。Charlton 等给了一个可直接照着做的逐搏基准。</p>
+<p>作者在八套数据上比较 15 种开源检测器。先用相同规则预处理 PPG，在 20 秒窗口逐搏检测，连续窗口重叠 5 秒。统一用收缩上升段中幅点作为 PPG 搏动时标。参考来自已有 ECG 标注或两种 ECG 检测器的一致结果。估计记录间的时间偏移后，允许候选搏动与参考相差 ±150 毫秒，再算检出表现。</p>
+
+<figure class="figure"><a href="assets/2026-12-12/charlton-fig2.png" aria-label="放大图 2"><img src="assets/2026-12-12/charlton-fig2.png" alt="论文图 2，上方示意 ECG 和 PPG 整体移位，下方示意对齐后在 150 毫秒容差内匹配" width="1477" height="1065" loading="lazy"></a><figcaption><strong>图 2 · 原论文配图</strong>　先看 (a) 整段平移，再看 (b) 对齐后黑圈和红圈是否落在匹配窗口内。 点击图片可放大。<br>Peter H Charlton 等，《Detecting beats in the photoplethysmogram: benchmarking open-source algorithms》，Physiological Measurement 43 (2022), 085007，DOI 10.1088/1361-6579/ac826d。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9393905/#pmeaac826df2">原图出处</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 从 PDF 裁出并转 PNG，保留图内标注。</figcaption></figure>
+<p>PPG-DaLiA 的按人汇总结果很直观。静坐时，MSPTD 和 qppg 的 F1 中位数都是 95.1%。爬楼时分别只剩 71.3% 和 71.9%，心率 MAPE 中位数分别为 20.1% 和 15.1%。图 5 的具体波形解释了平均分的一部分变化。运动时，同一个参考搏动在两种检测器里可能得到不同标记。放到更多工况比较，MSPTD 倾向于有更高阳性预测值，qppg 倾向于有更高灵敏度。</p>
+<figure class="figure"><a href="assets/2026-12-12/charlton-fig5.png" aria-label="放大图 5"><img src="assets/2026-12-12/charlton-fig5.png" alt="论文图 5，八种活动里的 PPG 波形，黑虚线为 ECG 参考，黑十字和红圈分别为两种检测器" width="1477" height="1262" loading="lazy"></a><figcaption><strong>图 5 · 原论文配图</strong>　把 (a) 静坐和 (g) 爬楼放在一起看。黑虚线是 ECG 参考，黑十字和红圈分别是 MSPTD 与 qppg。 点击图片可放大。<br>Peter H Charlton 等，《Detecting beats in the photoplethysmogram: benchmarking open-source algorithms》，Physiological Measurement 43 (2022), 085007，DOI 10.1088/1361-6579/ac826d。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9393905/#pmeaac826df5">原图出处</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 从 PDF 裁出并转 PNG，保留图内标注。</figcaption></figure>
+<p>这套匹配规则服务于检出率评估。图 2 里的 0.68 秒是该例估计的记录偏差，±150 毫秒是判定准则。评测还排除了过长平线和部分参考不可靠的窗。如果目标是脉率变异性，需要另外量化对齐误差、搏间期误差和被剔除的比例。</p>
+<blockquote class="sidenote"><strong>论文 §2.4–2.5，时间匹配，节译</strong><br>先寻找使 ECG 与 PPG 搏动匹配最多的整体时间偏移。对齐后，如果某个参考搏动附近 150 毫秒以内有检测到的 PPG 搏动，就把它计为检出。</blockquote>
+<p class="takeaway"><strong>可以在自己的数据上试</strong>固定 PPG 通道、滤波和时间匹配，用自家腕表加同步 ECG，在静坐、步行与爬楼下做 MSPTD、qppg 和现有算法的对照。每人分别报逐搏 F1、漏检率、搏间期绝对误差和有效覆盖率。再加一支两法一致才出数，测清多拒绝一些窗能换回多少搏间期精度。</p>
+<p class="sources"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9393905/">期刊版全文</a>　·　<a href="https://ppg-beats.readthedocs.io/en/latest/">作者工具箱与复现实验</a></p>
+</section>
+<h2>扫读 3 篇</h2>
+<section id="clinstab" class="scan" data-paper-id="arXiv:2612.14919">
+<h3>ClinStab｜让扰动前后的判断更稳定</h3>
+<p class="meta">脑电与心电分类 · 2026 年 arXiv 预印本 · 12 月 9 日提交 v1（UTC）</p>
+<p class="meta">ClinStab: Stability-Oriented Learning for Medical Time Series via Dual-Stream Alignment · arXiv:2612.14919</p>
+<p>从 Medformer 出发，对高能量通道成分重点建模，同时让剩余成分走一条轻量支路。训练加入干净与扰动输入的一致性约束，以及干净输入教师模型的蒸馏。做 ECG 伪影增强可以下载看同骨干消融，同时关注 PTB 上排序指标的权衡。真实运动或接触不良是否符合扰动保标签的前提，仍要另测。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.14919v1">论文正文</a>　·　<a href="https://github.com/xll0328/NeurIPS26-ClinStb">作者代码</a></p>
+</section>
+
+<section id="pat-mci" class="scan" data-paper-id="arXiv:2612.14511">
+<h3>腕部活动记录｜从一周的序列里学昼夜差异</h3>
+<p class="meta">跨领域迁移 · 2026 年 arXiv 预印本 · 12 月 9 日提交 v1（UTC）</p>
+<p class="meta">Fine-Tuning a Pretrained Actigraphy Transformer for Interpretable Mild Cognitive Impairment Classification · arXiv:2612.14511</p>
+<p>将源于图像遮挡自编码的预训练思路用到腕部活动序列，再用冻结编码器或类似 ULMFiT 的部分微调做下游分类。150 名 ALBION 参与者的六天记录上，区分正常认知与轻度认知障碍的 AUC 约 0.70，与同队列手工特征相近。做长时程 IMU 表征值得看冻结与微调对照。迁到轮班或夜间摘表的数据时，先检查作息相位与佩戴缺失是否成了捷径。</p>
+<p class="sources"><a href="https://arxiv.org/abs/2612.14511">论文与 PDF 入口</a>　·　<a href="https://github.com/njacobsonlab/Pretrained-Actigraphy-Transformer">PAT 原作者代码与权重</a></p>
+</section>
+
+<section id="sleep-modality" class="scan" data-paper-id="arXiv:2612.15871">
+<h3>做睡眠分期，头带、胸带和床旁传感器怎么选？</h3>
+<p class="meta">睡眠感知综述 · 2026 年 arXiv 预印本 · 12 月 9 日提交 v1（UTC）</p>
+<p class="meta">Sleep Stage Monitoring: Sensing Modalities, Systems, and Trade-offs · arXiv:2612.15871</p>
+<p>把头带 EEG、胸带 ECG、腕戴、指环、床体振动、声学和射频系统放在同一套问题下比较。值得借鉴的是用目标分期粒度、同步 PSG 参照和验证人群来选传感器。正在定采集方案时可下载查对应小节。准备做模型横评时，要先核对分期类别和数据划分再看分数。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.15871v1">综述全文</a></p>
+</section>
+<a class="previous" href="index.html">返回论文手记首页</a>
+</main>
+</div>
+</body>
+</html>
