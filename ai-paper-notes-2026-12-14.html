@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="借语音识别的 ABX 测脑电表示，再补读 ECG、PPG 呼吸率的经典对照。">
+<title>冻结脑电模型以后，还能读出哪些信息？｜AI 论文手记</title>
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>冻结脑电模型以后，还能读出哪些信息？</h1>
+<p class="dek">借语音识别的 ABX 测脑电表示，再补读 ECG、PPG 呼吸率的经典对照。</p>
+<div class="byline"><time datetime="2026-12-14">2026 年 12 月 14 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期五篇</h2><ol>
+<li><a href="#eeg-eta">脑电基础模型 · 语音 ABX 的迁移</a></li>
+<li><a href="#ecg-ppg-rr">经典补读 · 呼吸率精度与出数率</a></li>
+<li><a href="#ppg-imu-denoise">腕部 PPG · IMU 辅助去伪影</a></li>
+<li><a href="#rr-open">呼吸率 · 互相关与质量加权</a></li>
+<li><a href="#acoustic-resp">音频时序 · 吸呼相位检测</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p>两个窗口都来自同一个人，只有其中一个多了一次短暂的放电。冻结编码器后，它能把这个变化和本来就有的波动区分开吗？这期先看一个借用语音评测的办法，再读呼吸率算法的经典基准。两篇都可以拿来设计一组小对照。</p>
+<h2>精读 2 篇</h2>
+<section id="eeg-eta" class="deep" data-paper-id="arXiv:2612.16910">
+<h3>预训练分得清背景状态，也分得清放电位置吗？</h3>
+<p class="meta">2026 年 arXiv 预印本 · 12 月 10 日提交 v1（UTC） · Jeet Bandhu Lahiri、Siddharth Panwar</p>
+<p class="meta">How much EEG is in an EEG foundation model? A first-principles measure of what pretraining learns · arXiv:2612.16910</p>
+<p>挑 EEG 基础模型时，下游准确率同时受分类头和微调影响。做少导联睡眠或生理事件识别，可以先问一个更小的问题：不训练分类头时，编码器是否已经把需要的变化编码进距离？</p>
+<p>作者借来语音的最小对立 ABX。取同一个人、同一状态的三个独立脑电窗。用 X 作参照，比较它离同状态的 A 更近，还是离只改变了一种属性的 B 更近。B 的改变分为背景频谱、发作间期癫痫样放电的幅度，以及放电空间分布。用未改动的 B 做基线修正，逐级调变化幅度得到 η。预训练编码器与同架构随机初始化对照都冻结。</p>
+
+<figure class="figure"><a href="assets/2026-12-14/eeg-eta-fig1.png" aria-label="放大论文原图"><img src="assets/2026-12-14/eeg-eta-fig1.png" alt="论文图1：状态、事件幅度与空间分布三类变化，ABX 距离对照及幅度响应" width="1935" height="1266" loading="lazy"></a><figcaption><strong>论文原图</strong>　先看 d，B0 和 Bδ 来自同一片段。再看 e，横轴是放电幅度相对于自然幅度的倍数。 点击放大。<br>Jeet Bandhu Lahiri、Siddharth Panwar，How much EEG is in an EEG foundation model? A first-principles measure of what pretraining learns，arXiv:2612.16910v1，图 1。 <a href="https://arxiv.org/html/2612.16910v1#S3.F1">原图出处</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 从论文 PDF 裁出并转为 PNG。</figcaption></figure>
+<p>15 个开放模型中 14 个通过功能筛查。标准读出下，11/14 个模型的总 η 高于同架构随机初始化对照，提升主要来自背景状态。表 4 中，总 η 最好的 PRATIBHA-2 是 0.235，19 通道频带功率基线为 0.294，这两个数是检出变化的表示指标。图 2D 的探索性对照只换聚合方式。能保留通道的 7 个模型里，有 6 个把位置指标从接近 0 提到 0.12–0.20。这个对照提示，在比较骨干之前，可以先检查全通道平均有没有抹掉需要的空间差异。</p>
+<figure class="figure"><a href="assets/2026-12-14/eeg-eta-fig2.png" aria-label="放大论文原图"><img src="assets/2026-12-14/eeg-eta-fig2.png" alt="论文图2：15 个模型的状态、事件与位置区分结果及随机初始化对照" width="1893" height="1551" loading="lazy"></a><figcaption><strong>论文原图</strong>　E 中深色实心点为预训练，橙色空心点是随机初始化对照。D 拆出了保留通道以后的位置结果，手机上建议点开看。 点击放大。<br>Jeet Bandhu Lahiri、Siddharth Panwar，How much EEG is in an EEG foundation model? A first-principles measure of what pretraining learns，arXiv:2612.16910v1，图 2。 <a href="https://arxiv.org/html/2612.16910v1#S6.F2">原图出处</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 从论文 PDF 裁出并转为 PNG。</figcaption></figure>
+<p>η 主要衡量同一个人内部的区分能力。表 3 中，外部预注册的 8 项检验有 6 项通过 Holm 校正，两项跨人最近邻分类预测均未通过。背景频谱变换也未加入真实睡眠的瞬态结构。需要跨人、跨设备使用时，可以先用 η 筛表示，再用独立数据验证实际任务。</p>
+<blockquote class="sidenote"><strong>§3.2 与图 1d，ABX 比较，节译</strong><br>X 和 A 是同一状态下相互独立的片段。B 先保留未经修改的版本作为对照，再在同一个片段上只改变一种属性。两次比较的差用于估计这项变化对表示距离的影响。</blockquote>
+<p class="takeaway"><strong>可以在自己的数据上试</strong>拿同一夜里不重叠的稳定片段，在训练人群中构造幅度变化逐渐增强的动作伪影对照。比较冻结预训练编码器、随机初始化和频带功率。对多通道 EEG 同时比较全局平均与按通道读出。预先锁定阈值和切分，然后在整人留出的真实伪影标注上测质量分类。短促的接触故障可明显偏离合成模板，另报这组成绩。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.16910v1">论文全文</a>　·　<a href="https://github.com/jeetblahiri/eeg-ness-eta">作者代码</a></p>
+</section>
+
+<section id="ecg-ppg-rr" class="deep" data-paper-id="DOI:10.1088/0967-3334/37/4/610">
+<h3>呼吸率误差小了一截，有多少窗却没出数？</h3>
+<p class="meta">经典补读 · Physiological Measurement 2016 年同行评议论文 · 3 月 30 日在线发表 · Peter H Charlton 等</p>
+<p class="meta">An assessment of algorithms to estimate respiratory rate from the electrocardiogram and photoplethysmogram · DOI:10.1088/0967-3334/37/4/610</p>
+<p>如果只在三条呼吸代理都同意时出数，误差可能明显变小。做整夜监测时，还要知道没出数的窗集中在哪儿。2016 年这篇基准把一致性界限与出数比例放到同一张表里。</p>
+<p>作者把方案拆成提取呼吸代理、估计频率、可选的融合三步。ECG 或 PPG 中可利用随呼吸变化的基线、每搏振幅和搏间隔。部分组合分别估出三个频率，只有彼此接近时才给融合结果。314 个通过仿真核对的方案用于真人数据测试，以口鼻气流压力信号作为呼吸频率参照。</p>
+<div class="protocol"><div class="unit"><strong>提取代理</strong>随呼吸起伏的基线、幅值和搏间隔</div><div class="arrow" aria-hidden="true">→</div><div class="unit"><strong>估计频率</strong>时域找呼吸周期，或频域找主峰</div><div class="arrow" aria-hidden="true">→</div><div class="unit"><strong>可选融合</strong>一致时输出，分歧时可拒绝出数</div></div>
+
+<p>表 4 按误差的离散程度排序。排名首位的 ECG 方案 95% 一致性界限为 -4.7 至 +4.7 次/分，能在 73.8% 的评估窗出数。作为比较基线的阻抗呼吸法的界限为 -5.6 至 +5.2 次/分，出数率为 100%。同一提取与融合组合改用 PPG 时，界限为 -5.1 至 +7.2 次/分，出数率为 54.2%。报告里的出数率是在进入分析的窗上算的，采集后再做一次质量筛选会影响整夜实际覆盖。</p>
+<figure class="figure"><a href="assets/2026-12-14/rr-benchmark-fig5.png" aria-label="放大论文原图"><img src="assets/2026-12-14/rr-benchmark-fig5.png" alt="Charlton 等原文图5：按误差离散度排序的算法与信号组合，以及各排名组所用的估计方法" width="1572" height="1428" loading="lazy"></a><figcaption><strong>论文原图</strong>　上图的 2SD 越小，误差分布越集中，单位是次/分。图 (c) 可看各排名组采用时域或频域方法的比例，出数率要回到表 4 同时看。 点击放大。<br>Peter H Charlton、Timothy Bonnici、Lionel Tarassenko、David A Clifton、Richard Beale、Peter J Watkinson，An assessment of algorithms to estimate respiratory rate from the electrocardiogram and photoplethysmogram，Physiological Measurement 37 (2016), 610–626，DOI 10.1088/0967-3334/37/4/610，图 5。 <a href="https://kclpure.kcl.ac.uk/ws/files/49199604/pmea_37_4_610.pdf#page=13">原图出处</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · 从论文 PDF 裁出并转为 PNG。</figcaption></figure>
+<p>真人分析纳入 39 名受试者。两段记录均为仰卧，第二段在跑步后立即采集。PPG 采自手指，分析还剔除了低质量窗口。这些条件有利于比较算法组件，迁到腰部 ECG 或腕部 PPG 时，要补上翻身、低灌注等场景，并记录每种情况拒绝了多少窗。</p>
+<blockquote class="sidenote"><strong>§2 与 §2.3，模块组合，节译</strong><br>一条呼吸率算法至少包含呼吸信号的提取和呼吸率的估计。获得多条呼吸代理时，可以把各自得到的频率合在一起，也可以在相邻时间窗间做平滑。</blockquote>
+<p class="takeaway"><strong>可以在自己的数据上试</strong>已有腰部 ECG、IMU 和同步 PSG 时，固定为 32 秒窗与同一条参考呼吸信号。比较搏间隔单路、逐搏振幅单路、两路一致才出数，再加一支 IMU 辅助。分别在仰卧、侧卧、翻身组报每人的误差、一致性界限和全夜出数率。在同一出数率下比较不同拒绝策略。</p>
+<p class="sources"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5390977/">出版版全文</a>　·　<a href="https://peterhcharlton.github.io/RRest/">作者代码与数据入口</a></p>
+</section>
+<h2>扫读 3 篇</h2>
+<section id="ppg-imu-denoise" class="scan" data-paper-id="DOI:10.1038/s41598-026-82669-2">
+<h3>用 IMU 辅助 PPG 去伪影，再核对哪些结果来自实测</h3>
+<p class="meta">可穿戴信号质量 · Scientific Reports 2026 年期刊论文 · 12 月 7 日在线发表</p>
+<p class="meta">An engineering software framework for multi-source-coupled PPG signal processing and anomaly detection in wearable physiological monitoring · DOI:10.1038/s41598-026-82669-2</p>
+<p>将 PPG 与 IMU 特征送入共享编码器，一起学波形重建和节律分类。模拟数据上，输入信噪比为 5–15 dB 时改善 11.2–13.6 dB。PPG-DaLiA 上用仿真训练的模型直接测心率，MAE 为 4.92 bpm。做去伪影可以下载看融合与串联对照。四类节律的结果来自模拟，实测集无对应房颤或室早标签。</p>
+<p class="sources"><a href="https://www.nature.com/articles/s41598-026-82669-2">期刊原文</a></p>
+</section>
+
+<section id="rr-open" class="scan" data-paper-id="DOI:10.1109/JBHI.2026.3679610">
+<h3>用互相关估呼吸率，再按质量融合</h3>
+<p class="meta">呼吸率估计 · IEEE Journal of Biomedical and Health Informatics 2026 年 11 月刊</p>
+<p class="meta">Respiration Rate Estimation Using ECG and PPG Data: Open Source Implementations Focused on Wearables · DOI:10.1109/JBHI.2026.3679610</p>
+<p>在包括 CapnoBase 的三个公开数据集上，比较互相关估计、按方差度量质量，以及两种融合方式。还比较了片段长度与误差之间的关系。要给自家 ECG 或 PPG 增加一条呼吸率基线，值得下载实现，先在同样的窗长下重跑，再看延迟和坏窗条件下的覆盖。</p>
+<p class="sources"><a href="https://pubmed.ncbi.nlm.nih.gov/41941785/">出版记录与摘要</a>　·　<a href="https://github.com/chryssalenia/RR-estimation">作者 Python 实现</a></p>
+</section>
+
+<section id="acoustic-resp" class="scan" data-paper-id="arXiv:2611.16710">
+<h3>给每一帧和每一次呼吸分别评分</h3>
+<p class="meta">声音与呼吸 · 2026 年 arXiv 预印本 · 11 月 12 日提交 v1（UTC）</p>
+<p class="meta">Acoustic Respiratory Phase Detection on Mobile Devices · arXiv:2611.16710</p>
+<p>用 CNN 提取手机呼吸音的局部频谱，再用 Transformer 看相位变化。留一人评估里，三分类的逐帧准确率是 72.85%，按周期算的呼气检出率是 96.6%。做腰部 IMU 或音频呼吸分析可下载看两套评分。逐帧边界误差和漏掉整次呼气值得分开报告，环境噪声和设备变化也要另测。</p>
+<p class="sources"><a href="https://arxiv.org/html/2611.16710v1">论文全文</a></p>
+</section>
+<a class="previous" href="index.html">返回论文手记首页</a>
+</main>
+</div>
+</body>
+</html>
