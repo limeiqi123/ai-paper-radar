@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="戒指 PPG 的中位误差看着不高，鼠标操作时仍有近两成窗口偏差超过 5 bpm。再用单导联 ECG 的经典基准，看信号质量怎样改变 QRS 检测结果。">
+<title>戴戒指用鼠标，心率还测得准吗？｜AI 论文手记</title>
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>戴戒指用鼠标，心率还测得准吗？</h1>
+<p class="dek">戒指 PPG 的中位误差看着不高，鼠标操作时仍有近两成窗口偏差超过 5 bpm。再用单导联 ECG 的经典基准，看信号质量怎样改变 QRS 检测结果。</p>
+<div class="byline"><time datetime="2026-12-15">2026 年 12 月 15 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期五篇</h2><ol>
+<li><a href="#ring-ppg">戒指 PPG · 鼠标操作与心率误差</a></li>
+<li><a href="#telehealth-qrs">经典补读 · 手持单导联 ECG 的 QRS 检测</a></li>
+<li><a href="#bilateral-ppg">双侧 PPG · 给自适应路由加一个强基线</a></li>
+<li><a href="#biosignal-simulation">合成 ECG 与 PPG · 给质量评估造可控难例</a></li>
+<li><a href="#ts2vec">方法迁移 · TS2Vec 的多尺度对比学习</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p>如果只看整场实验的平均误差，戒指测心率可能已经够用了。把鼠标操作单独挑出来，答案就没那么简单。今天这两篇分别测光电容积脉搏波（PPG）的心率误差和心电（ECG）的 QRS 检测。把它们放在一起读，正好可以重新检查自己项目里的测试集和指标。</p>
+<h2>精读 2 篇</h2>
+<section id="ring-ppg" class="deep" data-paper-id="DOI:10.3390/s26247755">
+<h3>中位误差 1.60 bpm，为什么还要看那些偏得远的窗口？</h3>
+<p class="meta">2026 年《Sensors》期刊论文 · 12 月 8 日首发 · Rachele Robbio 等</p>
+<p class="meta">Finger-Worn Ring PPG for Heart-Rate Measurement: ECG-Referenced Performance Across Realistic Tasks · DOI:10.3390/s26247755</p>
+<p>做戒指心率时，手几乎没移动，握鼠标和点按却可能改变探头压力。如果验证只覆盖静坐和大幅运动，这一类窗口容易被稀释。Robbio 等让参与者戴上右手食指戒指和同手拇指有线探头，同时采胸部 ECG。25 人中有 7 人因 ECG 严重受扰被排除，剩余 18 名健康志愿者完成五项实验室任务。</p>
+<p>论文在 8 秒窗口上每隔 2 秒估计一次心率。传统支路把 PPG 分解出的成分或戒指同位置的加速度作为伪影参考，再接频域或时域估计器。直接支路把带通后的 PPG 重采样到 64 Hz，用 LSTM 提取与心搏相关的成分，再从 superlet 时频表示读出主频。LSTM 用 ECG 构造训练目标，留出受试者的 ECG 只用于评分。作者另做了嵌套留一人评估，把选择处理管线和评分分开。</p>
+<figure class="figure"><a href="assets/2026-12-15/ring-method.png" target="_blank" rel="noopener" aria-label="放大原图 2"><img src="assets/2026-12-15/ring-method.png" alt="戒指 PPG 的处理流程，包含 PPG 内生伪影参考、加速度参考和 SLT-LSTM 三条支路" loading="lazy"></a>
+<figcaption>图 2 展示 PPG 到心率的处理流程。先看下方直通支路，它跳过显式伪影消除。图里 25 Hz 对应传统支路，SLT-LSTM 的 64 Hz 输入详见 §2.3.3。 原图 © 2026 Rachele Robbio 等，Sensors 26(24), 7755，<a href="https://mdpi-res.com/sensors/sensors-26-07755/article_deploy/html/images/sensors-26-07755-g002.png">原文图 2</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<h4>最值得看的对照</h4>
+<p>在表 2 的固定管线比较中，戒指用 SLT-LSTM，拇指探头用固定的 VMD–VS-LMS + TCSPE。静息时戒指的中位 AAE 为 0.86 bpm。到了含鼠标操作的多任务，中位 AAE 是 1.60 bpm，但在两设备共享的评估窗口上，误差绝对值 ≤5 bpm 的比例 P₅，戒指为 81.62%，拇指探头为 92.86%。两者用的是各自的固定管线，佩戴部位和硬件也同时改变。表 3 中，多任务 P₅ 差值的配对 95% 区间为 −23.98 至 +0.72 个百分点，区间跨过零，这组数据还不足以确认戒指的 P₅ 确实较低。</p>
+<figure class="figure"><a href="assets/2026-12-15/ring-results.png" target="_blank" rel="noopener" aria-label="放大原图 3"><img src="assets/2026-12-15/ring-results.png" alt="三种采集与处理配置在五项任务中的 AAE 中位数及四分位距热图，单位 bpm" loading="lazy"></a>
+<figcaption>图 3 对照五项任务和不同处理管线。中间一栏看戒指在多任务和困难驾驶下的误差，再对照下排受试者间的四分位距。色标为对数刻度，单位 bpm。 原图 © 2026 Rachele Robbio 等，Sensors 26(24), 7755，<a href="https://mdpi-res.com/sensors/sensors-26-07755/article_deploy/html/images/sensors-26-07755-g003.png">原文图 3</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<p class="sidenote">§3.2 节译。困难模拟驾驶时，几乎所有处理管线的误差都上升，两种采集配置也是如此。使用各自固定的管线时，戒指的中位平均绝对误差由静息时的 0.86 升至 5.44 bpm，拇指有线探头由 0.72 升至 4.59 bpm。</p>
+<p>在这批离线记录里，使用戒指同位置的加速度作为去伪影参考，未带来一致改善。受试者均为健康志愿者，分析样本均为浅肤色，驾驶任务在模拟器完成，研究也未直接测量接触压力。鼠标按压导致伪影是下一步可测的机制，本文没有把它单独隔离出来。</p>
+<h4>在自己的数据上怎么试</h4>
+<p class="takeaway">按人留出测试集，给同一受试者录三段，依次是手静放、保持近似姿势握持鼠标、重复点按。同步胸部 ECG，如有条件加接触压力参考。两条分支锁定相同的心率估计器，一条用 PPG 内生参考去伪影，一条用加速度参考。每段同时报 P₅、绝对误差的第 95 百分位和出数率，再用按人配对的差值判断收益是否集中在某一种任务。</p>
+<p class="sources"><a href="https://www.mdpi.com/1424-8220/26/24/7755">期刊全文</a>　·　<a href="https://www.mdpi.com/1424-8220/26/24/7755/pdf">论文 PDF</a>　·　<a href="https://www.mdpi.com/1424-8220/26/24/7755#supplementary">补充材料（嵌套评估见表 S6）</a></p>
+</section>
+<section id="telehealth-qrs" class="deep" data-paper-id="DOI:10.1371/journal.pdig.0000538">
+<h3>在 MIT-BIH 上接近满分的逐搏检测器，换到低质量手持 ECG 会怎样？</h3>
+<p class="meta">2024 年《PLOS Digital Health》期刊论文 · 8 月 13 日首发 · Florian Kristof 等</p>
+<p class="meta">QRS detection in single-lead, telehealth electrocardiogram signals: Benchmarking open-source algorithms · DOI:10.1371/journal.pdig.0000538</p>
+<p>在家记录 30 秒单导联 ECG 时，手指接触变化会给 QRS 检测器制造不少看似合理的候选峰。如果后面还要算 RR 间期或做心律分析，先要知道峰的位置有多可靠。这篇基准在四个有监督采集的数据集和两个无人监督的远程 ECG 数据集上跑了 18 个开源检测器。SAFER 的 479 条手持记录又按信号质量和房颤状态分组。</p>
+<p>作者用人工标注的 R 峰作参考，把落在标注 ±75 ms 内的检测计为匹配，再按 30 秒窗口算 F₁。补充材料把匹配容差扫到 1–140 ms，可以看出一些检测器需要较宽容差才能取得较高 F₁。方法比较还分别统计了漏检、误报和运行失败，其中运行失败指算法出错而没有返回峰位置。</p>
+<figure class="figure"><a href="assets/2026-12-15/qrs-tolerance.png" target="_blank" rel="noopener" aria-label="放大原图 2"><img src="assets/2026-12-15/qrs-tolerance.png" alt="ECG 波形上的 R 峰人工标注、±75 ms 灰色容差带和各检测器输出" loading="lazy"></a>
+<figcaption>图 2 展示峰匹配规则。沿灰带看哪些点被计入匹配，再看灰带之外的误报。 原图 © 2024 Florian Kristof 等，PLOS Digital Health 3(8), e0000538，<a href="https://doi.org/10.1371/journal.pdig.0000538.g002">原文图 2</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<h4>最值得看的对照</h4>
+<p>同为 SAFER 非房颤记录，NeuroKit 的窗口 F₁ 中位数从高质量组的 0.98 降到低质量组的 0.84，UNSW 从 0.98 降到 0.78。两套程序在这些数据上都报告了 0% 的运行失败率。也就是说，程序顺利跑完这个条件本身无法发现检测质量下滑。</p>
+<figure class="figure"><a href="assets/2026-12-15/qrs-results.png" target="_blank" rel="noopener" aria-label="放大原图 3"><img src="assets/2026-12-15/qrs-results.png" alt="18 个 QRS 检测器在临床与远程 ECG 子集上的 F1 热图" loading="lazy"></a>
+<figcaption>图 3 是 F₁ 热图。先对照名称相近的 SAFER-nonAF-HIGH 与 SAFER-nonAF-LOW 两列。图中独立的 LOW 列来自 PhysioNet 扩增数据。 原图 © 2024 Florian Kristof 等，PLOS Digital Health 3(8), e0000538，<a href="https://doi.org/10.1371/journal.pdig.0000538.g003">原文图 3</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<p class="sidenote">结果部分《信号质量的影响》节译。高质量的无人监督远程 ECG 上，NeuroKit 和 UNSW 的 F₁ 均至少为 0.97。到了低质量的 SAFER 非房颤子集，两者的 F₁ 都不超过 0.84，其余检测器均不超过 0.78。</p>
+<p>低质量 SAFER 只包含非房颤记录，因此表中的高低质量比较仅支持该子集的观察。计时来自电脑上的离线实现，Python 与 MATLAB 的耗时不宜直接用来判断设备上的延迟。±75 ms 是逐搏检出的评分容差，若关心 RR 或 HRV，建议直接量峰位与间期的偏差。</p>
+<h4>在自己的数据上怎么试</h4>
+<p class="takeaway">先在独立受试者上给 30 秒手持 ECG 标质量和 R 峰。固定 NeuroKit 与 UNSW 的实现，分别在 ±25 ms 和 ±75 ms 下比较 F₁，并对正确匹配的峰报告 RR 误差。再给同一检测器加质量拒判，画出保留窗口比例与 F₁ 的曲线，看精度提升需要舍弃多少低质量记录。</p>
+<p class="sources"><a href="https://journals.plos.org/digitalhealth/article?id=10.1371/journal.pdig.0000538">期刊全文</a>　·　<a href="https://journals.plos.org/digitalhealth/article/file?id=10.1371/journal.pdig.0000538&amp;type=printable">论文 PDF</a>　·　<a href="https://github.com/floriankri/ecg_detector_assessment">作者的检测器与评测代码</a></p>
+</section>
+<h2>扫读 3 篇</h2>
+<section id="bilateral-ppg" class="scan" data-paper-id="arXiv:2612.18566">
+<h3>双侧 PPG 自适应选路，先跟固定融合比一轮</h3>
+<p class="meta">2026 年 arXiv 预印本 · 12 月 11 日提交 v1（UTC） · Jaden Moon、Yu Yvonne Wu、Andrew T. Campbell</p>
+<p class="meta">Beyond Arithmetic Averaging: Comparator-Aware Evaluation of Adaptive Routing for Wearable Heart-Rate Estimation · arXiv:2612.18566</p>
+<p>在含躺、坐、站的 MAIBO 双侧 PPG 数据上，固定学习融合和被审计的自适应路由，相对算术平均分别降低误差 0.254 和 0.239 bpm。作者先在同一受试者的同一姿势内平均，再按人、按姿势汇总。另一个仅用开发集挑选的路由事后比固定融合低 0.120 bpm，仍待独立复验。正在做左右通道或多波长选择的读者值得下载，先看 §4 和表 2，把锁定的固定融合加入留人测试。论文列出了数据入口，原始训练产物和逐人预测未公开。</p>
+<p class="sources"><a href="https://arxiv.org/abs/2612.18566">arXiv 版本页</a>　·　<a href="https://arxiv.org/html/2612.18566v1">全文与数据说明</a></p>
+</section>
+<section id="biosignal-simulation" class="scan" data-paper-id="DOI:10.1016/j.cmpb.2026.109639">
+<h3>给 ECG 和 PPG 造难例，看看检测器在哪一级坏掉</h3>
+<p class="meta">2026 年《Computer Methods and Programs in Biomedicine》期刊论文 · 9 月 19 日在线首发 · 12 月刊 · Katri Karhinoja 等</p>
+<p class="meta">Flexible framework for generating synthetic electrocardiograms and photoplethysmograms using a parametrized model · DOI:10.1016/j.cmpb.2026.109639</p>
+<p>作者用可参数化模型生成 ECG 和 PPG，可调呼吸调制、心率变化和伪影，并输出事件与噪声标注。做检测器回归测试或信号质量模型时，可以固定搏动序列，只让噪声强度逐级变化，方便定位失效点。值得下载作者仓库的教程。正式评估时，再用没参与合成规则设计的真实设备记录复查，实际接触伪影的形态可能偏离模型。</p>
+<p class="sources"><a href="https://eprints.whiterose.ac.uk/id/eprint/245754/">机构库正式全文</a>　·　<a href="https://github.com/UTU-Health-Research/framework_for_synthetic_biosignals">作者代码及教程</a></p>
+</section>
+<section id="ts2vec" class="scan" data-paper-id="arXiv:2106.10466">
+<h3>TS2Vec 的重叠裁剪，从同一时刻学出可复用的表示</h3>
+<p class="meta">AAAI 2022 会议论文 · 2021 年 6 月 19 日 arXiv 首版 · 2022 年 2 月 3 日修订 v4（UTC） · Zhihan Yue 等</p>
+<p class="meta">TS2Vec: Towards Universal Representation of Time Series · arXiv:2106.10466</p>
+<p>对同一条序列裁出两个重叠片段，把重叠区内同一时刻在两种上下文中的表示拉近，再逐层池化做多尺度时间与样本对比。做无标签 ECG 或 PPG 预训练，想用一套编码器同时支持逐时刻标注和窗口分类，可以下载看图 1 与消融。迁移时先保住事件附近的时间对齐，并用留人测试检查短 QRS 或弱搏动是否在粗尺度池化后变得更难识别。</p>
+<p class="sources"><a href="https://cdn.aaai.org/ojs/20881/20881-13-24894-1-2-20220628.pdf">AAAI 会议论文 PDF</a>　·　<a href="https://arxiv.org/abs/2106.10466">arXiv 版本页</a>　·　<a href="https://github.com/zhihanyue/ts2vec">作者实现</a></p>
+</section>
+<a class="previous" href="index.html">← 全部期次</a>
+</main>
+<footer class="footer">AI 论文手记 · 2026 年 12 月 15 日</footer>
+</div>
+</body>
+</html>
