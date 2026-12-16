@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="腕部 PPG 在静息时能测准平均心率，可靠出数的窗口却随活动大幅减少。再看一篇把腕部信号转成时频图、部署到 ESP32-S3 的研究。">
+<title>心率测得准，脉率变异呢？｜AI 论文手记</title>
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>心率测得准，脉率变异呢？</h1>
+<p class="dek">腕部 PPG 在静息时能测准平均心率，可靠出数的窗口却随活动大幅减少。再看一篇把腕部信号转成时频图、部署到 ESP32-S3 的研究。</p>
+<div class="byline"><time datetime="2026-12-16">2026 年 12 月 16 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期五篇</h2><ol>
+<li><a href="#wrist-prv">腕部 PPG · 逐搏对齐与出数率</a></li>
+<li><a href="#wrist-spectrogram">活动识别 · 四通道谱图与端侧耗时</a></li>
+<li><a href="#transfer-sqi">信号质量 · 用参考波形适配新佩戴部位</a></li>
+<li><a href="#wrists-dataset">经典数据 · 运动中的腕部 PPG、IMU 与 ECG</a></li>
+<li><a href="#superlets">经典方法 · Superlet 时频表示</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p>如果一只腕带能把静息心率测到 1 bpm 以内，能不能拿它估计 RMSSD？两项指标依赖的信息不同。心率主要反映一段时间里搏动有多快，RMSSD 对相邻搏动间期的微小差值更敏感。今天第一篇把逐搏计时、质量筛选和出数比例放到一起评估。第二篇换个问题，让活动本身成为识别目标。</p>
+<h2>精读 2 篇</h2>
+<section id="wrist-prv" class="deep" data-paper-id="DOI:10.3390/s26247901">
+<h3>静息时误差不到 1 bpm，RMSSD 还能差多少？</h3>
+<p class="meta">2026 年《Sensors》期刊论文 · 12 月 14 日首发 · Dianel Ago、Nibras Abo Alzahab、Gloria Cosoli 等</p>
+<p class="meta">Assessment of PPG-Based Heart Rate Variability Extraction from Wrist-Worn Wearables: A Multi-Device, Multi-Activity Benchmarking Study · DOI:10.3390/s26247901</p>
+<p>Ago 等重分析 GalaxyPPG 的 23 名可分析受试者。腕上两台设备是 Empatica E4 和 Galaxy Watch 5，参考为 Polar H10 胸带 ECG。论文将 PPG 脉搏间期导出的指标称为脉率变异（PRV），用 ECG 的心率变异（HRV）检验一致性。脉搏传导时间也会逐搏变化，使 PRV 和 HRV 出现差异。</p>
+<p>评估分两步对齐。先用腕部和胸带的加速度活动包络对齐设备时钟，再估计窗口内的脉搏延迟，做 ±100 ms 的一对一搏动匹配。腕部处理管线以脉搏上升沿的切线足点计时，在缺口处分段，用时长、修正负担、抖动、波形质量和步频等条件筛选片段。通过的片段至少 30 秒、20 个搏动，ECG 指标用相同时间段计算。研究另外报告 15 人开发、8 人固定规则测试，下面的数字取主文 23 人汇总，检测器排序逐人留出。</p>
+<figure class="figure"><a href="assets/2026-12-16/hrv-pipeline.png" target="_blank" rel="noopener" aria-label="放大论文图 1"><img src="assets/2026-12-16/hrv-pipeline.png" alt="左侧腕部 PPG 管线，右侧与 ECG 核验，两者分开" loading="lazy"></a>
+<figcaption>左边这条支路只用单台腕部设备的 PPG 和加速度。右边的胸带用于时钟同步和评估，开发时用参考来定检测器优先级和门槛。 © 2026 Dianel Ago、Nibras Abo Alzahab 等，《Sensors》26(24), 7901，<a href="https://mdpi-res.com/sensors/sensors-26-07901/article_deploy/html/images/sensors-26-07901-g001.png">原文图 1</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<h4>最值得看的对照</h4>
+<p>静息坐姿下，E4 的心率 MAE 为 0.48 bpm。对通过筛选且可比较的片段，E4 的 RMSSD 几何平均比值为 ECG 的 1.06 倍，落在预设的 ±10% 等效范围内。回到单个窗口，只有 65% 的可比较窗口达到这个误差范围。Galaxy Watch 5 的 RMSSD 几何平均比值为 1.18，达到 ±10% 的窗口只占 29%。这些数字要和图 6 的出数率一起看，才能判断实际有多少记录用得上。</p>
+<figure class="figure"><a href="assets/2026-12-16/hrv-agreement.png" target="_blank" rel="noopener" aria-label="放大论文图 8"><img src="assets/2026-12-16/hrv-agreement.png" alt="静息同时间段的 PPG 与 ECG 指标比值和 95% 一致性界限" loading="lazy"></a>
+<figcaption>横轴是 PPG/ECG 比值，1 表示两者相等。看 RMSSD 行的蓝、橙标记及其横线。横线为 95% 一致性界限，阴影是预设的等效范围。 © 2026 Dianel Ago、Nibras Abo Alzahab 等，《Sensors》26(24), 7901，<a href="https://mdpi-res.com/sensors/sensors-26-07901/article_deploy/html/images/sensors-26-07901-g008.png">原文图 8</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<p class="sidenote">§3.3、图 6 节译。出数率按窗口计算，只要窗口中有一个通过质量筛选的片段就计入。静息坐姿时，E4 与 Galaxy Watch 5 的出数率分别为 82% 和 79%。手部活动时降至 22% 和 9%，跑台运动时两台设备均为 0/69 个窗口。</p>
+<figure class="figure"><a href="assets/2026-12-16/hrv-coverage.png" target="_blank" rel="noopener" aria-label="放大论文图 6"><img src="assets/2026-12-16/hrv-coverage.png" alt="E4 和 Galaxy Watch 5 在六类活动中的合格窗口比例及置信区间" loading="lazy"></a>
+<figcaption>看每根柱子上方的分子和分母。E4 从静息坐姿的 128/157 降到手部活动的 10/46。圆点和菱形标记不同受试者，误差棒为按受试者自举的 95% 区间。 © 2026 Dianel Ago、Nibras Abo Alzahab 等，《Sensors》26(24), 7901，<a href="https://mdpi-res.com/sensors/sensors-26-07901/article_deploy/html/images/sensors-26-07901-g006.png">原文图 6</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<p>结论来自特定固件、年轻健康样本和实验室活动。研究者曾跨全体样本探索失败模式，再于开发集定数值。论文未做外部设备验证。出数率的分母也有讲究，表 3 的百分比表示有合格片段的窗口占比，静息时在能出数的窗口中，合格片段平均只覆盖约七成时长。</p>
+<h4>在自己的数据上怎么试</h4>
+<p class="takeaway">用独立受试者录静息、打字和步行三组数据，同步胸带。锁定同一个检测器和模板质量分数，只在开发集扫质量门槛。测试集并排报告合格窗口比例、被覆盖的总时长，以及在接受片段上与同时间段 ECG 的 RMSSD 比值和窗口误差。额外把 PPG 搏动序列平移半个搏动周期再评分，检查匹配容差会不会把错位当成命中。</p>
+<p class="sources"><a href="https://www.mdpi.com/1424-8220/26/24/7901">期刊全文</a>　·　<a href="https://mdpi-res.com/d_attachment/sensors/sensors-26-07901/article_deploy/sensors-26-07901.pdf">论文 PDF</a>　·　<a href="https://github.com/NibrasAz7/GalaxyPPG_HRV">作者代码和分析结果</a></p>
+</section>
+<section id="wrist-spectrogram" class="deep" data-paper-id="DOI:10.32604/cmes.2027.094626">
+<h3>把四路腕部信号变成图，2D CNN 多学到了什么？</h3>
+<p class="meta">《Computer Modeling in Engineering &amp; Sciences》期刊论文 · 2026 年 12 月 14 日在线首发 · Minh Nhut Ho 等</p>
+<p class="meta">Human Activity Recognition Based on Wrist PPG and Accelerometer Spectrograms with a Lightweight 2D CNN · DOI:10.32604/cmes.2027.094626</p>
+<p>手表上的三轴加速度已经能区分很多活动，叠加 PPG 以后还有多少收益？Ho 等在 PPG-DaLiA 的八类活动和 15 人留一评估上比较通道与输入表示，使用同一类腕部设备的数据。</p>
+<p>每个输入是 8 秒窗口，每 2 秒更新。PPG 做降采样，取 0.5–4 Hz 的 STFT。三轴加速度各取到 12 Hz。每通道的谱图做对数压缩、双线性缩放为 32 × 32，再堆成四通道图送入 5,200 个可训练参数的 2D CNN。PPG 和加速度的窗口宽度分别为 2 秒和 1 秒，照顾不同的频率和时间分辨率。缩放后的谱图尺寸相同，各通道竖轴对应的实际频带仍不同。</p>
+<figure class="figure"><a href="assets/2026-12-16/har-spectrogram.png" target="_blank" rel="noopener" aria-label="放大论文图 3"><img src="assets/2026-12-16/har-spectrogram.png" alt="PPG 和三轴加速度从原始波形生成四通道 STFT 谱图" loading="lazy"></a>
+<figcaption>看两路 STFT 各自的分析窗、频带与时间步长，最后叠成 32 × 32 × 4。 © 2026 Minh Nhut Ho、Hieu Trung Nguyen、Lua Thi Ngo、Kien Trong Nguyen，《Computer Modeling in Engineering &amp; Sciences》，<a href="https://file.techscience.com/files/onlinefirst/2026/12.14-1/TSP_CMES_94626/TSP_CMES_94626.pdf#page=5">原文图 3</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。由原论文 PDF 裁取图像区域并转为 PNG。</figcaption></figure>
+<h4>最值得看的对照</h4>
+<p>图 7 与表 1 中，四通道谱图 2D CNN 的平均准确率为 71.33%，同为 5,200 个可训练参数的四通道原始波形 1D CNN 为 68.66%。两者的宏平均 F₁ 分别为 70.91% 和 70.69%，差 0.22 个百分点。仅用加速度谱图已达到 68.74% 的宏平均 F₁。加入 PPG 后点估计上升 2.17 个百分点，配对检验 p=0.0833。这组数据更适合用来估计收益和波动，再决定是否值得采额外的通道。</p>
+<figure class="figure"><a href="assets/2026-12-16/har-accuracy.png" target="_blank" rel="noopener" aria-label="放大论文图 7"><img src="assets/2026-12-16/har-accuracy.png" alt="15 折留一人评估下四个模型的准确率与 macro-F1，带标准差" loading="lazy"></a>
+<figcaption>比较最右两组的红柱。均值几乎重合，误差棒表示 15 折之间的标准差。 © 2026 Minh Nhut Ho、Hieu Trung Nguyen、Lua Thi Ngo、Kien Trong Nguyen，《Computer Modeling in Engineering &amp; Sciences》，<a href="https://file.techscience.com/files/onlinefirst/2026/12.14-1/TSP_CMES_94626/TSP_CMES_94626.pdf#page=10">原文图 7</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。由原论文 PDF 裁取图像区域并转为 PNG。</figcaption></figure>
+<p class="sidenote">端侧实验、表 3 节译。在 ESP32-S3 上，将模型量化为 INT8 后，模型文件降至 10.26 KiB，推理工作区为 19.40 KiB。每 2 秒更新一次时，单次预处理约 21.16 ms，CNN 推理约 10.16 ms，计入循环开销后合计 31.67 ms。板上分类结果来自留出的 S1。</p>
+<figure class="figure"><a href="assets/2026-12-16/har-device.png" target="_blank" rel="noopener" aria-label="放大论文图 11"><img src="assets/2026-12-16/har-device.png" alt="ESP32-S3 浮点和 INT8 的预处理、推理、总延迟以及内存开销" loading="lazy"></a>
+<figcaption>左图分开报预处理、CNN 推理和总耗时。INT8 把推理降到 10.16 ms 后，预处理占总时长约三分之二。 © 2026 Minh Nhut Ho、Hieu Trung Nguyen、Lua Thi Ngo、Kien Trong Nguyen，《Computer Modeling in Engineering &amp; Sciences》，<a href="https://file.techscience.com/files/onlinefirst/2026/12.14-1/TSP_CMES_94626/TSP_CMES_94626.pdf#page=14">原文图 11</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。由原论文 PDF 裁取图像区域并转为 PNG。</figcaption></figure>
+<p>留一人结果来自同一公开数据集，分类标签取窗口内占多数的有效活动。只含未标转场的窗口被剔除。这个协议支持比较已知活动下的跨人表现，实际设备切换、过渡识别和电池续航需要单独测量。</p>
+<h4>在自己的数据上怎么试</h4>
+<p class="takeaway">在自己的腕部数据按人留出，做三个资源接近的版本，分别用三轴加速度谱图、四通道原始波形、四通道谱图。三者共用活动标签和窗口，再单独统计静坐、伏案、吃饭等易混类别的逐人 F₁。把最终版本上目标芯片，分别记录采样窗口填满后的预处理及推理时间，并保留转场样本检查响应延迟。</p>
+<p class="sources"><a href="https://www.techscience.com/CMES/online/detail/29484">期刊发布页</a>　·　<a href="https://file.techscience.com/files/onlinefirst/2026/12.14-1/TSP_CMES_94626/TSP_CMES_94626.pdf">论文 PDF</a>　·　<a href="https://github.com/mocminhdata/PPG-ACC-HAR">作者代码</a>　·　<a href="https://archive.ics.uci.edu/dataset/495/ppg">UCI 数据集</a></p>
+</section>
+<h2>扫读 3 篇</h2>
+<section id="transfer-sqi" class="scan" data-paper-id="DOI:10.1038/s41598-026-58783-6">
+<h3>换一个佩戴部位，用干净样本给模型定参照</h3>
+<p class="meta">2026 年《Scientific Reports》期刊论文 · 7 月 20 日首发 · Rawan S. Abdulsadig、Esther Rodriguez-Villegas</p>
+<p class="meta">Domain-independent PPG signal quality assessment framework via representation learning · DOI:10.1038/s41598-026-58783-6</p>
+<p>用三元组损失微调 PPG-PT，把窗口编码后，按它到干净参考样本的距离来判质量。摘要和结果显示，使用多人通用参考时，腕部 WCS 数据的 F₁ 约为 95%，颈部 AA 实验整体约为 70%，采集条件和参考配置各异。要做新设备信号质量评估，可以下载看 Methods 中的参考集构造。新设备开机样本若已经受压或低灌注，距离分数值得先做外部复核。</p>
+<p class="sources"><a href="https://www.nature.com/articles/s41598-026-58783-6">期刊全文</a>　·　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13683049/">PMC 全文</a></p>
+</section>
+<section id="wrists-dataset" class="scan" data-paper-id="DOI:10.3390/data2010001">
+<h3>八个人的老数据，适合先测一次运动掉点</h3>
+<p class="meta">《Data》2017 年卷期论文 · 2016 年 12 月 24 日在线首发 · Delaram Jarchi、Alexander J. Casson</p>
+<p class="meta">Description of a Database Containing Wrist PPG Signals Recorded during Physical Exercise with Both Accelerometer and Gyroscope Measures of Motion · DOI:10.3390/data2010001</p>
+<p>论文记录了跑台步行、跑步和不同阻力的骑行，下载包有腕部 PPG、加速度计、陀螺仪以及胸部 ECG 的人工 R 峰标注。PhysioNet 的实验说明强调，骑行 PPG 转成 WFDB 前做了 15 Hz 低通。适合下载来快速对照加速度或陀螺仪在运动去伪影里的增益。只有 8 人，采样率和硬件也较特殊，设备泛化仍需另找数据。</p>
+<p class="sources"><a href="https://www.mdpi.com/2306-5729/2/1/1">期刊全文</a>　·　<a href="https://www.physionet.org/content/wrist/1.0.0/">PhysioNet 数据及标注</a></p>
+</section>
+<section id="superlets" class="scan" data-paper-id="DOI:10.1038/s41467-020-20539-9">
+<h3>两个频率很近的短振荡，能在一张时频图上分开吗？</h3>
+<p class="meta">2021 年《Nature Communications》期刊论文 · 1 月 12 日首发 · Vasile V. Moca、Harald Bârzan 等</p>
+<p class="meta">Time-frequency super-resolution with superlets · DOI:10.1038/s41467-020-20539-9</p>
+<p>论文将同一中心频率、不同周期数的小波响应取几何平均，在时频图中分辨短暂且频率接近的振荡。图 1 可先读，适合做 EEG 睡眠纺锤波的候选特征，与 STFT 或常规小波做同一标注下的事件级对照。若只关心长窗口的平均心率，或计算预算很紧，可以先看图和作者代码，评估额外时频分辨率是否有用。</p>
+<p class="sources"><a href="https://www.nature.com/articles/s41467-020-20539-9">期刊全文</a>　·　<a href="https://github.com/TransylvanianInstituteOfNeuroscience/Superlets">作者实现</a></p>
+</section>
+<a class="previous" href="index.html">← 全部期次</a>
+</main>
+<footer class="footer">AI 论文手记 · 2026 年 12 月 16 日</footer>
+</div>
+</body>
+</html>
