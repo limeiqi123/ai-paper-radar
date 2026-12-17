@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="AcceleRest 用呼吸频带做预训练，在两个独立队列验证腕部睡眠分期。再读一篇 EEG 经典对照，看窗口切分怎样抬高测试分数。">
+<title>只戴加速度计，能分几种睡眠？｜AI 论文手记</title>
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>只戴加速度计，能分几种睡眠？</h1>
+<p class="dek">AcceleRest 用呼吸频带做预训练，在两个独立队列验证腕部睡眠分期。再读一篇 EEG 经典对照，看窗口切分怎样抬高测试分数。</p>
+<div class="byline"><time datetime="2026-12-17">2026 年 12 月 17 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期五篇</h2><ol>
+<li><a href="#accelerest">腕部睡眠 · 呼吸频带预训练</a></li>
+<li><a href="#eeg-leakage">经典补读 · EEG 窗口切分泄漏</a></li>
+<li><a href="#ipg-ppg">双模态脉搏波 · IPG 与 PPG</a></li>
+<li><a href="#senzea">纵向可穿戴 · 用个人基线检测持续变化</a></li>
+<li><a href="#beats">音频迁移 · BEATs 的离散预训练目标</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p>只有腕部加速度时，静躺不动和真正睡着看起来很像。AcceleRest 尝试利用呼吸带来的细微运动来补足信息。它在外部队列上分清醒、NREM 和 REM，比进一步区分浅睡与深睡容易得多。第二篇精读追问一个同样实际的问题，测试集里的记录究竟来自谁？</p>
+<h2>精读 2 篇</h2>
+<section id="accelerest" class="deep" data-paper-id="DOI:10.1038/s44323-026-00116-x">
+<h3>让模型先学腕部的微弱呼吸运动，再做睡眠分期</h3>
+<p class="meta">2026 年《npj Biological Timing and Sleep》期刊论文 · 12 月 15 日首发 · Niels Rasmus Lorenzen、Andreas Brink-Kjær、Poul Jennum 等</p>
+<p class="meta">AcceleRest: a physiology-aware masked autoencoder for wrist accelerometer-based sleep staging and apnea evaluation · DOI:10.1038/s44323-026-00116-x</p>
+<p>把腕部加速度压成活动计数后，安静清醒的片段很容易被当成睡眠。Lorenzen 等保留原始三轴信号，用 UK Biobank 约 70 万人日的腕部加速度做掩码预训练，再用不同设备、不同队列的多导睡眠监测（PSG）标注做评估。下游验证合计 478 条记录，睡眠分期涉及六个队列。</p>
+<p>模型一次接收 128 分钟、30 Hz 的三轴数据，以 30 秒为一个片段，随机掩盖 60%。重建损失针对掩码片段的频谱幅度，只纳入标准差低于 0.015 g 的低活动片段。目标保留直流分量，并把 0.13–0.6 Hz 的呼吸频带放大 1000 倍。预训练完成后冻结编码器，用 PSG 标签训练线性分类头。放大是在构造训练目标时做的，下游仍输入原始腕部加速度。</p>
+<figure class="figure"><a href="assets/2026-12-17/accelerest-objective.png" target="_blank" rel="noopener" aria-label="打开大图"><img src="assets/2026-12-17/accelerest-objective.png" alt="按训练步骤自绘的 AcceleRest 示意图，标出采样率、片段长度、掩码比例和呼吸频带" loading="lazy"></a><figcaption>顺着左到右看。低活动筛选只作用于预训练损失。右侧的分期和呼吸事件标签来自 PSG。 原文图 7 · 本文依据 Methods 独立绘制。<a href="https://www.nature.com/articles/s44323-026-00116-x/figures/7">查看原文图</a>。</figcaption></figure>
+<h4>最值得看的对照</h4>
+<p>可直接比较两种训练目标的实验在 TBI 训练集的五折线性评估里。呼吸目标与脉搏目标的宏平均 F1 分别是 0.506 ± 0.039 和 0.413 ± 0.012，REM 的 F1 分别是 0.474 和 0.283。换到全程留出的 Health 与 SleepAccel 两个队列，清醒／NREM／REM 三分类的逐人平均 F1 为 0.648 ± 0.148。复现时可用正文和补充表 3–5 对齐逐人汇总方式。</p>
+<figure class="figure"><a href="assets/2026-12-17/accelerest-ablation.png" target="_blank" rel="noopener" aria-label="打开大图"><img src="assets/2026-12-17/accelerest-ablation.png" alt="呼吸与脉搏预训练在 TBI 五折评估上的宏平均、觉醒和 REM F1，含标准差误差棒" loading="lazy"></a><figcaption>看 REM 两柱和宏平均两柱。图中节选的是 TBI 训练集五折对照，误差棒是折间标准差。 原文图 2a · 本文依据正文数字重绘。<a href="https://www.nature.com/articles/s44323-026-00116-x/figures/2">查看原文图</a>。</figcaption></figure>
+<p class="sidenote">结果部分《Sleep scoring performance》节译。外部测试把状态分为清醒和睡眠时，逐人平均宏 F1 为 0.783 ± 0.116。分为清醒、浅睡、深睡、REM 四类后，F1 为 0.468 ± 0.119。图 3 显示，外部数据里有较多浅睡片段被判成深睡。</p>
+<p>呼吸暂停是另一个任务。表 2 合并内外部测试后，重度暂停的特异度为 96.5%，灵敏度为 57.9%，外部队列只有两例重度病例。对睡眠分期而言，模型使用 128 分钟上下文，逐人评估还融合了多个滑动上下文的预测。短窗口实时部署需要重新计量准确率和延迟。</p>
+<h4>在自己的数据上怎么试</h4>
+<p class="takeaway">如果你做腕部 PPG 分期，可以锁定同一数据划分、编码器和线性头，只改预训练目标。一组重建全频谱，另一组额外强调经呼吸参考验证过的频带。留一台设备作外部测试，同时报告逐人宏 F1、REM 召回和浅睡／深睡混淆。再按低活动与体动窗口检查增益，避免把运动伪影恰好落入呼吸频带当作生理信息。</p>
+<p class="sources"><a href="https://www.nature.com/articles/s44323-026-00116-x">期刊全文与补充材料</a>　·　<a href="https://www.nature.com/articles/s44323-026-00116-x/figures/3">原文图 3 · 外部混淆矩阵</a>　·　<a href="https://github.com/NielsRLorenzen/AcceleRest">作者代码与权重</a></p>
+</section>
+<section id="eeg-leakage" class="deep" data-paper-id="DOI:10.3389/fnins.2024.1373515">
+<h3>同一网络，换成按人留出后准确率从 99.8% 降到 53.0%</h3>
+<p class="meta">2024 年《Frontiers in Neuroscience》期刊论文 · 1 月 17 日预印本首发 · 5 月 3 日期刊上线 · Geoffrey Brookshire、Jake Kasper 等</p>
+<p class="meta">Data leakage in deep learning studies of translational EEG · DOI:10.3389/fnins.2024.1373515</p>
+<p>切脑电窗口能增加样本数量，但来自同一个人的片段往往共享稳定的波形、采集条件和背景噪声。Brookshire 等做了两个对照。一是用 98 人的静息 EEG 区分阿尔茨海默病所致痴呆与主观认知受损，两组各 49 人。二是用 Siena 头皮 EEG 区分癫痫发作与非发作片段。</p>
+<p>每个任务复用已有 CNN，各自比较两种验证规则。按窗口留出时，同一个人的片段可分到训练和测试集。按人留出时，一个人的所有片段都归入同一侧。第一个任务的输入已经切成互不重叠的 2 秒片段，因此即使没有共用原始采样点，按窗口留出仍可让同一个人的特征同时进入训练和测试。</p>
+<figure class="figure"><a href="assets/2026-12-17/eeg-split-fig1.png" target="_blank" rel="noopener" aria-label="打开大图"><img src="assets/2026-12-17/eeg-split-fig1.png" alt="三名受试者的三折交叉验证示意，每个格子代表一个脑电窗口" loading="lazy"></a><figcaption>灰框是一名受试者。按人留出时，属于同一个灰框的窗口始终成组进入训练集或测试集。 原图 1 · Brookshire 等，Frontiers in Neuroscience 18, 1373515 · 仅转为 PNG。<a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2024.1373515/full#F1">查看原文图</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<h4>最值得看的对照</h4>
+<p>图 2 左侧，静息 EEG 的准确率从窗口留出的 99.8% 降到按人留出的 53.0%，按人结果的 95% 区间为 43.1%–64.8%，包含 50%。同一对照在发作识别上是 79.1% 与 65.1%。发作标签在同一人内也会变化，按窗口留出仍会明显高估新受试者上的成绩。</p>
+<figure class="figure"><a href="assets/2026-12-17/eeg-split-fig2.png" target="_blank" rel="noopener" aria-label="打开大图"><img src="assets/2026-12-17/eeg-split-fig2.png" alt="阿尔茨海默病分类与发作片段分类在两种切分下的测试准确率箱线图" loading="lazy"></a><figcaption>左图的标签按人定义，右图的发作标签随片段变化。箱体表示四分位距，横线为中位数。 原图 2 · Brookshire 等，Frontiers in Neuroscience 18, 1373515 · 仅转为 PNG。<a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2024.1373515/full#F2">查看原文图</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<p class="sidenote">§3.2、图 4 节译。作者审查了 63 篇使用深度网络做 EEG 临床分类的研究，有 17 篇（27.0%）能从论文描述中明确确认，各受试者的数据只进入训练集或测试集的一边。</p>
+<p>两个任务使用的输入和网络不同，分数下降幅度应在各自任务内解读。综述样本来自作者的非穷尽检索，17/63 反映这批论文的报告情况。如果目标是给同一个人做个体化校准，更贴近部署的对照是用他过去的会话校准，再留出未来会话。</p>
+<h4>在自己的数据上怎么试</h4>
+<p class="takeaway">挑一个 EEG 或 PPG 任务，固定窗口、网络、训练轮数和类别权重，同时跑一次随机窗口切分和一次受试者分组切分。先锁定外层按人测试折，再在其训练折内做归一化、增强和调参。主表报告逐人结果与按人自举区间。对高重叠滑窗，再核对每个窗口的原始记录编号和时间范围。</p>
+<p class="sources"><a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2024.1373515/full">期刊论文与 Keras 补充材料</a>　·　<a href="https://physionet.org/content/siena-scalp-eeg/1.0.0/">Siena 开放数据</a></p>
+</section>
+<h2>扫读 3 篇</h2>
+<section id="ipg-ppg" class="scan" data-paper-id="DOI:10.1038/s44401-026-00172-2">
+<h3>阻抗脉搏波和光学脉搏波各自留下什么？</h3>
+<p class="meta">2026 年《npj Health Systems》期刊论文 · 12 月 16 日首发 · Seamus Thomson、Seobin Jung 等</p>
+<p class="meta">Deep-tissue hemodynamic sensing: comparative morphological analysis and single-occasion blood pressure status classification using bioimpedance and photoplethysmography · DOI:10.1038/s44401-026-00172-2</p>
+<p>261 人的同步 IPG、PPG 用于逐搏形态聚类和单次测量的血压状态分类。训练集内部五折中，表现最好的前臂 IPG 与腕背 PPG 配置的 AUC 分别为 0.72 和 0.70，位置也不同。特征选择没有完全嵌套，42 人独立测试集尚未使用。做多部位脉搏形态分析值得下载，先看图 7–9 和位置控制。数据需按作者指引申请。</p>
+<p class="sources"><a href="https://www.nature.com/articles/s44401-026-00172-2">期刊全文</a>　·　<a href="https://github.com/Google-Health/consumer-health-research/tree/main/">作者机构的数据申请入口</a></p>
+</section>
+<section id="senzea" class="scan" data-paper-id="arXiv:2612.20929">
+<h3>一位老人自己的基线，能解释多少持续异常？</h3>
+<p class="meta">2026 年 arXiv 预印本 · 12 月 13 日提交 v1（UTC） · Petar Šolić 等</p>
+<p class="meta">SenZea: Decoding wearable physiological signatures of health deterioration in the elderly · arXiv:2612.20929</p>
+<p>研究把心率、腕温和活动相对个人基线的偏离作为证据，再在时序中累积。养老机构采集覆盖 31 人，报告健康与患病状态 F1 的评估只覆盖 4 人，分别为 0.836 和 0.673。做长期趋势告警可以先看方法和扩展数据，再用独立受试者和时间段检验误报。若目的是直接复现训练，可先不下载，个体数据与代码均未开放。</p>
+<p class="sources"><a href="https://arxiv.org/abs/2612.20929">arXiv 版本页</a>　·　<a href="https://arxiv.org/html/2612.20929v1">预印本全文</a></p>
+</section>
+<section id="beats" class="scan" data-paper-id="arXiv:2212.09058">
+<h3>从音频借一个思路，遮住片段后预测离散标记</h3>
+<p class="meta">ICML 2023 会议论文 · 2022 年 12 月 18 日 arXiv 首版 · Sanyuan Chen、Yu Wu 等</p>
+<p class="meta">BEATs: Audio Pre-Training with Acoustic Tokenizers · arXiv:2212.09058</p>
+<p>BEATs 先用随机投影和码本把声音片段量化，再让模型预测被遮住的离散标记。后续用上一轮模型蒸馏新的分词器。值得下载 §3.2 和图 1，借鉴到未标注 EEG 或 PPG 的片段预训练。先检验码本是否主要按设备或采样率聚类，并单独检查罕见形态会不会被量化吞掉。</p>
+<p class="sources"><a href="https://proceedings.mlr.press/v202/chen23ag.html">ICML 正式论文</a>　·　<a href="https://github.com/microsoft/unilm/tree/master/beats">作者代码与模型</a></p>
+</section>
+<a class="previous" href="index.html">← 全部期次</a>
+</main>
+<footer class="footer">AI 论文手记 · 2026 年 12 月 17 日</footer>
+</div>
+</body>
+</html>
