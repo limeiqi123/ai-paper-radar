@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="一篇新综述拆查影像指导的 ECG 模型如何做外部验证，再补读六款腕部设备的 PPG 心率对照。本期也看低血糖时间泄漏与房颤噪声压力测试。">
+<title>ECG 模型换医院，先查什么？｜AI 论文手记</title>
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>ECG 模型换医院，先查什么？</h1>
+<p class="dek">一篇新综述拆查影像指导的 ECG 模型如何做外部验证，再补读六款腕部设备的 PPG 心率对照。本期也看低血糖时间泄漏与房颤噪声压力测试。</p>
+<div class="byline"><time datetime="2026-12-18">2026 年 12 月 18 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期五篇</h2><ol>
+<li><a href="#ecg-imaging-external">ECG × 心脏影像 · 外部验证用了哪些数据？</a></li>
+<li><a href="#wearable-ppg-errors">经典补读 · 腕部光学心率误差</a></li>
+<li><a href="#cgm-leakage">连续监测 · 低血糖模型的时间泄漏</a></li>
+<li><a href="#real-noise-af">可穿戴 ECG · 合成噪声和真实噪声</a></li>
+<li><a href="#imagenet-corruption">视觉迁移 · 按干扰类型测鲁棒性</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p>一篇 ECG 论文说在另一家医院做过验证，下载前可以先查两行方法。测试医院的标签有没有用于拟合读出层？测试时患者还要做影像吗？这两点决定结果能否迁到只有 ECG 的场景。另一篇精读从腕部 PPG 出发，看看换设备、换动作后，心率误差该怎么报。</p>
+<h2>精读 2 篇</h2>
+<section id="ecg-imaging-external" class="deep" data-paper-id="DOI:10.3390/bioengineering13121574">
+<h3>说是外部验证，换一家医院就能直接跑吗？</h3>
+<p class="meta">2026 年《Bioengineering》系统综述 · 12 月 16 日首发 · Junqing Wang、Wantong Wang、Xinli Song 等</p>
+<p class="meta">Cardiac Imaging-Guided Learning for ECG-Based Assessment of Cardiac Structure and Function: A Systematic Review · DOI:10.3390/bioengineering13121574</p>
+<p>如果目标是用 ECG 估计当前的心脏结构或功能，训练时可借超声或心脏磁共振（CMR）指导模型。Wang 等把研究问题限定在至少有一项推理任务无需输入受测患者自身影像的工作上。检索与更新截至 2026 年 10 月 29 日，纳入 19 篇报告，归并为 14 个研究系列。预印本、会议版和期刊版里重复报告的工作只选一个代表来源。</p>
+<p>读图 2 时要同时看两个维度。横轴记录目标医院的数据参与了什么。整条流程冻结、无标签适配、重校阈值、用本地标签拟合读出层各占一列。纵轴问数据来自哪里，区分同源和外部来源。作者再复核最终结局是否反映当前结构或功能、受测者是否要提供影像、开发与测试是否按人独立，以及模型和阈值是否在测试前锁定。</p>
+<figure class="figure"><a href="assets/2026-12-18/imaging-review-fig1.png" target="_blank" rel="noopener" aria-label="放大图 1"><img src="assets/2026-12-18/imaging-review-fig1.png" alt="综述检索筛选流程，显示 19 篇报告归并到 14 个研究系列" loading="lazy"></a>
+<figcaption>先看最下方的 19 与 14。一个研究系列可能有多个公开版本，后面的统计以 14 个代表来源为基础。 Junqing Wang、Wantong Wang、Xinli Song 等，《Bioengineering》13(12), 1574，<a href="https://mdpi-res.com/bioengineering/bioengineering-13-01574/article_deploy/html/images/bioengineering-13-01574-g001.png">原文图 1</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<h4>查清这 11 个设置</h4>
+<p>14 个代表来源有 78 个评估设置，其中 33 个在外部来源，11 个报告为固定流程。表 4 按患者输入把这 11 个设置拆成 13 条评估路径。有 6 条的结局或输入不符合目标条件，另 7 条的信息不足以核实全部条件。对于无需患者影像、预测当前心脏结构或功能的任务，作者没有找到条件全部有据可查的独立外部评估。信息缺失只表示证据尚未核实。</p>
+<figure class="figure"><a href="assets/2026-12-18/imaging-review-fig2.png" target="_blank" rel="noopener" aria-label="放大图 2"><img src="assets/2026-12-18/imaging-review-fig2.png" alt="78 个评估设置按来源和目标域数据用途组成的计数矩阵" loading="lazy"></a>
+<figcaption>沿 O3 行看 33 个外部设置，再看 A0 列的 11 个。A0 是报告中描述为固定流程的初筛分类，是否符合全部条件要查表 4。 Junqing Wang、Wantong Wang、Xinli Song 等，《Bioengineering》13(12), 1574，<a href="https://mdpi-res.com/bioengineering/bioengineering-13-01574/article_deploy/html/images/bioengineering-13-01574-g002.png">原文图 2</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<p class="sidenote">§2.4 与 §3.4 节译。只要用目标医院的标签训练了读出层，哪怕 ECG 编码器始终冻结，也仍属于对目标来源进行了拟合。作者把这种做法与固定整条流程的评估分别统计。</p>
+<p>综述评估的是已有证据，代表研究常同时改动预训练数据、架构和目标函数。观察到的性能差值很难归因到影像指导这一个环节。综述也未直接检索 medRxiv，技术判断适用于有记录的纳入范围。具体模型能否从医院 12 导联迁到手表单导联，还要另做输入一致性验证。</p>
+<h4>在自己的数据上怎么试</h4>
+<p class="takeaway">若你正做 ECG 表征迁移，固定训练队列、ECG 导联配置、网络、标签预算和分类头，只切换有无影像指导目标。把整条流程先锁定，再在另一院或另一设备上的按人留出队列测相同的结局，报告 AUROC、校准和出数覆盖率。若项目允许目标域校准，预留独立的校准子集，额外报告校准后的指标。</p>
+<p class="sources"><a href="https://www.mdpi.com/2306-5354/13/12/1574">期刊全文</a>　·　<a href="https://www.mdpi.com/article/10.3390/bioengineering13121574/s1">作者补充材料、核查表和代码</a></p>
+</section>
+<section id="wearable-ppg-errors" class="deep" data-paper-id="DOI:10.1038/s41746-020-0226-6">
+<h3>两块表测同一个人，为什么还要分动作看误差？</h3>
+<p class="meta">2020 年《npj Digital Medicine》期刊论文 · 2 月 10 日首发 · Brinnae Bent、Benjamin A. Goldstein 等</p>
+<p class="meta">Investigating sources of inaccuracy in wearable optical heart rate sensors · DOI:10.1038/s41746-020-0226-6</p>
+<p>验收手表心率时，一个跨任务平均值可能掩盖不同条件下的偏差。Bent 等让 53 名参与者测试六款设备，约均衡覆盖 Fitzpatrick Ⅰ–Ⅵ 分组。每轮做静坐、节律深呼吸、步行、恢复和打字，设备分三轮佩戴。Bittium Faros 180 胸部 ECG 是各轮的参考。</p>
+<p>作者对齐各设备报告的心率与同步 ECG 心率，比较绝对误差、带符号误差，并另外看消费设备的采样缺失情况。图 2 把肤色、设备和活动拆开，图 3 则把设备的静息与活动结果并排。由于部分设备按算法改变输出频率，缺失比例以预期采样率为基准，有时会出现负值。</p>
+<figure class="figure"><a href="assets/2026-12-18/bent-fig2.png" target="_blank" rel="noopener" aria-label="放大图 2"><img src="assets/2026-12-18/bent-fig2.png" alt="六个 Fitzpatrick 分组及六款设备在静息和活动中的心率误差图" loading="lazy"></a>
+<figcaption>可先读 c、d 分图的分组 MAE，再到 e、f 看设备内分层。误差单位为 bpm，误差棒为 95% 置信区间。 Brinnae Bent、Benjamin A. Goldstein、Warren A. Kibbe、Jessilyn P. Dunn，《npj Digital Medicine》3, 18，<a href="https://www.nature.com/articles/s41746-020-0226-6/figures/2">原文图 2</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<h4>同一设备，在不同动作中的变化</h4>
+<p>按图 3a 和补充表 3，Apple Watch 4 的 MAE 在静息、步行条件下分别为 4.4 和 4.6 bpm，Xiaomi Mi Band 3 则为 10.2 和 13.8 bpm。整体活动时的绝对误差平均比静息高约 30%，但各设备变化不同。全体样本的模型未检出肤色总体效应，设备与肤色的交互达到显著。分组人数、设备型号和任务范围都影响这个结论能推多远。</p>
+<figure class="figure"><a href="assets/2026-12-18/bent-fig3.png" target="_blank" rel="noopener" aria-label="放大图 3"><img src="assets/2026-12-18/bent-fig3.png" alt="六款腕部设备的静息和活动心率误差，以及消费设备的缺失值分析" loading="lazy"></a>
+<figcaption>a 给出各设备的 MAE。图中暖色表示活动，冷色表示静息。c 的分母依赖设备预期采样率，阅读时留意负值定义。 Brinnae Bent、Benjamin A. Goldstein、Warren A. Kibbe、Jessilyn P. Dunn，《npj Digital Medicine》3, 18，<a href="https://www.nature.com/articles/s41746-020-0226-6/figures/3">原文图 3</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<p class="sidenote">结果部分《Wearables accuracy during rhythmic activity》节译。打字时所有受测设备的 MAE 都高于静息。除 Apple Watch 与 Empatica E4 外，打字误差通常接近步行。带符号误差也随动作变化，因此只报 MAE 会漏掉偏移方向。</p>
+<p>研究对象是 2019 年采集的设备输出心率，包含各设备固件与内部处理的综合影响。它可以作为评价设计的参照，硬件或固件更新后需要复测。公开数据条目的主要内容也是时间对齐的心率值，下载文件需签数据使用协议。</p>
+<h4>在自己的数据上怎么试</h4>
+<p class="takeaway">如果目标是检查步频锁定，可在同一人、同一腕带上记录静坐、打字、两档步频，并同步保存 ECG 与加速度。把心率错误窗口画在参考心率与步频的差值上，比较接近与远离步频时的 MAE、带符号偏差和可评估时长。把固件版本、输出间隔与节律切换时的延迟一起入表。</p>
+<p class="sources"><a href="https://www.nature.com/articles/s41746-020-0226-6">期刊全文</a>　·　<a href="https://github.com/Big-Ideas-Lab/STEP">作者代码</a>　·　<a href="https://www.physionet.org/content/bigideaslab-step-hr-smartwatch/1.0/">PhysioNet 数据条目</a></p>
+</section>
+<h2>扫读 3 篇</h2>
+<section id="cgm-leakage" class="scan" data-paper-id="DOI:10.3390/computers15120949">
+<h3>只给模型记录时间，也能拿到 0.96 AUC</h3>
+<p class="meta">2026 年《Computers》期刊论文 · 12 月 15 日首发 · Hamza Abu Owida 等</p>
+<p class="meta">Temporal Leakage in the Evaluation of Wearable Hypoglycemia Detection: A Re-Evaluation of a Multimodal Deep Learning Pipeline · DOI:10.3390/computers15120949</p>
+<p>作者在八名 1 型糖尿病成人的 PhysioCGM 数据上重跑 ECG、PPG、皮电融合管线。摘要译读，随机切分时 ECG 与融合的中位 AUC 均为 0.94，只用记录时间的基线为 0.96。按整天留出后，各模型中位 AUC 为 0.47–0.53。做纵向异常检测值得下载代码和划分表，借鉴只用时间的基线以及向前验证。数值限定于该样本和评估任务。</p>
+<p class="sources"><a href="https://www.mdpi.com/2073-431X/15/12/949">期刊全文</a>　·　<a href="https://doi.org/10.5281/zenodo.23042242">作者复现代码与划分记录</a></p>
+</section>
+<section id="real-noise-af" class="scan" data-paper-id="DOI:10.1088/1873-4030/aec779">
+<h3>都标成 3 dB，房颤分类器为什么掉分不同？</h3>
+<p class="meta">2026 年《Medical Engineering &amp; Physics》期刊论文 · 12 月 10 日在线首发 · Chuelwon Lee</p>
+<p class="meta">Does simulated-noise stress testing predict real free-living degradation of wearable ECG atrial fibrillation detection? A quality-matched equivalence study · DOI:10.1088/1873-4030/aec779</p>
+<p>用两个房颤检测器，把 CPSC 2021 与 SHDB-AF 的真实低质窗口分箱，再与类别和质量相近的加噪窗口做等效检验。摘要译读，在 3 dB 下，噪声类型不同带来的 AUROC 下降介于 0.006 和 0.181，许多等效检验因区间过宽而无法下结论。做 ECG 去噪或鲁棒性评测值得下载方法，借它把真实窗口与模拟窗口分开报分数。</p>
+<p class="sources"><a href="https://iopscience.iop.org/article/10.1088/1873-4030/aec779">期刊发布页</a>　·　<a href="https://physionet.org/content/cpsc2021/1.0.0/">CPSC 2021 数据</a></p>
+</section>
+<section id="imagenet-corruption" class="scan" data-paper-id="arXiv:1903.12261">
+<h3>借 ImageNet-C 的组织方式，把伪影分开测</h3>
+<p class="meta">ICLR 2019 会议论文 · 2018 年 7 月 4 日早期稿 · 2019 年 3 月 28 日存档会议版本 · Dan Hendrycks、Thomas Dietterich</p>
+<p class="meta">Benchmarking Neural Network Robustness to Common Corruptions and Perturbations · arXiv:1903.12261</p>
+<p>§3 译读，ImageNet-C 为常见图像退化定义类型和强度等级，让模型在同一组固定样本上对照。做 PPG 心率或 ECG 逐搏分类，可借它组织轻重分层，对运动干扰、接触中断、增益跳变分别报指标。值得下载看看基准结构。传感器干扰的强度要用真正采到的伪影校准，模拟脱落也会改变任务的可评估范围。</p>
+<p class="sources"><a href="https://arxiv.org/abs/1903.12261">arXiv 正式会议版本</a>　·　<a href="https://github.com/hendrycks/robustness">作者代码与基准说明</a></p>
+</section>
+<a class="previous" href="index.html">← 全部期次</a>
+</main>
+<footer class="footer">AI 论文手记 · 2026 年 12 月 18 日</footer>
+</div>
+</body>
+</html>
