@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="三套运动想象 EEG 数据比较在线协方差对齐与低秩修正，再用 YASA 经典论文看 N1 和睡眠转场为何难分。">
+<title>脑电换一天测，怎么对齐？｜AI 论文手记</title>
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>脑电换一天测，怎么对齐？</h1>
+<p class="dek">三套运动想象 EEG 数据比较在线协方差对齐与低秩修正，再用 YASA 经典论文看 N1 和睡眠转场为何难分。</p>
+<div class="byline"><time datetime="2026-12-19">2026 年 12 月 19 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期五篇</h2><ol>
+<li><a href="#online-eeg-alignment">跨会话 EEG · 在线协方差对齐</a></li>
+<li><a href="#yasa-sleep">经典补读 · YASA 单导联、N1 与转场</a></li>
+<li><a href="#beatai">单导联贴片 · 术后房颤的持续性基线</a></li>
+<li><a href="#postop-actigraphy">术后睡眠 · XGBoost 与活动记录基线</a></li>
+<li><a href="#tent">视觉迁移 · Tent 的无标签测试时适配</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p>上周训练好的脑电模型，今天换一场记录，电极接触和背景节律都可能变。若手头只有刚采到的无标签信号，可以用过去几段的协方差重新定位参考点。第一篇把这个过程按时间顺序重放。第二篇回到睡眠分期，用经典的 YASA 做参照，看看总体分数之外还要读哪些图。</p>
+<h2>精读 2 篇</h2>
+<section id="online-eeg-alignment" class="deep" data-paper-id="DOI:10.3390/signals7060123">
+<h3>对齐只保留几个方向时，应该先保留哪几个？</h3>
+<p class="meta">2026 年《Signals》期刊论文 · 12 月 18 日首发 · Boning Li</p>
+<p class="meta">Task-Informed Low-Rank Correction for Online Riemannian Alignment in Motor-Imagery BCI · DOI:10.3390/signals7060123</p>
+<p>同一个人换一天做运动想象，协方差矩阵会同时反映神经状态和录制条件的变化。如果希望保留已训练好的解码器，可以先改输入的参考点。Li 在 Yang2025、OpenBMI 和 Shin2017A 三个二分类数据集上做逐试次回放，共 134 人、214 个目标会话。</p>
+<p>先在源会话训练切空间特征、标准化器和逻辑回归。目标会话开始时清空历史，每次用前面试次的协方差估计参考，给当前试次预测，再把它加入先进先出队列。完整对齐校正参考之间的所有方向。低秩实验只改变对齐修正的秩，保持特征维度和解码器固定。几何基线按变形特征值绝对值选方向。TIES 还把冻结解码器对这个方向的局部敏感程度乘进去。TWSC 则改变低秩近似用的误差权重。</p>
+<figure class="figure"><a href="assets/2026-12-19/signals-fig1.png" target="_blank" rel="noopener" aria-label="放大原文图 1"><img src="assets/2026-12-19/signals-fig1.png" alt="源会话训练、目标会话先预测后更新以及三种同秩修正的流程" loading="lazy"></a>
+<figcaption>看图 1b 的回环。当前试次要等预测完成，才进入更新参考的队列。 Boning Li，《Signals》7(6), 123，<a href="https://mdpi-res.com/signals/signals-07-00123/article_deploy/html/images/signals-07-00123-g001.png">原文图 1</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<h4>对齐要保留多少信息？</h4>
+<p>完整在线对齐较不对齐，三套数据的平衡准确率分别增加 4.248、6.519 和 3.103 个百分点。有意思的是，前三个变形方向已占 56.37%–71.15% 的能量，按绝对特征值只保留这三个方向时，准确率仍比完整对齐少 1.574–2.273 个百分点。这里的能量衡量参考矩阵的变形，不能用来直接估计解码损失。</p>
+<figure class="figure"><a href="assets/2026-12-19/signals-fig2.png" target="_blank" rel="noopener" aria-label="放大原文图 2"><img src="assets/2026-12-19/signals-fig2.png" alt="前三个变形方向的能量、修正秩扫描和保留能量阈值实验" loading="lazy"></a>
+<figcaption>图 2a 读前三个方向的能量比例，图 2c 读不同能量阈值下的平衡准确率差。横向虚线表示预设的 −0.5 个百分点界限。 Boning Li，《Signals》7(6), 123，<a href="https://mdpi-res.com/signals/signals-07-00123/article_deploy/html/images/signals-07-00123-g002.png">原文图 2</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<p class="sidenote">§4.2 节译。秩和权重先在 OpenBMI 上定好，再到 Yang2025 和 Shin2017A 验证。固定的秩五 TWSC 相对同秩几何基线，平衡准确率平均高 0.260 个百分点，95% 区间为 −0.590 至 1.126 个百分点。这个区间同时容纳小幅下降和小幅上升。</p>
+<figure class="figure"><a href="assets/2026-12-19/signals-fig3.png" target="_blank" rel="noopener" aria-label="放大原文图 3"><img src="assets/2026-12-19/signals-fig3.png" alt="探索性的同秩五修正结果及其按人配对的区间" loading="lazy"></a>
+<figcaption>图 3 的结果含用于开发的 OpenBMI，右栏 TWSC 使用 η=0.3。正文另报两套留出数据上 η=0.1 的固定配置结果。 Boning Li，《Signals》7(6), 123，<a href="https://mdpi-res.com/signals/signals-07-00123/article_deploy/html/images/signals-07-00123-g003.png">原文图 3</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<p>论文考察的是同一人跨会话的二分类运动想象。测试回放按试次取已有的事件时间，不能从中推出无事件标记时的实时解码成绩。低秩限制针对参考修正，协方差和切空间特征仍用全维度，芯片上的耗时与存储还需实测。</p>
+<h4>在自己的数据上怎么试</h4>
+<p class="takeaway">在自己的多导生理信号上固定源会话分类器，按时间重放目标会话。先比较不对齐、完整对齐和同秩低秩对齐。各分支用同一批历史窗口，会话切换时清空，先输出预测再更新。用开发集选择队列长度与秩，在测试中报告平衡准确率的逐人差值，单看会话开始和体动增多时的变化。</p>
+<p class="sources"><a href="https://www.mdpi.com/2624-6120/7/6/123">期刊全文</a>　·　<a href="https://www.mdpi.com/article/10.3390/signals7060123/s1">作者补充数据与分析脚本</a></p>
+</section>
+<section id="yasa-sleep" class="deep" data-paper-id="DOI:10.7554/eLife.70092">
+<h3>睡眠分期接近 87%，为什么还得专门看转场？</h3>
+<p class="meta">2021 年《eLife》期刊论文 · 5 月 28 日预印本首发 · 10 月 14 日期刊上线 · Raphael Vallat、Matthew P. Walker</p>
+<p class="meta">An open-source, high-performance tool for automated sleep staging · DOI:10.7554/eLife.70092</p>
+<p>做头带或耳周脑电时，YASA 可以当一把简单的尺。它用多导睡眠监测（PSG）人工分期做监督，用可解释的特征和树模型逐 30 秒预测五个阶段。训练和测试横跨多个队列，另在完全未见的 Dreem Open Dataset 上与多位人工评分者的共识比较。</p>
+<p>先从每个片段提取频带功率、功率比和波形统计，再把原始特征与跨片段平滑、整夜标准化后的版本一起送入 LightGBM。平滑同时用到居中的 7.5 分钟窗口和仅取过去 2 分钟的窗口。论文还比较了通道配置，完整模型包含一导 EEG、一导眼电、一导肌电和年龄、性别。</p>
+<figure class="figure"><a href="assets/2026-12-19/yasa-fig1.jpg" target="_blank" rel="noopener" aria-label="放大原文图 1"><img src="assets/2026-12-19/yasa-fig1.jpg" alt="585 夜测试集逐夜准确率、置信度关系和五分类混淆矩阵" loading="lazy"></a>
+<figcaption>图 1C 按人工标注逐行汇总。N1 行有 27.5% 被判成 N2，15.1% 被判成清醒。 Raphael Vallat、Matthew P. Walker，《eLife》10, e70092，<a href="https://elifesciences.org/articles/70092/figures#fig1">原文图 1</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<h4>总体准确率和 N1 召回</h4>
+<p>测试集 1 有 585 夜。按夜取中位数，完整模型的准确率是 87.46%，单导 EEG 是 85.12%。同一测试集里，完整模型的 N1 召回只有 45.4%，逐夜 N1 F1 的中位数为 0.432。若总准确率稳定却在入睡边界出错，先查 N1 和清醒的混淆，再看有多少夜的 N1 样本太少。</p>
+<figure class="figure"><a href="assets/2026-12-19/yasa-fig2.jpg" target="_blank" rel="noopener" aria-label="放大原文图 2"><img src="assets/2026-12-19/yasa-fig2.jpg" alt="年龄、体重指数、性别、族群、呼吸暂停指数和转场对准确率的影响" loading="lazy"></a>
+<figcaption>直接看图 2F 的稳定与转场两列。转场按人工标注的阶段转换界定，范围是前后各 1.5 分钟。 Raphael Vallat、Matthew P. Walker，《eLife》10, e70092，<a href="https://elifesciences.org/articles/70092/figures#fig2">原文图 2</a>，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<p class="sidenote">结果部分《Moderator analyses》与图 2F 译读。按人工分期确定转场，距转场前后 1.5 分钟以内的片段平均准确率为 69.15%，稳定片段为 94.08%。这里报的是逐夜汇总的均值，前面的 87.46% 是总体逐夜准确率中位数。</p>
+<p>这组结果来自临床 PSG 的通道和参考配置。少导耳周或额部设备的伪影分布需要重新验证。整夜标准化和居中平滑会用到未来数据，要评估实时分期，需重新训练或验证只依赖历史的处理流程。</p>
+<h4>在自己的数据上怎么试</h4>
+<p class="takeaway">拿同步 PSG 的佩戴记录，在同一批留人测试夜比较两个用相同标签、相同输入通道的版本。一个用完整夜上下文，另一个只用过去 2 分钟的统计量并用开发集固定归一化。分别报转场和稳定片段的宏 F1、N1 召回和每夜的可用片段比例，观察上下文缩短后哪一组掉分最多。</p>
+<p class="sources"><a href="https://elifesciences.org/articles/70092">期刊全文</a>　·　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8516415/">开放全文镜像</a>　·　<a href="https://github.com/raphaelvallat/yasa">作者代码与用法</a></p>
+</section>
+<h2>扫读 3 篇</h2>
+<section id="beatai" class="scan" data-paper-id="DOI:10.1186/s12872-026-07118-4">
+<h3>上一小时出现房颤，下一小时还能预测多少？</h3>
+<p class="meta">2026 年《BMC Cardiovascular Disorders》同行评审接收稿 · 12 月 18 日提前在线 · Amin Ramezani、Negin Maddah、Melina Heine 等</p>
+<p class="meta">BeatAI: BiomEtrics for real-time atrial arrhythmia tracking using transformer artificial intelligence from wearables after discharge from cardiac surgery: a single-center retrospective model-development study · DOI:10.1186/s12872-026-07118-4</p>
+<p>用前两小时的生理特征和房颤史估计下一小时状态。摘要译读，同一患者按先 80% 后 20% 划分，富集后的评估集有 1,153 个窗口，模型 AUROC 为 0.945。到选定阈值，模型与上一小时状态延续规则的平衡准确率分别为 0.917 和 0.915。做短期告警值得下载基线对照，若要评估新发事件，需要单独留出此前无房颤的时段。</p>
+<p class="sources"><a href="https://link.springer.com/article/10.1186/s12872-026-07118-4">期刊全文</a></p>
+</section>
+<section id="postop-actigraphy" class="scan" data-paper-id="DOI:10.3389/fmed.2026.1960584">
+<h3>卧床少动时，活动记录还能辨别清醒吗？</h3>
+<p class="meta">2026 年《Frontiers in Medicine》期刊论文 · 12 月 16 日首发 · Na-Ping Chen、Huai-Jin Li 等</p>
+<p class="meta">XGBoost algorithm promotes the accuracy of actigraphy for sleep-wake prediction in surgical patients at high risk of obstructive sleep apnea: a secondary analysis · DOI:10.3389/fmed.2026.1960584</p>
+<p>术后同步 PSG 和活动记录，共 68 名阻塞性睡眠呼吸暂停高风险患者，14 人留作验证。表 2 译读，患者级汇总下 XGBoost 对睡眠的灵敏度为 67.7%，清醒的特异度为 65.4%。Cole–Kripke 则为 90.6% 和 21.9%。静卧环境的睡眠识别值得看表 2、取窗与验证划分，做日常腕表四期或五期分期可以先扫读。</p>
+<p class="sources"><a href="https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.1960584/full">期刊全文与附录</a></p>
+</section>
+<section id="tent" class="scan" data-paper-id="arXiv:2006.10726">
+<h3>从图像分类借一个轻量的在线适配基线</h3>
+<p class="meta">ICLR 2021 会议论文 · 2020 年 6 月 18 日 arXiv 首版 · 2021 年 3 月 18 日修订 v3 · Dequan Wang、Evan Shelhamer 等</p>
+<p class="meta">Tent: Fully Test-time Adaptation by Entropy Minimization · arXiv:2006.10726</p>
+<p>方法节译读，Tent 用无标签测试批次重估归一化统计量，只优化通道仿射参数，让预测熵下降。想做跨设备 EEG 或 PPG 分类，值得下载和冻结模型、只重估统计量两条基线比较。单段伪影或真实类别比例变化时，熵下降可能只是让错误更自信。在线测试还要按原时间顺序执行，避免拿后面的窗口适配前面的预测。</p>
+<p class="sources"><a href="https://arxiv.org/abs/2006.10726">arXiv 全文</a>　·　<a href="https://github.com/DequanWang/tent">作者代码</a></p>
+</section>
+<a class="previous" href="index.html">← 全部期次</a>
+</main>
+<footer class="footer">AI 论文手记 · 2026 年 12 月 19 日</footer>
+</div>
+</body>
+</html>
