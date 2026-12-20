@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="两路脚趾 PPG 测的是同一颗心脏，为什么左右信号会变得不一样？另一篇补读腕部加速度如何在没有睡眠日记时找主睡眠窗。">
+<title>两路 PPG 多了什么？｜AI 论文手记</title>
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>两路 PPG 多了什么？</h1>
+<p class="dek">两路脚趾 PPG 测的是同一颗心脏，为什么左右信号会变得不一样？另一篇补读腕部加速度如何在没有睡眠日记时找主睡眠窗。</p>
+<div class="byline"><time datetime="2026-12-20">2026 年 12 月 20 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期目录</h2><ol>
+        <li><a href="#bilateral-toe-ppg">双脚趾 PPG · 两侧波形的互信息</a></li>
+        <li><a href="#hdcza">经典补读 · 腕部加速度与主睡眠窗</a></li>
+        <li><a href="#scip">心电贴片 · 生成的呼吸能帮多少</a></li>
+        <li><a href="#behavioral-rhythm">活动节律 · 在均值外看状态转换</a></li>
+        <li><a href="#csdi">扩散模型 · 给缺测区间一组可能补法</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p class="lead">两路光电容积脉搏波（PPG）如果只拿来平均，左右两侧的差异也会被抹掉。第一篇把这份差异当作信号。第二篇回到另一个常见问题：没有睡眠日记，腕部加速度能把一晚的开始和结束找得多准？</p>
+<h2>精读 2 篇</h2>
+<section class="deep" id="bilateral-toe-ppg" data-paper-id="DOI:10.3390/s26248011">
+<h3>双脚趾各放一个探头，两路波形有多少信息是共享的？</h3>
+<p class="meta">John Allen、Gerard Stansby｜《Sensors》期刊论文，2026 年 12 月 18 日上线</p>
+<p class="meta">Nonlinear Vascular Dynamics from Bilateral Toe Photoplethysmography in Peripheral Arterial Disease</p>
+<p>PPG 研究常先把每个心搏对齐、平均，再量上升时间。Allen 和 Stansby 保留了左右脚的原始时间对应关系，问的是另一个问题：知道这一刻左侧的脉搏波值，能在多大程度上减少对右侧波形值的不确定性？</p>
+<p>研究招募了 30 名外周动脉疾病（PAD）男性患者和 30 名男性健康对照。受试者仰卧休息后，两侧大脚趾同步录制 5 分钟近红外反射式 PPG。质控后剩 25 名患者和 29 名对照。作者从宽带（0–20 Hz）、心搏频带（0.5–10 Hz）和慢振荡带（低于 0.15 Hz）提取特征。互信息用同一时刻的两路取样做联合直方图，每轴 16 个箱，计算前没有补偿两脚脉搏的到达时差。</p>
+<h4>读图 1A，先看两组的分布</h4>
+<p>心搏频带互信息中位数从健康组的 <strong>2.024 bits</strong> 降到患者组的 <strong>1.159 bits</strong>，相差约 43%。其组间效应量 |r| 为 0.787，高于同批受试者脉搏上升时间的 0.730。45 个特征和频带组合中有 13 个通过多重比较校正（q &lt; 0.05）。图 1A 标的 Spearman ρ = 0.748 用的是合并的 54 人，反映的是全样本与较低侧踝肱压力指数（ABPI）的关系。要判断互信息能否区分患者内部的严重程度，还需要单独在患者组验证。</p>
+<figure class="figure"><a href="assets/2026-12-20/toe-ppg-fig1.png" target="_blank" rel="noopener" aria-label="放大John Allen、Gerard Stansby，图 1"><img src="assets/2026-12-20/toe-ppg-fig1.png" alt="八个非线性特征与较低侧踝肱压力指数的散点图，左上为互信息，红三角是病例，蓝圆是健康对照" loading="lazy"></a><figcaption>先看左上 A。红三角是患者，蓝圆是健康对照，竖虚线是 ABPI = 0.9 的分组阈值。斜线拟合的是合并样本。 John Allen、Gerard Stansby，图 1，<a href="https://doi.org/10.3390/s26248011">Nonlinear Vascular Dynamics from Bilateral Toe Photoplethysmography in Peripheral Arterial Disease</a>。<a href="https://mdpi-res.com/sensors/sensors-26-08011/article_deploy/html/images/sensors-26-08011-g001.png">原图来源</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+<p class="sidenote"><strong>译读 · 讨论 §4.2</strong>　互信息计算时取零时延，因此两脚脉搏到达时间的差异、波形形状的差异，都可能让互信息降低。作者把分开估计这两个因素留给了后续研究。</p>
+<p>这批病例均有症状，受试者均为男性且无糖尿病，采集在恒温、静卧条件下完成。两侧心搏频带的信噪比也可能影响互信息，研究未把它作为协变量。表 4 适合用来选特征，论文给出的效应量对应的是这一队列的组间差异。</p>
+<p class="takeaway"><strong>手头有双通道数据，可以这样试。</strong> 固定频带、窗口长度和幅值分箱，在同批受试者上比较零时延互信息与按脉搏到达时间对齐后的互信息，并用独立的时间段估计时延。把两通道的信噪比分层，同时保留单侧上升时间作基线。如果低互信息主要出现在低信噪比层，或者对齐后组间差异明显缩小，就能更有针对性地追查原因。</p>
+<p class="sources"><a href="https://www.mdpi.com/1424-8220/26/24/8011">期刊全文及附录 B.1</a></p>
+</section>
+<section class="deep" id="hdcza" data-paper-id="DOI:10.1038/s41598-018-31266-z">
+<h3>忘了填睡眠日记，用手腕的角度变化找一晚的边界</h3>
+<p class="meta">Vincent T. van Hees 等｜《Scientific Reports》期刊论文，2018 年 8 月 28 日正式上线</p>
+<p class="meta">Estimating sleep parameters using an accelerometer without sleep diary</p>
+<p>戴了手表但没填日记，算法先得决定去哪里找睡眠。HDCZA 先从全天腕部加速度中划出一段主睡眠窗（SPT-window，从入睡到最后醒来，含中间清醒），再在窗口内估计睡着的时间。前一个任务找边界，后一个任务才需要区分窗内的睡与醒。</p>
+<p>论文先每 5 秒估一次腕部 z 轴倾角，取相邻角度差的绝对值，再做 5 分钟滑动中位数。一天按正午到次日正午切分，取这条曲线的第 10 百分位乘 15 作为个人阈值。保留超过 30 分钟的低变化段，把间隔短于 60 分钟的段合并，最后取最长的一段。参数来自早期数据的目测迭代。复现论文时要核对 GGIR 版本与阈值设置。</p>
+<figure class="figure"><a href="assets/2026-12-20/hdcza-fig1.png" target="_blank" rel="noopener" aria-label="放大Vincent T. van Hees 等，图 1"><img src="assets/2026-12-20/hdcza-fig1.png" alt="HDCZA 原论文十步流程，从三轴加速度到倾角变化阈值与最长低活动窗口" loading="lazy"></a><figcaption>先放大看步骤 6–9。每天单独定阈值，短间隔可以合并，最终只输出最长的一段。 Vincent T. van Hees 等，图 1，<a href="https://doi.org/10.1038/s41598-018-31266-z">Estimating sleep parameters using an accelerometer without sleep diary</a>。<a href="https://www.nature.com/articles/s41598-018-31266-z/figures/1">原图来源</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+<h4>日记和 PSG 各回答了什么？</h4>
+<p>在 3,752 名老年参与者的日记对照中，HDCZA 的入睡与醒来平均绝对误差分别为 <strong>39.9 和 29.9 分钟</strong>。用当天最低活动的 5 小时定位再搜索的基线 L5±6，相应误差为 93.3 和 58.4 分钟（表 3）。另两组做了多导睡眠监测（PSG）：睡眠门诊 28 人，健康睡眠者 22 人。门诊样本的主睡眠窗时长 MAE 左腕 70.9 分钟，右腕 63.5 分钟（右腕 n = 27）。图 3 能看到均值背后差到数小时的个体。</p>
+<figure class="figure"><a href="assets/2026-12-20/hdcza-fig3.png" target="_blank" rel="noopener" aria-label="放大Vincent T. van Hees 等，图 3"><img src="assets/2026-12-20/hdcza-fig3.png" alt="睡眠门诊样本的 Bland–Altman 图，比较左腕和右腕 HDCZA 相对于 PSG 的睡眠窗及睡眠时长误差" loading="lazy"></a><figcaption>先读上排两个主睡眠窗面板。横轴是 PSG 时长，纵轴是 HDCZA 减 PSG 的时长差（小时）。空心点代表有睡眠障碍者，虚线是一致性界限。 Vincent T. van Hees 等，图 3，<a href="https://doi.org/10.1038/s41598-018-31266-z">Estimating sleep parameters using an accelerometer without sleep diary</a>。<a href="https://www.nature.com/articles/s41598-018-31266-z/figures/3">原图来源</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+<p class="sidenote"><strong>译读 · 结果与表 4 脚注</strong>　左腕在实际 PSG 记录窗内的主睡眠窗分类准确率为 87%。将模拟清醒数据接到记录上以估计 24 小时表现后，同一列报告 94%。读表时最好把两种记录条件一起看。</p>
+<p class="takeaway"><strong>先做一个不靠调参的基线。</strong> 用同一批带 PSG 的夜晚、相同的非佩戴掩码，对比 HDCZA 与你的模型，分别报入睡、末次醒来和主睡眠窗时长 MAE。按 PSG 的夜间清醒时长分层，另报窗内清醒召回率。若数据包含轮班或分段睡眠，再单列这组，检查「取最长段」漏掉了哪些睡眠。</p>
+<p class="sources"><a href="https://www.nature.com/articles/s41598-018-31266-z">期刊全文</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6113241/">PMC 全文及表 3–5</a> · <a href="https://wadpac.github.io/GGIR/articles/chapter9_SleepFundamentalsGuiders.html">GGIR 项目文档</a></p>
+</section>
+<h2>扫读 3 篇</h2>
+<section class="scan" id="scip" data-paper-id="DOI:10.1038/s41467-026-80472-1">
+<h3>从 ECG 生成呼吸，再放回心电分类模型</h3>
+<p class="meta">Kaikai Wang、Yuanjun Ma、Zhuanghua Yan 等｜《Nature Communications》，2026 年 12 月 18 日上线的同行评审接受稿</p>
+<p class="meta">AI-enhanced skin-conformal integrated patch for physiological monitoring and heart disease diagnosis in intensive care units</p>
+<p>贴片实测单导联 ECG 和心震图（SCG），用 ECG 生成呼吸波形，再把三路输入做六分类。补充表 16 的对照保持模型和受试者划分一致：使用生成呼吸的宏平均 F1 为 95.63%，换成同步实测呼吸为 98.06%。52 人中 30 人来自健康午睡记录，22 人来自重症监护环境，仍要查采集场景和标签是否耦合。<strong>做 ECG 导出呼吸或跨模态蒸馏，值得下载，先看图 5、补充表 13 和 16。</strong></p>
+<p class="sources"><a href="https://www.nature.com/articles/s41467-026-80472-1">期刊文章及接受稿</a></p>
+</section>
+<section class="scan" id="behavioral-rhythm" data-paper-id="DOI:10.1186/s40001-026-05518-y">
+<h3>平均步数相近，一天的活动节奏可能差很多</h3>
+<p class="meta">Yanju Shen 等｜《European Journal of Medical Research》，2026 年 12 月 16 日上线的同行评审接受稿</p>
+<p class="meta">Wearable-derived behavioral rhythm phenotypes and their associations with health outcomes in adults with multimorbidity</p>
+<p>512 名多病共存的社区成年人戴设备监测 90 天，再随访 90 天。作者用 K-means 分群，用隐马尔可夫模型看行为状态之间怎么切换。低活动、睡眠碎片化组和高活动、睡眠稳定组的急诊或住院比例分别为 41.7% 和 14.3%，这两个比例是未调整的观察结果。<strong>做长期监测时可先扫摘要。</strong> 如果要把转移熵加进自己的模型，再下载核对特征定义，并用当地数据验证。</p>
+<p class="sources"><a href="https://link.springer.com/article/10.1186/s40001-026-05518-y">期刊文章及接受稿</a></p>
+</section>
+<section class="scan" id="csdi" data-paper-id="arXiv:2107.03502">
+<h3>缺测段能否输出一组补全，供下游估计不确定性？</h3>
+<p class="meta">Yusuke Tashiro、Jiaming Song、Yang Song、Stefano Ermon｜NeurIPS 2021 会议论文，arXiv 2021 年 7 月 7 日首版、10 月 27 日修订</p>
+<p class="meta">CSDI: Conditional Score-based Diffusion Models for Probabilistic Time Series Imputation</p>
+<p>CSDI 把图像生成、音频合成里的扩散思路用到多变量时序。模型在已观测数据条件下，对缺测的位置多次采样。表 2 中，PhysioNet 2012 临床时序在 50% 评测遮挡下的归一化 CRPS 为 0.330，同篇无条件扩散对照为 0.458，越低越好。<strong>做分钟级心率或活动序列补值，值得下载。</strong> 迁移时要用长段摘表和运动伪影遮挡复测覆盖率。整段都缺少邻近或辅助观测时，补出的节律可能主要来自模型先验。</p>
+<p class="sources"><a href="https://proceedings.neurips.cc/paper/2021/hash/cfe8504bda37b575c70ee1a8276f3486-Abstract.html">NeurIPS 论文与附录</a> · <a href="https://arxiv.org/abs/2107.03502">arXiv 版本记录</a> · <a href="https://github.com/ermongroup/CSDI">作者代码</a></p>
+</section>
+</main>
+<a class="previous" href="./">查看往期论文手记</a>
+<footer class="footer">AI 论文手记 · 生理信号与可穿戴</footer>
+</div>
+</body>
+</html>
