@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="助行器的关节角度在发力时偏得更多，能靠机身传感器修回来吗？再补读 U-Sleep，看看每 30 秒一个睡眠标签，如何训练出逐点置信度。">
+<title>机器的角度，人的步态｜AI 论文手记</title>
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>机器的角度，人的步态</h1>
+<p class="dek">助行器的关节角度在发力时偏得更多，能靠机身传感器修回来吗？再补读 U-Sleep，看看每 30 秒一个睡眠标签，如何训练出逐点置信度。</p>
+<div class="byline"><time datetime="2026-12-21">2026 年 12 月 21 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期目录</h2><ol>
+        <li><a href="#thigh-angle">助行传感器 · 大腿角度在未见助力下的误差</a></li>
+        <li><a href="#u-sleep">经典补读 · 一对 EEG / EOG 与逐点置信度</a></li>
+        <li><a href="#ecg-eda-exercise">ECG / EDA · 30 秒短窗怎样接反馈</a></li>
+        <li><a href="#neurosage">少导联 EEG · 回退门限和样本量预算</a></li>
+        <li><a href="#pcen">音频迁移 · 换环境时只调频带归一化</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p class="lead">传感器装在机器上，数据却常被直接当成佩戴者的动作。助行设备一发力，这两者的差距就容易被放大。第一篇用留人、留工况的实验拆开看。第二篇把标签的时间尺度也拆开：人工每 30 秒标一次睡眠，模型为什么能画出更密的曲线？</p>
+<h2>精读 2 篇</h2>
+<section class="deep" id="thigh-angle" data-paper-id="DOI:10.1007/s12555-026-00238-9">
+<h3>助行器发力时，编码器测到的还是人的大腿角度吗？</h3>
+<p class="meta">Chanyoung Ko、Rakyoung Kim、Kyoungchul Kong｜《International Journal of Control, Automation, and Systems》，2026 年 8 月 13 日修订、12 月 18 日期刊正式版上线</p>
+<p class="meta">Robust Anatomical Thigh-Angle Estimation in Hip-Assistive Robots Using Robot-Mounted Biomechanical Cues</p>
+<p>如果用髋部助行设备评估步态，机器人关节轴和人体髋关节轴在站立时对好，走起来仍会偏。躯干绕竖轴旋转，会带着固定在背部的机架一起转，编码器算出的大腿角度也就可能偏离人体的实际姿态。作者用 16 名健康成年男性、11.7 小时同步记录验证这一点，人体角度由光学动作捕捉作参考。</p>
+<p>实际推理只用机身传感器。左右两侧的机器大腿角，加上躯干惯性传感器估出的偏航角，一共三路。偏航角从竖直方向角速度积分，再用因果高通抑制漂移。每次用截至当前的 1 秒窗口（100 个采样点），经两层时序卷积块输出双侧人体大腿角。每折的标准化参数来自训练人员。</p>
+<figure class="figure"><a href="assets/2026-12-21/gait-fig4.png" target="_blank" rel="noopener" aria-label="放大原文图 4"><img src="assets/2026-12-21/gait-fig4.png" alt="三路输入、两个因果时序卷积块和双侧大腿角输出的结构图" loading="lazy"></a><figcaption>先看左边的 100 点、3 路输入，再看右下的两个输出。模型以一段历史估计当前左右大腿角度。 Chanyoung Ko、Rakyoung Kim、Kyoungchul Kong，<a href="https://link.springer.com/article/10.1007/s12555-026-00238-9">Robust Anatomical Thigh-Angle Estimation in Hip-Assistive Robots Using Robot-Mounted Biomechanical Cues</a>。<a href="https://link.springer.com/article/10.1007/s12555-026-00238-9/figures/4">原文图 4</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<h4>先看换工况的误差，再看偏航角贡献多少</h4>
+<p>在 16 人无助力恒速步行的留一人测试中，未校正读数的平均绝对误差（MAE）为 <strong>6.720°</strong>。同一个网络只用左右机械角时为 <strong>3.845°</strong>，加偏航角后为 <strong>3.570°</strong>。最后这 0.275° 才是这一对照里第三路输入带来的改善（表 2，配对检验 p = 0.0386）。</p>
+<p>另设三组留工况测试，分别从训练与验证中完全排除助力步行、1.25 m/s 步行、走走停停，同时按人留出测试。10 人的助力测试中，大屈曲区的 MAE 从机械原读数的 <strong>14.233°</strong> 变为完整模型的 <strong>4.211°</strong>。这个区间按受试者参考角度的第 80 百分位划分。助力工况下，与只用机械角的网络相比，整体 MAE 仅低 0.117°（p = 0.1309，表 4）。</p>
+<figure class="figure"><a href="assets/2026-12-21/gait-fig5.png" target="_blank" rel="noopener" aria-label="放大原文图 5"><img src="assets/2026-12-21/gait-fig5.png" alt="未见助力测试的三联图，显示步态周期分段误差、两档助力的整体误差和一段代表性大腿角轨迹" loading="lazy"></a><figcaption>先看左图红线在哪些步态阶段抬升，再看右图机器原读数与动作捕捉的波峰差异。中图的误差棒是 10 名受试者的标准差。 Chanyoung Ko、Rakyoung Kim、Kyoungchul Kong，<a href="https://link.springer.com/article/10.1007/s12555-026-00238-9">Robust Anatomical Thigh-Angle Estimation in Hip-Assistive Robots Using Robot-Mounted Biomechanical Cues</a>。<a href="https://link.springer.com/article/10.1007/s12555-026-00238-9/figures/5">原文图 5</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<p class="sidenote"><strong>译读 · §4.2</strong>　作者保留同一个因果时序卷积网络，比较是否输入偏航角。无助力步行中加入偏航角降低了整体误差，继续加入机架横滚角速度时，所测工况下没有观察到统计显著的额外收益。</p>
+<p>这组数据来自同一台机器、健康男性和特定的助力波形。松紧不同的绑带、跨设备、人群变化及长时间漂移，仍要用独立的数据验证。论文的 2.642 ms 平均延迟从收到并解析传感器帧之后开始计时，控制器发布和执行器传输在计时之外。</p>
+<p class="takeaway"><strong>可迁移的对照</strong>　在自己的可穿戴惯性数据上留出一种佩戴位置或速度，再留出测试人。固定输入历史、模型与训练方式，对比双侧惯性估计和额外加入一条躯干偏航的版本。同时报整体 MAE 和大角度区间 MAE，检查额外通道的收益能否在换工况后保留。</p>
+<p class="sources"><a href="https://link.springer.com/article/10.1007/s12555-026-00238-9">期刊全文与表 2–4</a> · <a href="https://link.springer.com/article/10.1007/s12555-026-00238-9#data-availability">数据获取说明</a></p>
+</section>
+<section class="deep" id="u-sleep" data-paper-id="DOI:10.1038/s41746-021-00440-5">
+<h3>睡眠每 30 秒标一次，模型为什么能输出逐点置信度？</h3>
+<p class="meta">Mathias Perslev 等｜《npj Digital Medicine》，2021 年 4 月 15 日期刊正式版上线</p>
+<p class="meta">U-Sleep: resilient high-frequency sleep staging</p>
+<p>拿到新的多导睡眠监测（PSG）数据，脑电导联位置常和训练时不同，有的记录还少一组眼电。U-Sleep 的一次输入只需要一条脑电（EEG）和一条眼电（EOG）。作者把图像 U-Net 的编码、解码和跳连用于一维信号，让模型先输出与采样对齐的表示，再决定用什么时间尺度分期。</p>
+<p>输入统一重采样到 128 Hz。解码后的逐点表示提供五种分期的置信度，训练时先按 30 秒聚合，再和人工标签比较。训练会抽取不同的 EEG/EOG 组合，也会用噪声替换局部片段或整条通道。测试有多条导联时，可以把所有 EEG/EOG 配对都跑一遍，再在每一时段累加各配对的分期概率。</p>
+<figure class="figure"><a href="assets/2026-12-21/usleep-fig1.png" target="_blank" rel="noopener" aria-label="放大原文图 1"><img src="assets/2026-12-21/usleep-fig1.png" alt="U-Sleep 从一对脑电和眼电到 128 Hz 中间表示再到每 30 秒分期的原图" loading="lazy"></a><figcaption>先看图中的两级输出。中间彩色条是较密的置信度，底部是按时间聚合后的分期标签。 Mathias Perslev 等，<a href="https://www.nature.com/articles/s41746-021-00440-5">U-Sleep: resilient high-frequency sleep staging</a>。<a href="https://www.nature.com/articles/s41746-021-00440-5/figures/1">原文图 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<h4>换一个机构后，要把导联数量和评分口径一起读</h4>
+<p>论文总计纳入 16 项临床研究、15,660 名参与者。表 2 用可用的 EEG/EOG 配对合并预测，21 个数据集的五阶段平均 F1 为 <strong>0.79 ± 0.03</strong>，N1 平均为 0.53。在模型开发未用过的 DOD-O 数据上，55 名阻塞性睡眠呼吸暂停患者的逐人五阶段平均 F1 为 <strong>0.76 ± 0.10</strong>，最高的人类专家点估计为 0.74 ± 0.11。两者对共识标注的比较没有达到统计显著，且共识的构建按论文规则排除或选择相应的评分员。</p>
+<figure class="figure"><a href="assets/2026-12-21/usleep-fig3.png" target="_blank" rel="noopener" aria-label="放大原文图 3"><img src="assets/2026-12-21/usleep-fig3.png" alt="DOD-H 与 DOD-O 上五位专家和 U-Sleep 按睡眠阶段的 F1 分布原图" loading="lazy"></a><figcaption>紫色是 U-Sleep。先看下排 DOD-O 的 N1 和 N3，再看最右边的跨阶段平均。两排人群和记录数不同。 Mathias Perslev 等，<a href="https://www.nature.com/articles/s41746-021-00440-5">U-Sleep: resilient high-frequency sleep staging</a>。<a href="https://www.nature.com/articles/s41746-021-00440-5/figures/3">原文图 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<p class="sidenote"><strong>译读 · Methods / High-frequency sleep staging experiments</strong>　训练只用 30 秒窗口内的平均置信度。即使打乱同一个窗口里的置信度顺序，这一训练目标也不会变。因此逐点输出的时间细节需要另一个验证。</p>
+<p>作者用更密的分期预测提取状态转换三元组，在 80 人上做探索性的受试者留一分类。这说明输出里可能有下游可用的结构。要验证秒级转场定位，还需要有独立转场标注的记录。腕部 PPG 或加速度无法直接套用该论文的 EEG/EOG 权重。</p>
+<p class="takeaway"><strong>可迁移的对照</strong>　若手头有同步 PSG 和少导联设备，用同一批留出的受试者比较固定一对 EEG/EOG 与多配对融合，单独报 N1、N3 及缺眼电时的表现。想借鉴到腕部时序时，可以采用「先密集输出再按标签窗口聚合」的训练方式，并把窗口边界移动半个周期复测。</p>
+<p class="sources"><a href="https://www.nature.com/articles/s41746-021-00440-5">期刊全文</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8050216/">PMC 全文与表 2、3</a> · <a href="https://github.com/perslev/U-Time">作者代码</a></p>
+</section>
+<h2>扫读 3 篇</h2>
+<section class="scan" id="ecg-eda-exercise" data-paper-id="DOI:10.3390/s26248058">
+<h3>每 30 秒更新一次，用心电和皮电调节训练难度</h3>
+<p class="meta">Islem Bejaoui 等｜《Sensors》期刊论文，2026 年 12 月 20 日上线</p>
+<p class="meta">A Wireless Wearable Sensing Platform Integrating Heart Rate Variability and Electrodermal Activity for Adaptive Mixed-Reality Exercise: A Feasibility Study</p>
+<p>五名志愿者做混合现实深蹲。两台设备采集 ECG 和皮电（EDA），每 30 秒提取特征，用个体校准与指数移动平均更新基线，再通过规则调整难度。<strong>译读 · §3.2</strong>　每窗结束后到预处理、特征提取和投票完成用了 438 ± 24 ms。该计时从缓存已收齐数据时开始。<strong>做实时采集链路可下载看 §2–3。若关注训练成效，扫读即可。</strong> 这五人的实验主要检验系统能否运行，规则是否反映主观用力仍待对照。</p>
+<p class="sources"><a href="https://www.mdpi.com/1424-8220/26/24/8058">期刊全文与补充表</a></p>
+</section>
+<section class="scan" id="neurosage" data-paper-id="DOI:10.3390/bdcc10120441">
+<h3>先用 8 导联，不确定时再用 19 导联，能把分数拉回来吗？</h3>
+<p class="meta">Ahmed Lateef Salih Al-Karawi 等｜《Big Data and Cognitive Computing》期刊论文，2026 年 12 月 18 日上线</p>
+<p class="meta">NeuroSAGE: Selective-Fallback Scalp-EEG Classification Under Analytical Edge-Communication Constraints</p>
+<p>研究对 43 人的头皮 EEG 做按参与者划分的嵌套评测。<strong>译读 · §4.5 和表 1</strong>　8 导联 CNN 的 F1 为 0.552，选择性回退后为 0.600（两者各覆盖 42 人），完整 19 导联 CNN 在 43 人上为 0.839。两种输入同时改变了导联数和窗长，文中的数据量是按采样点数折算的。<strong>做少导联与回退策略可以留下 §3.7 和表 2，其余扫读即可。</strong> 实验未测量真实链路和能耗。</p>
+<p class="sources"><a href="https://www.mdpi.com/2504-2289/10/12/441">期刊全文、表 1–2 与补充代码</a></p>
+</section>
+<section class="scan" id="pcen" data-paper-id="DOI:10.21437/Interspeech.2023-1617">
+<h3>语音模型换到有噪环境，先动前端哪一层？</h3>
+<p class="meta">Hanyu Meng、Vidhyasaharan Sethu、Eliathamby Ambikairajah｜Interspeech 2023 会议论文，arXiv 2024 年 4 月 10 日首版</p>
+<p class="meta">What is Learnt by the LEArnable Front-end (LEAF)? Adapting Per-Channel Energy Normalisation (PCEN) to Noisy Conditions</p>
+<p>作者把可学习音频前端拆成滤波、能量平滑与逐频带的能量归一化（PCEN）。<strong>译读 · §2.3 和图 2</strong>　在所测三种语音任务中，训练后变化明显的是动态范围压缩，滤波器的频率响应基本保持初始形状。<strong>值得下载作迁移实验。</strong> 做运动 PPG 心率谱时可以固定频带和回归头，少量标定数据只拟合各频带的归一化。若运动伪影与脉搏落在同一频带，或下游要用振幅判断灌注，压缩可能把目标信息也削弱。</p>
+<p class="sources"><a href="https://www.isca-archive.org/interspeech_2023/meng23c_interspeech.html">ISCA 会议论文</a> · <a href="https://arxiv.org/abs/2404.06702">arXiv 版本</a> · <a href="https://github.com/Hanyu-Meng/Adapting-LEAF">作者代码</a></p>
+</section>
+</main>
+<a class="previous" href="./">查看往期论文手记</a>
+<footer class="footer">AI 论文手记 · 生理信号与可穿戴</footer>
+</div>
+</body>
+</html>
