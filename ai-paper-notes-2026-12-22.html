@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="长程 ECG 有几万次心搏，删掉重复背景时，怎么留住少见形态？再补读 PTB-XL，看看一个经典心电基准如何按患者划分数据。">
+<title>长程心电，哪些心搏该留下？｜AI 论文手记</title>
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>长程心电，哪些心搏该留下？</h1>
+<p class="dek">长程 ECG 有几万次心搏，删掉重复背景时，怎么留住少见形态？再补读 PTB-XL，看看一个经典心电基准如何按患者划分数据。</p>
+<div class="byline"><time datetime="2026-12-22">2026 年 12 月 22 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期目录</h2><ol>
+        <li><a href="#long-ecg">长程 ECG · 筛掉重复心搏后，找回哪些？</a></li>
+        <li><a href="#ptb-xl">经典补读 · PTB-XL 的按人分折与标注质量</a></li>
+        <li><a href="#syncope-hutt">12 导联 ECG · 提前量怎么在倾斜试验里定义</a></li>
+        <li><a href="#wearable-explain">手表纵向数据 · 异常后的解释如何核查</a></li>
+        <li><a href="#specaugment">音频迁移 · 时频图怎么做成片遮挡</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p class="lead">一份 8 小时 Holter 有几万次心搏。拿最高置信度的那一批做分类，很容易留下大量长得相似的正常搏。首篇看一种先筛选、再找回相似心搏的做法，以及为什么换医院后两个指标会往不同方向走。第二篇回到数据集本身，看看 PTB-XL 的十折划分和噪声备注该怎么用。</p>
+<h2>精读 2 篇</h2>
+<section class="deep" id="long-ecg" data-paper-id="DOI:10.1038/s41746-026-03608-z">
+<h3>几万次心搏里只留一部分，能把哪些证据加回来？</h3>
+<p class="meta">Xiaoting Peng 等｜《npj Digital Medicine》，2026 年 12 月 20 日上线的同行评审接受稿</p>
+<p class="meta">Multi-criteria pruning with recovery and evidence-graph reconstruction for cardiovascular disease classification in prolonged ECG recordings</p>
+<p>长程心电分类常要压缩输入。按置信度丢弃心搏，容易把形态模糊的搏和真正没有诊断价值的背景混在一起。Peng 等先用带心搏标注的 R-HBDB 学逐搏特征，再把逐搏评分用于患者级心血管疾病分类。两个任务的标签层级不同，后者只有患者级疾病标签。</p>
+<p>先按可靠度筛出候选池，然后偏向保留有信息的心搏，并降低常见正常搏占比，得到一组锚点。接着按特征的余弦相似度，从最初的可靠池找回一部分心搏。最后把保留的心搏按先后和形态相似度连边，用图 Transformer 聚合。形态相似的心搏可能相隔很远，时间边只表示剩余心搏的先后。</p>
+<figure class="figure"><a href="assets/2026-12-22/ecg-method-diagram.png" target="_blank" rel="noopener" aria-label="放大配图"><img src="assets/2026-12-22/ecg-method-diagram.png" alt="独立示意图，展示可靠心搏池、锚点筛选、相似心搏找回和证据图" loading="lazy"></a><figcaption>顺着两条箭头看「找回候选」的来源。一条决定拿什么做查询，另一条限定从哪里找。 依据 Xiaoting Peng 等接受稿图 1 与方法段独立绘制。<a href="https://www.nature.com/articles/s41746-026-03608-z">Multi-criteria pruning with recovery and evidence-graph reconstruction for cardiovascular disease classification in prolonged ECG recordings</a> · <a href="https://www.nature.com/articles/s41746-026-03608-z.pdf#page=2">原文图 1</a>。</figcaption></figure>
+<h4>外部队列上，F1 上升时 PR-AUC 可以下降</h4>
+<p>开发队列来自 UK Biobank 的 62,514 名参与者，三导联运动 ECG 的中位时长为 433 秒。表 2 中，随机选节点的图模型（B3）Macro-F1 为 60.97%，多条件筛选（B6）为 71.68%，加回相似心搏（B7）为 77.36%。外部队列则是 2,430 名有确诊心血管疾病的患者，每人有 8 小时三通道 Holter。外测直接使用模型，没有微调或重校阈值。</p>
+<p>表 3 的外测结果里，B6 到 B7 的 <strong>Macro-F1 从 47.35% 升到 52.33%</strong>，同期 <strong>PR-AUC 从 61.40% 降到 58.24%</strong>。固定决策下的分类表现和跨阈值的排序表现应一起看。开发和外部两组的采集时长、疾病组成、设备和场景都有差异。</p>
+<figure class="figure"><a href="assets/2026-12-22/ecg-externals-table3.png" target="_blank" rel="noopener" aria-label="放大配图"><img src="assets/2026-12-22/ecg-externals-table3.png" alt="广东省人民医院外部队列的 Macro-F1 和 PR-AUC 点估计及 95% 置信区间，比较 B6 和 B7" loading="lazy"></a><figcaption>上半幅为 Macro-F1，下半幅为 PR-AUC。点是单模型的指标估计值，横线是各自的 95% 置信区间。 依据 Xiaoting Peng 等接受稿表 3 数值独立绘制。<a href="https://www.nature.com/articles/s41746-026-03608-z">Multi-criteria pruning with recovery and evidence-graph reconstruction for cardiovascular disease classification in prolonged ECG recordings</a> · <a href="https://www.nature.com/articles/s41746-026-03608-z.pdf#page=9">原文表 3</a>。</figcaption></figure>
+<p class="sidenote"><strong>译读 · Methods / Multi-criteria pruning and instance recovery</strong>　只有可靠度得分非负的心搏才可重新纳入。初筛时低于阈值的心搏已经退出，形态找回只能补回后来筛掉的一部分。</p>
+<p>目标队列没有病灶对应的逐搏标注，因而无法逐搏核实模型找回的波形是否真承载病理证据。论文的图也没有编码删搏后跨越的实际时长。做腕部 ECG 或 PPG 时，成段运动伪影和信号缺失会改变可找回的范围。</p>
+<p class="takeaway"><strong>可迁移的对照</strong>　在有逐搏注释的长记录上，相同的受试者划分和节点预算下比较均匀取样、可靠度筛选、筛选后找回。保留原始时间戳，分别报少见波形的保留率、患者级 Macro-F1 和 PR-AUC，再在不同噪声强度下看变化。</p>
+<p class="sources"><a href="https://www.nature.com/articles/s41746-026-03608-z">期刊原文</a> · <a href="https://www.nature.com/articles/s41746-026-03608-z.pdf">接受稿全文与图表</a> · <a href="https://github.com/pengxiaoting1995/ECG-Evidence-Graph">论文所列代码仓库</a></p>
+</section>
+<section class="deep" id="ptb-xl" data-paper-id="DOI:10.1038/s41597-020-0495-6">
+<h3>跑 PTB-XL 之前，先读分折和质控字段</h3>
+<p class="meta">Patrick Wagner、Nils Strodthoff 等｜《Scientific Data》，2020 年 5 月 25 日正式发表。PhysioNet 数据 v1.0.3 于 2022 年 11 月 9 日发布</p>
+<p class="meta">PTB-XL, a large publicly available electrocardiography dataset</p>
+<p>如果同一个人有几份 ECG，按记录随机分组可能让同一人出现在训练和测试里。PTB-XL 的价值之一，是把这件事写进发布方案。原论文整理了 18,885 人的 21,837 条 10 秒临床 12 导联 ECG。PhysioNet v1.0.3 去重后的口径为 18,869 人、21,799 条。复现时要注明下载的是哪一版。</p>
+<p>每条记录可以有多条 SCP-ECG 陈述，涉及诊断、节律和形态。诊断标签还可归成 5 个大类、24 个子类。文件有 500 Hz 和 100 Hz 两个版本，可直接比较采样率对结果的影响。选择报告粒度时，先看某个大类里有哪些子类，以及阳性样本够不够。</p>
+<figure class="figure"><a href="assets/2026-12-22/ptbxl-fig1.png" target="_blank" rel="noopener" aria-label="放大配图"><img src="assets/2026-12-22/ptbxl-fig1.png" alt="PTB-XL 诊断标签的环状图，内圈为诊断大类，外圈为诊断子类" loading="lazy"></a><figcaption>先看内圈的五个大类，再到外圈找同一类下的细分标签。图中缩写可对照原文表 5。 Patrick Wagner 等，原文图 1。<a href="https://www.nature.com/articles/s41597-020-0495-6">PTB-XL, a large publicly available electrocardiography dataset</a> · <a href="https://www.nature.com/articles/s41597-020-0495-6/figures/1">原文图 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<h4>第 9、10 折特意挑了有人复核的记录</h4>
+<p>作者按患者把标签、年龄和性别纳入分层。通常用 1–8 折训练，第 9 折验证，第 10 折测试。后两折要求记录至少有一次人工评估。技术验证还区分了持续噪声、突发噪声、基线漂移和电极问题。原报告中 77.01% 的记录在这些信号质量项没有标注，剩余记录可用于观察模型遇到各种伪影时的表现。</p>
+<figure class="figure"><a href="assets/2026-12-22/ptbxl-fig2.png" target="_blank" rel="noopener" aria-label="放大配图"><img src="assets/2026-12-22/ptbxl-fig2.png" alt="PTB-XL 元数据的字段填充情况，横轴是字段，纵向按采集顺序排列记录" loading="lazy"></a><figcaption>黑色表示该字段有值，白色表示缺项。读右侧噪声和电极问题字段时，要结合字段含义理解空值。 Patrick Wagner 等，原文图 2。<a href="https://www.nature.com/articles/s41597-020-0495-6">PTB-XL, a large publicly available electrocardiography dataset</a> · <a href="https://www.nature.com/articles/s41597-020-0495-6/figures/2">原文图 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption></figure>
+<p class="sidenote"><strong>译读 · Cross-validation Folds</strong>　同一患者的所有记录分到同一折。第 9、10 折同时加了人工复核的筛选条件，作者建议分别用来验证和做最终评估。</p>
+<p>这类 10 秒 12 导联记录适合当临床短窗基准。迁移到腕表单导联或长程监测时，导联位置、动作伪影和信号持续时间都会变。仅裁出一个导联，可以测信息被拿掉多少，佩戴场景仍需单独验证。</p>
+<p class="takeaway"><strong>可迁移的对照</strong>　用 v1.0.3 固定 1–8 / 9 / 10 折。同一架构分别给 12 导联和单个导联，重新按各自输入训练。记录总体以及噪声分层后的逐类 PR-AUC，并给腕表目标域留一批独立受试者。这样能看到哪些类别只是少了一部分信号，哪些问题是在设备更换后才出现。</p>
+<p class="sources"><a href="https://www.nature.com/articles/s41597-020-0495-6">期刊原文</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7248071/">PMC 全文及技术验证</a> · <a href="https://physionet.org/content/ptb-xl/1.0.3/">PhysioNet 数据 v1.0.3</a> · <a href="https://github.com/helme/ecg_ptbxl_benchmarking">作者维护的心电基准代码</a></p>
+</section>
+<h2>扫读 3 篇</h2>
+<section class="scan" id="syncope-hutt" data-paper-id="DOI:10.1186/s12872-026-07059-y">
+<h3>倾斜试验里，用长短两个时间尺度看事件前的心电</h3>
+<p class="meta">Jieshuo Zhang 等｜《BMC Cardiovascular Disorders》，2026 年 12 月 21 日上线的同行评审接受稿</p>
+<p class="meta">Early prediction of impending syncope or presyncope by integrating heart-rate dynamics and spatial ventricular repolarization features</p>
+<p>HDF-SynNet 输入 5 分钟 12 导联 ECG，单独提取最后 1 分钟的心率变化，再与统计和复极特征融合，预测直立倾斜试验中的阳性反应。<strong>译读 · 摘要结果</strong>　作者在这项试验设定的 120 秒提前量上报告 AUC 0.9456。<strong>做事件预警可下载看窗口和时间锚点。</strong> 做日常腕表预警可以先扫读。自由活动中的误报率、长时间监测和单导联表现需要自己的验证。</p>
+<p class="sources"><a href="https://link.springer.com/article/10.1186/s12872-026-07059-y">期刊全文与接受稿</a></p>
+</section>
+<section class="scan" id="wearable-explain" data-paper-id="arXiv:2612.27764">
+<h3>手表发现异常后，怎样把证据和解释分开评估？</h3>
+<p class="meta">Farnaz Sadat Mirnezami、Heidar Davoudi、Ali Neshati｜arXiv 2026 年 12 月 17 日首版，作者注明获 IEEE BigData 2026 接收</p>
+<p class="meta">Causal Health Agent: From Wearable Sensor Anomalies to Evidence-Grounded Explanations</p>
+<p>用 PMData 的 16 人日级手表数据定位相对个人基线的异常，再用滞后关系排序候选解释，检索医学资料后交给语言模型写说明。<strong>译读 · §IV-E 与表 VII</strong>　两位医生按同一评分表独立评阅生成的说明，论文也单列模型打分。<strong>做可穿戴异动解释，值得下载对照这张评分表。</strong> 时序关系只是解释线索，观测数据里的睡眠或活动关联仍可能受共同因素影响。</p>
+<p class="sources"><a href="https://arxiv.org/abs/2612.27764">arXiv 版本页</a> · <a href="https://arxiv.org/html/2612.27764v1">全文与表 VII</a></p>
+</section>
+<section class="scan" id="specaugment" data-paper-id="DOI:10.21437/Interspeech.2019-2680">
+<h3>不用造一段噪声，先试试把时频图遮一块</h3>
+<p class="meta">Daniel S. Park、William Chan 等｜Interspeech 2019 会议论文，arXiv 2019 年 4 月 18 日首版，12 月 3 日修订</p>
+<p class="meta">SpecAugment: A Simple Data Augmentation Method for Automatic Speech Recognition</p>
+<p><strong>译读 · §2</strong>　训练语音识别模型时，作者在 log-mel 图上做时间形变，或遮蔽连续的频带和时间段，模拟部分频率和部分信号区间不可用。<strong>做 EEG 睡眠谱图或 PPG 运动场景的鲁棒性，可下载看增强策略和遮挡长度。</strong> 迁移时先从小掩膜做消融。若标签主要靠某个短暂波形或窄频带，遮掉那块后继续沿用旧标签，可能把训练变成猜测。</p>
+<p class="sources"><a href="https://www.isca-archive.org/interspeech_2019/park19e_interspeech.html">ISCA 会议论文</a> · <a href="https://research.google/blog/specaugment-a-new-data-augmentation-method-for-automatic-speech-recognition/">作者项目介绍</a> · <a href="https://arxiv.org/abs/1904.08779v3">arXiv v3</a></p>
+</section>
+</main>
+<a class="previous" href="./">查看往期论文手记</a>
+<footer class="footer">AI 论文手记 · 生理信号与可穿戴</footer>
+</div>
+</body>
+</html>
