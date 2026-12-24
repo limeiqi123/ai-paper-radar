@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仿真练出的心率，跑起来准吗？｜AI 论文手记</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="用 200 名虚拟受试者训练腕部心率模型，看它在真实运动里能走多远。再补一篇耳周 EEG 经典，看同一套电极戴七小时后的信号。">
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>仿真练出的心率，跑起来准吗？</h1>
+<p class="dek">用 200 名虚拟受试者训练腕部心率模型，看它在真实运动里能走多远。再补一篇耳周 EEG 经典，看同一套电极戴七小时后的信号。</p>
+<div class="byline"><time datetime="2026-12-24">2026 年 12 月 24 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期目录</h2><ol>
+<li><a href="#wrist-twin">腕部数字孪生 · 仿真训练遇上强运动</a></li>
+<li><a href="#ceeg-classic">经典 · 耳周 EEG 上午训练、下午测试</a></li>
+<li><a href="#chest-patch">胸贴活动验证 · 参照标签怎么定</a></li>
+<li><a href="#ceeg-review">cEEGrid 十年综述 · 日常验证做了多少</a></li>
+<li><a href="#mixup">经典迁移 · 把图像增强带进信号实验</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p class="lead">做腕表心率，新硬件还在打样，能不能先拿仿真信号选模型？这期的新论文把腕带、光路和运动伪差一起建进仿真，再加了一组独立的强运动数据。同样是看信号会不会随使用条件改变，十年前的耳周 EEG 实验选了另一个切口：上午校准后，下午还能直接用吗？</p>
+<h2>精读 2 篇</h2>
+<section class="deep" id="wrist-twin" data-paper-id="DOI:10.3390/bios0004789605">
+<h3>数字孪生可以先选模型，强运动得留给真机验收</h3>
+<p class="meta">Salih Taha Alperen Özçelik｜Biosensors 17(1), 5 · 2027 年卷期 · 正式版 2026 年 12 月 23 日上线<br><span lang="en">Component-Level Digital Twin of a Wrist-Worn Multimodal Biosensor: Sim-to-Real Heart Rate Estimation and Robustness Analysis</span></p>
+<p>如果你手里的绿色 PPG 只能在坐姿下稳定读数，下一步可以等新硬件采数据，也可以先用仿真挑融合结构。作者把虚拟人的脉搏、腕部运动和设备接触状态送进一个器件级数字孪生，模拟光路、模拟前端和模数转换。腕带一松，皮肤和传感器之间的光耦合、环境光泄入都会跟着变。最终得到 <strong>200 名虚拟受试者、2,400 条记录，共 133.4 小时</strong>。</p>
+<p>模型只用仿真窗口训练。不过，腕部加速度与 PPG 信噪比的关系用真实 PPG-DaLiA 记录做过校准。原文另外把 PPG-DaLiA 的人拆开，拿一半校准、另一半评估，再交换。按表 S6 的同一口径，拆分后 MAE 为 6.51 bpm，全体参与校准时为 6.39 bpm。这一对照检查了受试者是否参与校准的影响，仍属于同一数据集内的测试。</p>
+<figure class="figure"><a href="assets/2026-12-24/twin-fig4.png" target="_blank" rel="noopener" aria-label="放大原文图 4"><img src="assets/2026-12-24/twin-fig4.png" alt="图 4 左侧是虚拟人、活动和心率分布，右上是 SNR 与腕部动态加速度对应关系，下方为仿真和实际波形。" loading="lazy"></a><figcaption>先看右上 (d)。随腕部动态加速度增大，真实数据各分箱的 SNR 中位数从 11.0 降到 −4.1 dB，仿真从 11.0 降到 −4.7 dB；分箱中位数最大相差 0.9 dB。这是校准后的贴合程度。 Salih Taha Alperen Özçelik，Biosensors 17(1), 5，<a href="https://www.mdpi.com/2079-6374/17/1/5">Component-Level Digital Twin of a Wrist-Worn Multimodal Biosensor: Sim-to-Real Heart Rate Estimation and Robustness Analysis</a>，DOI:10.3390/bios0004789605。<a href="https://www.mdpi.com/2079-6374/17/1/5#biosensors-17-00005-f004">原文图 4</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，原图未改动。</figcaption></figure>
+<h4>融合发生在输入端，能保留哪些信息？</h4>
+<p>作者把绿光 PPG、三轴加速度、皮电和皮温送进三种参数量相近的卷积网络。早期融合先把各路重采样到 100 Hz，按通道拼起来。中期融合先分支提特征，PPG 和加速度在 25 Hz 的特征图上合流。晚期融合等各分支池化成向量才合流。早期拼接让卷积一开始就能比较同一时刻的脉搏波和腕动。慢变的皮电与皮温在这套实验里贡献很小。</p>
+<figure class="figure"><a href="assets/2026-12-24/twin-fig5.png" target="_blank" rel="noopener" aria-label="放大原文图 5"><img src="assets/2026-12-24/twin-fig5.png" alt="图 5 用三行对比早期、中期、晚期融合，标出各分支的通道数与样点数。" loading="lazy"></a><figcaption>沿三行分别找到第一次拼接的位置。上方一起输入，中间先走各自的卷积，下方到全局池化之后才相遇。 Salih Taha Alperen Özçelik，Biosensors 17(1), 5，<a href="https://www.mdpi.com/2079-6374/17/1/5">Component-Level Digital Twin of a Wrist-Worn Multimodal Biosensor: Sim-to-Real Heart Rate Estimation and Robustness Analysis</a>，DOI:10.3390/bios0004789605。<a href="https://www.mdpi.com/2079-6374/17/1/5#biosensors-17-00005-f005">原文图 5</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，原图未改动。</figcaption></figure>
+<h4>先按心率分桶，再去看独立外测</h4>
+<p>表 6 中，早期融合按受试者汇总的 MAE 为<strong>仿真 3.17、PPG-DaLiA 6.38、WESAD 5.07 bpm</strong>。后两组各 15 人，都来自 Empatica E4。把 15 个早期融合模型的输出平均后，图 8a、b 的数字是 5.99 和 4.83 bpm，和表 6 前一组数字是两种汇总口径。均值再往下拆，参考心率超过 130 bpm 时，两套真实数据上平均低估约 <strong>19 和 27 bpm</strong>。</p>
+<figure class="figure"><a href="assets/2026-12-24/twin-fig8.png" target="_blank" rel="noopener" aria-label="放大原文图 8"><img src="assets/2026-12-24/twin-fig8.png" alt="图 8 展示两套真实数据的 Bland–Altman 图、分心率区间的有符号误差，以及少量真人数据微调的结果。" loading="lazy"></a><figcaption>先看 (d)(e) 的右端，纵轴是估计减参考，掉到零线以下表示低估。再看 (f) 虚线和第一个样本点，只有一名真人可训练时，仿真初始化给了一条比随机初始化更好的起跑线。 Salih Taha Alperen Özçelik，Biosensors 17(1), 5，<a href="https://www.mdpi.com/2079-6374/17/1/5">Component-Level Digital Twin of a Wrist-Worn Multimodal Biosensor: Sim-to-Real Heart Rate Estimation and Robustness Analysis</a>，DOI:10.3390/bios0004789605。<a href="https://www.mdpi.com/2079-6374/17/1/5#biosensors-17-00005-f008">原文图 8</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，原图未改动。</figcaption></figure>
+<p>真正的压力测试在 §4.8。IEEE Signal Processing Cup 2015 的 22 条记录来自 20 人，没有参与建模或校准。用绿光 PPG 加加速度的早期融合模型，MAE 为 <strong>9.88 bpm</strong>，Wiener 滤波加频谱追踪为 <strong>8.57 bpm</strong>。按记录比较差异未达显著（p = 0.129）。这两个数都对应 PPG 加加速度，和表 6 的四路输入要分开读。在这组外测中，参考心率至少 130 bpm 的窗口占 55%，仿真里只有 9.2%。</p>
+<blockquote class="sidenote"><b>译读 · §4.4、图 8f</b><br>只有一名真人参与训练时，随机初始化的 MAE 为 10.76 bpm，仿真预训练方案为 6.28 bpm。15 名留出测试受试者中，有 9 名所用的模型经验证选择仍停在仿真初始化；从两名真人起，初始化优势经多重比较校正后未达显著。</blockquote>
+<p><strong>可以带回去做的对照。</strong>把本地 ECG 胸带同步记录按受试者分成校准和测试两批。固定同一网络，对照“完整运动伪差仿真预训练”和“去掉经验性运动伪差校准的仿真预训练”，给两组相同数量的真人微调，再用未参与校准的另一款腕表加测。除了 MAE，报告快跑、高抬臂等动作的有符号误差、测试覆盖率，并加一条仿真调参的频谱追踪基线。对皮肤光学条件或灌注做分层时，真实受试者结果要单独测，仿真扫参只给出待验证的方向。</p>
+<p class="sources"><a href="https://www.mdpi.com/2079-6374/17/1/5">期刊全文</a> · <a href="https://github.com/tahaozcelik-hub/wearable-digital-twin-hr-fusion">作者代码</a> · <a href="https://doi.org/10.5281/zenodo.24886537">仿真数据</a> · DOI:10.3390/bios0004789605</p>
+</section>
+<section class="deep" id="ceeg-classic" data-paper-id="DOI:10.1038/srep16743">
+<h3>耳周脑电戴七小时，上午训练的模型下午还能用吗？</h3>
+<p class="meta">Stefan Debener、Reiner Emkes、Maarten De Vos、Martin Bleichner｜Scientific Reports 5, 16743 · 正式版 2015 年 11 月 17 日上线<br><span lang="en">Unobtrusive ambulatory EEG using a smartphone and flexible printed electrodes around the ear</span></p>
+<p>耳周脑电从上午用到下午，电极可能还贴着，波形却可能因接触状态或疲劳改变。Debener 等把两组各 10 枚触点的柔性 C 形电极贴在耳周，去掉参考与接地后保留 16 路记录。轻量放大器经蓝牙把 EEG 传给手机，手机也负责播放刺激音。最终分析 10 人，两次受控采集间隔 6–7 小时，期间不取下电极。</p>
+<figure class="figure"><a href="assets/2026-12-24/ceeg-fig1.jpg" target="_blank" rel="noopener" aria-label="放大原文图 1"><img src="assets/2026-12-24/ceeg-fig1.jpg" alt="图 1 给出左右耳 C 形触点、电极实物和睁眼闭眼的示例信号。" loading="lazy"></a><figcaption>左、右两组波形旁边的彩点对应电极位置。横轴标尺是 1 秒，纵轴标尺是 40 μV。图中示范闭眼后更明显的振荡。 Stefan Debener、Reiner Emkes、Maarten De Vos、Martin Bleichner，Scientific Reports 5, 16743，<a href="https://www.nature.com/articles/srep16743">Unobtrusive ambulatory EEG using a smartphone and flexible printed electrodes around the ear</a>，DOI:10.1038/srep16743。<a href="https://www.nature.com/articles/srep16743/figures/1">原文图 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，原图未改动。</figcaption></figure>
+<p>两次采集都做睁眼／闭眼和听觉 oddball。后者让受试者计数较少出现的目标音，用目标音与标准音的区分来检查单次试验质量；平均事件相关电位（ERP）则能看 P300。对照条件很清楚：同一个人、同一套电极、相同任务，下午的数据此前未参与训练。</p>
+<figure class="figure"><a href="assets/2026-12-24/ceeg-fig4.jpg" target="_blank" rel="noopener" aria-label="放大原文图 4"><img src="assets/2026-12-24/ceeg-fig4.jpg" alt="图 4 展示上午和下午的 16 路平均 ERP，红色为目标音，蓝色为标准音。" loading="lazy"></a><figcaption>对照上、下两排的 L1–L4 与 R1–R4。红线在三四百毫秒附近出现明显正波，图里正电位向下。两排曲线是跨受试者平均，用来看整体的 P300 形状。 Stefan Debener、Reiner Emkes、Maarten De Vos、Martin Bleichner，Scientific Reports 5, 16743，<a href="https://www.nature.com/articles/srep16743">Unobtrusive ambulatory EEG using a smartphone and flexible printed electrodes around the ear</a>，DOI:10.1038/srep16743。<a href="https://www.nature.com/articles/srep16743/figures/4">原文图 4</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，原图未改动。</figcaption></figure>
+<h4>准确率得看评估怎么拆</h4>
+<p>每名受试者单独拟合收缩 LDA。按试次数平衡两类，在刺激后 200–700 ms 内取 5 个 100 ms 均值，再乘 16 个通道，得到 80 个特征。上午五折按时间顺序交叉验证，平均准确率 <strong>70.34%</strong>。用上午数据训练后直接测下午，准确率 <strong>70.92%</strong>（配对检验 p = 0.77）。这说明研究在当天固定贴装下没观察到系统下降。还需要跨天重戴或陌生用户实验，才能判断这些条件下的稳定性。</p>
+<figure class="figure"><a href="assets/2026-12-24/ceeg-fig6.jpg" target="_blank" rel="noopener" aria-label="放大原文图 6"><img src="assets/2026-12-24/ceeg-fig6.jpg" alt="图 6A 比较上午和下午准确率，图 6B 将通道逐步从 16 个减到 1 个，并显示每名受试者的结果。" loading="lazy"></a><figcaption>左侧两柱对应上午交叉验证与下午留出测试。右侧先看粗黑均线，再看彩色个人曲线。平均只降到约 65%，也有个别人只用一两路时掉到图中显著性阈值以下。 Stefan Debener、Reiner Emkes、Maarten De Vos、Martin Bleichner，Scientific Reports 5, 16743，<a href="https://www.nature.com/articles/srep16743">Unobtrusive ambulatory EEG using a smartphone and flexible printed electrodes around the ear</a>，DOI:10.1038/srep16743。<a href="https://www.nature.com/articles/srep16743/figures/6">原文图 6</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，原图未改动。</figcaption></figure>
+<blockquote class="sidenote"><b>译读 · Results / Figure 6</b><br>排通道优先级和训练都使用上午数据，随后到下午数据上评估。逐步删去判别性最弱的通道后，平均准确率从 16 路时约 71% 降到单路时约 65%，个人变化差异较大。</blockquote>
+<p><strong>可以带回去做的对照。</strong>用两次采集做同人配对：一组上午贴好后一直戴到下午，另一组中间摘下再依同一流程重贴。冻结上午的参考方式、通道选择和分类阈值；比较下午两组的 P300 振幅、准确率和剔除伪迹后的可用试次比例。如果任务要覆盖户外，再用同一范式加入走动条件，单列报告信号保留率。</p>
+<p class="sources"><a href="https://www.nature.com/articles/srep16743">期刊全文</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4648079/">PMC 开放全文</a> · <a href="https://zenodo.org/records/12701163">作者存档</a> · DOI:10.1038/srep16743</p>
+</section>
+<h2>扫读 3 篇</h2>
+<section class="scan" id="chest-patch" data-paper-id="DOI:10.3390/s0004640459">
+<h3>胸贴能分坐卧，翻身那一秒怎么算？</h3>
+<p class="meta">Catherine Adans-Dester、Shawn Mishra 等｜Sensors 27(1), 37 · 2027 年卷期 · 正式版 2026 年 12 月 23 日上线<br><span lang="en">Analytical Validation of a Chest-Worn Patch to Measure Upright Posture and Activity in Healthy Volunteers</span></p>
+<p>胸贴姿势输出对照光学动作捕捉，将坐姿也归入直立，20 名健康志愿者的准确率是 <strong>99.2%</strong>；另一组用于活动验证的 15 人，参照间接测热得到的代谢当量，活动／久坐的准确率是 <strong>91.9%</strong>。两项使用不同参考标准，都是受控或按脚本执行的任务。做体位切换检测还需要单测过渡段。</p>
+<blockquote class="sidenote"><b>译读 · 结果 §3.2、表 1</b><br>与姿势过渡重叠的胸贴输出被排除，99.2% 对应保留下来的稳定体位。</blockquote>
+<p><strong>下载建议。</strong>在设计体位或活动标注协议，值得下载方法和补充材料，尤其是过渡判定与受试者级置信区间的算法。只筛动作识别模型，扫读表 1 即可。</p>
+<p class="sources"><a href="https://www.mdpi.com/1424-8220/27/1/37">期刊全文与补充材料</a> · DOI:10.3390/s0004640459</p>
+</section>
+<section class="scan" id="ceeg-review" data-paper-id="DOI:10.1088/1741-2552/aed24f">
+<h3>十年耳周脑电研究，多少真的出了实验室？</h3>
+<p class="meta">Bin Gou、Zikang Song、Mangor Pedersen、Paul Sowman｜Journal of Neural Engineering · 2026 年 12 月 18 日修订，12 月 22 日接收稿上线<br><span lang="en">A Decade of cEEGrid: Technology and Applications</span></p>
+<p>这篇范围综述整理了 67 项 cEEGrid 研究，既查放大器、导联命名、参考和去伪迹，也看有同步参考系统的配对比较。在听觉 ERP 的对照里，用头皮电极复现相近的通道位置、间距与方向，原有的信号差异明显缩小。做耳周和头皮 EEG 比较时，值得先把导联几何记录完整。</p>
+<blockquote class="sidenote"><b>译读 · 摘要 Main results</b><br>67 项研究中，只有 7 项包含患者，11 项在实验室外开展。自然环境中的声音和运动经常降低信号质量。</blockquote>
+<p><strong>下载建议。</strong>要设计耳 EEG 的跨天或家庭睡眠验证，值得下载，从同步参考和通道报告找实验范例。想先了解设备怎么贴，先看上面经典论文的图 1。</p>
+<p class="sources"><a href="https://iopscience.iop.org/article/10.1088/1741-2552/aed24f">期刊接收稿</a> · <a href="https://doi.org/10.1088/1741-2552/aed24f">DOI 入口</a> · DOI:10.1088/1741-2552/aed24f</p>
+</section>
+<section class="scan" id="mixup" data-paper-id="ARXIV:1710.09412">
+<h3>把两条信号混在一起，标签还能跟着混吗？</h3>
+<p class="meta">Hongyi Zhang、Moustapha Cisse、Yann N. Dauphin、David Lopez-Paz｜ICLR 2018 会议论文 · arXiv 初版 2017 年 10 月 25 日，终稿 v2 于 2018 年 4 月 27 日更新<br><span lang="en">mixup: Beyond Empirical Risk Minimization</span></p>
+<blockquote class="sidenote"><b>译读 · §2、式 (1)–(2)</b><br>用同一个随机权重求两个输入的加权平均，也求这两个标签的加权平均。模型因此会在样本之间见到连续变化的监督信号。</blockquote>
+<p>论文包含图像和语音等任务。可以先试着迁移到同设备、同活动条件下的 PPG 信号质量分类，在搏动相位对齐后做混合。原始 ECG 一旦 R 峰错位，线性混合会出现双峰或把 QRS 振幅压低；如果质量标签由是否可用的阈值定义，插值标签也可能失去依据。</p>
+<p><strong>下载建议。</strong>在做增强消融就下载，重点读 §2 和增强细节。用按人留出的真实脏信号对照两组增强：mixup 和只添加实测运动伪差、再复核标签。</p>
+<p class="sources"><a href="https://arxiv.org/abs/1710.09412">arXiv 全文</a> · <a href="https://openreview.net/pdf?id=r1Ddp1-Rb">ICLR 论文</a> · <a href="https://github.com/facebookresearch/mixup-cifar10">作者代码</a> · ARXIV:1710.09412</p>
+</section>
+</main>
+<footer class="footer"><a href="index.html">返回论文手记档案</a> · <a href="ai-paper-notes-2026-12-23.html">上一期</a></footer>
+</div>
+</body>
+</html>
