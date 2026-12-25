@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>能数清心跳，这段心电就算合格吗？｜AI 论文手记</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="用一套长程 ECG 数据看清「波形可见」和「任务可用」的差别，再用 483 人的腕表与指环对照，看看只报准确率会漏掉什么。">
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>能数清心跳，这段心电就算合格吗？</h1>
+<p class="dek">用一套长程 ECG 数据看清「波形可见」和「任务可用」的差别，再用 483 人的腕表与指环对照，看看只报准确率会漏掉什么。</p>
+<div class="byline"><time datetime="2026-12-25">2026 年 12 月 25 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期目录</h2><ol>
+<li><a href="#ecg-acceptance">可穿戴 ECG · 合格线要按任务画</a></li>
+<li><a href="#but-quality">BUT QDB · 找到最难判的中间档</a></li>
+<li><a href="#trace">EEG 到图像 · 先分清池化和步幅</a></li>
+<li><a href="#sleep-fm">可穿戴睡眠 · 预训练要和同输入基线比</a></li>
+<li><a href="#selectivenet">经典迁移 · 让网络学习何时拒判</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p class="lead">腕表遇到一段有肌电干扰的心电，R 峰仍然很清楚，P 波边界却看不清。你会让它给出心率吗？换成心率变异性或波形测量呢？一篇新综述从任务和拒判两端回答这个问题。再把它放到一套带专家标注的长程 ECG 上，看看数据怎么切、哪些边界最容易分错。</p>
+<h2>精读 2 篇</h2>
+<section class="deep" id="ecg-acceptance" data-paper-id="DOI:10.3390/bios0004731180">
+<h3>能测心率的 ECG，够不够用来量波形？</h3>
+<p class="meta">Muhammad Tahir Naseem、Muhammad Adnan Khan、Arselan Ashraf、Muhammad Amir Khan｜Biosensors 17(1), 10 · 2027 年卷期；期刊综述正式版 2026 年 12 月 24 日上线<br><span lang="en">When Is a Wearable ECG Signal Fit for Purpose? A Critical Review of Task-Specific Signal Quality and AI-Based Abstention</span></p>
+<p>同一张信号质量评分表，很难同时服务几个任务。窗口平均心率先问 QRS 能否稳定数到。HRV 要求心搏定位足够精确，处理好异位搏动，并留下足够长的正常 NN 间期序列。形态测量还要看目标波的边界、导联和滤波影响。Naseem 等把这些要求写成按任务验收的条件，供研究者明确「合格」究竟指什么。文章是叙述性综述，下面的数字来自它核对过的原始研究。</p>
+<figure class="figure"><a href="assets/2026-12-25/review-fig3.jpg" target="_blank" rel="noopener" aria-label="放大阅读配图"><img src="assets/2026-12-25/review-fig3.jpg" alt="原文图 3 对比心率、心率变异性、心律分类和波形测量的证据与评估指标。" loading="lazy"></a><figcaption>从左往右看四个任务需要保留什么。HRV 一列的 NN 指正常心搏间期。图上的波形是示意，阈值要用目标任务的数据验证。 Muhammad Tahir Naseem 等，<a href="https://www.mdpi.com/2079-6374/17/1/10">When Is a Wearable ECG Signal Fit for Purpose? A Critical Review of Task-Specific Signal Quality and AI-Based Abstention</a>，Biosensors 17(1), 10，DOI:10.3390/bios0004731180，<a href="https://www.mdpi.com/2079-6374/17/1/10#biosensors-17-00010-f003">原文图 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。全图转为 JPEG，分辨率与画面构成保留。作者披露该图制作使用了 AI 辅助。</figcaption></figure>
+<h4>把信号够不够用、模型拿不拿得准分开查</h4>
+<p>作者提出两道条件。第一道看采集有没有丢样、削顶、接触异常，以及这个任务所需的生理信息是否还在。第二道才看模型的不确定性有没有经过校准。波形够清楚时，模型也可能没见过类似节律；反过来，分类置信度很高时，波形仍可能缺失可测的边界。评估时需要留下一条拒判原因，以及重测或复核之后有多少记录补回来了。</p>
+<figure class="figure"><a href="assets/2026-12-25/review-fig2.jpg" target="_blank" rel="noopener" aria-label="放大阅读配图"><img src="assets/2026-12-25/review-fig2.jpg" alt="原文图 2 将采集完整性、任务适用性、模型不确定性和处理决策分开。" loading="lazy"></a><figcaption>重点看 B 和 C 两个框都连到 D。一个管有没有任务需要的信号，另一个管模型是否有足够依据作判断。 Muhammad Tahir Naseem 等，<a href="https://www.mdpi.com/2079-6374/17/1/10">When Is a Wearable ECG Signal Fit for Purpose? A Critical Review of Task-Specific Signal Quality and AI-Based Abstention</a>，Biosensors 17(1), 10，DOI:10.3390/bios0004731180，<a href="https://www.mdpi.com/2079-6374/17/1/10#biosensors-17-00010-f002">原文图 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。全图转为 JPEG，分辨率与画面构成保留。作者披露该图制作使用了 AI 辅助。</figcaption></figure>
+<h4>只比较给出结论的记录，会漏掉多少？</h4>
+<p>综述图 4 回到一项三中心配对研究。483 名受试者同步做标准 12 导联 ECG、Apple Watch 和 CART Ring 单导联 ECG。用各设备原有的房颤（AF）分类规则，腕表给出结论的比例是 <strong>79.9%（386/483）</strong>，指环是 <strong>98.1%（474/483）</strong>。只看各自已分类的记录，对照 12 导联参考的错误率为 11.1% 和 10.8%。两组错误率用的分母不同。</p>
+<figure class="figure"><a href="assets/2026-12-25/review-fig4.png" target="_blank" rel="noopener" aria-label="放大阅读配图"><img src="assets/2026-12-25/review-fig4.png" alt="原文图 4 左侧列出两款设备的判定覆盖率，右侧是各自已分类记录的房颤错误率及 95% 置信区间。" loading="lazy"></a><figcaption>先看左图分母，再看右图的点和区间。右图误差来自配对研究表 2 的准确率换算。每款设备只有一个原厂工作点。 Muhammad Tahir Naseem 等，<a href="https://www.mdpi.com/2079-6374/17/1/10">When Is a Wearable ECG Signal Fit for Purpose? A Critical Review of Task-Specific Signal Quality and AI-Based Abstention</a>，Biosensors 17(1), 10，DOI:10.3390/bios0004731180，<a href="https://www.mdpi.com/2079-6374/17/1/10#biosensors-17-00010-f004">原文图 4</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。作者披露该图制作使用了 AI 辅助。</figcaption></figure>
+<blockquote class="sidenote"><strong>译读 · §6、图 4</strong><br>设备报「无法判定」时，可能混合了信号质量限制、生理条件和分类阈值。比较拒判策略应同时报告覆盖率及已接受样本的错误率；比较模型时，尽量在相同覆盖率下检查被拒掉的真实事件。</blockquote>
+<p><strong>可以做的对照。</strong>用同一次带参考 ECG 的采集，在同一个冻结的房颤分类器前分别放「统一质量阈值」和「按任务验证的质量阈值加已校准置信度」。在开发集定阈值，测试时换受试者，再单留一款没参与开发的设备。画覆盖率与已接受错误率曲线，在同覆盖率下统计漏掉了多少真实房颤记录，并逐项记下拒判原因。图 4 的队列房颤比例是 39%，而且设备规则不同，不能把这组差异外推为家庭筛查收益。</p>
+<p class="sources"><a href="https://www.mdpi.com/2079-6374/17/1/10">期刊全文</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40717865/">腕表与指环的配对研究</a> · DOI:10.3390/bios0004731180</p>
+</section>
+<section class="deep" id="but-quality" data-paper-id="DOI:10.1038/s41597-026-07905-w">
+<h3>QRS 看得见，P 波看不清，这类片段最难分</h3>
+<p class="meta">Lukas Smital、Andrea Nemcova、Lucie Saclova、Radovan Smisek、Kamila Opravilova、Marina Filipenska、Martin Vitek｜Scientific Data 13, 1567 · 数据论文正式版 2026 年 7 月 20 日上线<br><span lang="en">Real-world 24h+ ECG dataset with quality annotations and motion context</span></p>
+<p>连续心电最麻烦的片段往往介于好与坏之间。BUT QDB 给这类片段留了一个等级。15 名无已诊断心脏疾病的参与者提供 18 条日常长程记录，约 479 小时，超过 86 小时有专家质量标注。设备同步采改良胸部 II 导联 ECG（1,000 Hz）和三轴加速度（100 Hz）。三位专家先各自划分质量段，再把区间展开到时间轴上逐样点取等级中位数。标注时不给专家看加速度，因此可以检验加速度能否提供额外信息。</p>
+<blockquote class="sidenote"><strong>译读 · Methods / Annotation、图 4–5</strong><br>Q1 保留了可辨认的 P 波、T 波及 QRS 边界；Q2 还能定位 QRS，但更细的波形被噪声遮住；Q3 连 QRS 都无法可靠辨认。若三位专家对同一点分别给三种等级，取中位数后它记为 Q2。原文图 4 给出三档波形，图 5 给出共识如何形成。</blockquote>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13752298/#Fig4">看原文图 4 的三档波形</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13752298/#Fig5">看原文图 5 的共识标注</a>。原文图按 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> 发布，这里链接原图，并用表 4、5 的数值另绘实验结果。</p>
+<h4>总准确率 74%，难点集中在哪档？</h4>
+<p>论文把 8 人的 11 条记录划给训练集、7 人的 7 条划给测试集，同一人不跨组。作者用未在这套数据上调优的连续信噪比方法展示评估流程。逐样点计算混淆矩阵，边界错开也计错，默认不加时间容差。测试准确率 <strong>74.08%</strong>，两端的 Q1、Q3 F1 是 83.04% 和 81.91%，中间档 Q2 只有 <strong>43.39%</strong>。表 4 中最多的一类误分，是参考 Q2 被判成 Q1。</p>
+<figure class="figure"><a href="assets/2026-12-25/butqdb-test-results.png" target="_blank" rel="noopener" aria-label="放大阅读配图"><img src="assets/2026-12-25/butqdb-test-results.png" alt="用原文表 4 与表 5 重画：Q1、Q2、Q3 的参考标签占比和逐样点 F1。" loading="lazy"></a><figcaption>看 Q2 的深色条，它在三类里最低；浅色条是该类占测试样点的比重，与 F1 的分母不同。 据 Lukas Smital 等，<a href="https://www.nature.com/articles/s41597-026-07905-w">Real-world 24h+ ECG dataset with quality annotations and motion context</a>，Scientific Data 13, 1567，DOI:10.1038/s41597-026-07905-w，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13752298/#Tab4">表 4</a>、<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13752298/#Tab5">表 5</a>的数值独立重绘。原文许可 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>。</figcaption></figure>
+<p>结果还受测试集组成影响。最长的一条测试记录贡献了 1,539 分钟，接近总测试时长的 85%。另有一段约 13 小时的技术性缺失被排除，只保留了其中 9 分钟。真实产品中的设备断流要另算覆盖率。Q2 本身是形态可见性的共识等级，用它筛 HRV 前仍需量化 R 峰定位偏差和间期误差。</p>
+<p><strong>可以做的对照。</strong>在原有按人划分上固定 ECG 模型，比 ECG 单路、ECG 加同步加速度、ECG 加人为错开同一记录的加速度。用模态错位对照分辨模型是在利用同步伪差，还是只记住活动背景。报告每人的 Q2→Q1 误分率、Q3 漏检、分档 F1 和可用时长，再和一套带逐搏参考的记录核对间期误差。健康受试者和单设备的结果只能先回答这一套采集条件。</p>
+<p class="sources"><a href="https://www.nature.com/articles/s41597-026-07905-w">期刊全文</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13752298/">PMC 开放全文</a> · <a href="https://physionet.org/content/butqdb/1.0.0/">PhysioNet 数据</a> · <a href="https://github.com/BioSig-BUT/BUT-QDB-supplement">作者评估代码</a> · DOI:10.1038/s41597-026-07905-w</p>
+</section>
+<h2>扫读 3 篇</h2>
+<section class="scan" id="trace" data-paper-id="ARXIV:2612.39051">
+<h3>脑电解码加大模型之前，先查时间细节</h3>
+<p class="meta">Yuchen Wang、Yu Guo、Haonan Wang、Jingyu Lu、Xiaomeng Li｜arXiv 预印本 · v1 发布于 2026 年 12 月 23 日<br><span lang="en">Rethinking EEG-to-Image Decoding: From Fine-Grained Temporal Encoding to Hierarchy-Consistent Design</span></p>
+<p>TRACE 把 EEG 图像解码的编码、对齐和重建拆开比较。THINGS-EEG 上用 200 张候选图做检索，10 名受试者、5 个随机种子平均 Top-1 达 77.5%。测试同一张图的 80 次刺激试次先平均，且训练测试按每人内的图像概念划分。</p>
+<blockquote class="sidenote"><strong>译读 · §4.2、图 4c</strong><br>在主要分析对象上，把 TSConv 的池化窗口和步幅一起缩小，平均 Top-1 从 79.3% 升到 84.6%。把 MLP 可用的细时间信息变粗，成绩则下降。</blockquote>
+<p><strong>下载建议。</strong>做事件锁定 EEG、QRS 定位或瞬态检测，值得读图 4 和表 16，按「池化窗口 × 步幅」做自己的消融。触发时钟有漂移、输入只有单次测量时，精细对齐带来的增益可能变小。论文的机制分析主要来自单个受试者，跨人留出结果仍待验证。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.39051v1">arXiv 全文</a> · <a href="https://github.com/xmed-lab/TRACE">作者代码</a> · ARXIV:2612.39051</p>
+</section>
+<section class="scan" id="sleep-fm" data-paper-id="ARXIV:2612.21455">
+<h3>做五分类睡眠分期，预训练选哪一类？</h3>
+<p class="meta">Kanami Fukuoka、Shuntaro Suzuki、Komei Sugiura｜arXiv 预印本 · v1 发布于 2026 年 12 月 14 日<br><span lang="en">Making Sense of Sleep at Home: Staging Sleep on Consumer-Grade Wearables from Physiological Foundation Models</span></p>
+<p>研究在 Wearanize+ 的 96 名健康受试者上，比较 16 个冻结编码器。ZMax 可提供双通道前额 EEG、红外反射式 PPG 与三轴加速度。睡眠 PSG 类编码器以 EEG 和加速度做线性探针，OSF 与 SleepGPT 的五分类 macro-F1 为 51.79% 和 51.24%。PPG 类只用 PPG，通用时序类可以用三种信号。跨类别榜单同时反映输入差异。</p>
+<blockquote class="sidenote"><strong>译读 · Results / Q2、图 2</strong><br>把训练数据缩到原训练集的 20%（15 人），OSF 和 SleepGPT 的 macro-F1 为 45.78% 和 47.40%。比较预训练与随机初始化时，其他几类模型未体现出同样一致的预训练优势。</blockquote>
+<p><strong>下载建议。</strong>有前额 EEG 或正做少标注睡眠迁移，值得下载图 1、2 对照输入和训练预算。只有腕部 PPG 时，先看 PPG 自己的结果与 N1 单类分数。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.21455v1">arXiv 全文</a> · <a href="https://arxiv.org/abs/2612.21455">版本记录</a> · ARXIV:2612.21455</p>
+</section>
+<section class="scan" id="selectivenet" data-paper-id="ARXIV:1901.09192">
+<h3>SelectiveNet 让拒判也参与训练</h3>
+<p class="meta">Yonatan Geifman、Ran El-Yaniv｜ICML 2019 会议论文 · arXiv 初版 2019 年 1 月 26 日，v4 于 2019 年 6 月 26 日更新<br><span lang="en">SelectiveNet: A Deep Neural Network with an Integrated Reject Option</span></p>
+<p>同一骨干输出预测、接受分数和辅助预测。训练用接受分数给预测损失加权，同时惩罚低于目标的覆盖率。论文在图像分类和回归任务验证了这套做法。</p>
+<blockquote class="sidenote"><strong>译读 · §3–4</strong><br>覆盖率记录模型愿意作答的比例，选择风险只在作答样本上计算。可以在不同覆盖率下比较风险，而不是只比某个阈值的分数。</blockquote>
+<p><strong>下载建议。</strong>做 ECG 或 PPG 拒判时，值得读损失和风险定义。迁移时固定覆盖率，和最大预测概率阈值比较，并单列稀有节律、强运动和新设备的漏掉比例。训练集里少见的样本可能被过度拒判。</p>
+<p class="sources"><a href="https://proceedings.mlr.press/v97/geifman19a.html">PMLR 会刊与 PDF</a> · <a href="https://arxiv.org/abs/1901.09192">arXiv 版本记录</a> · <a href="https://github.com/geifmany/selectivenet">作者代码</a> · ARXIV:1901.09192</p>
+</section>
+</main>
+<footer class="footer"><a href="index.html">返回论文手记档案</a> · <a href="ai-paper-notes-2026-12-24.html">上一期</a></footer>
+</div>
+</body>
+</html>
