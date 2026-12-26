@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心率几乎一样，为什么 HRV 差了 11.5 ms？｜AI 论文手记</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="同一段腕部 PPG，两种检峰器给出不同的脉搏间期变异性。再看 N2 睡眠里，怎样把脑电的快振荡和呼吸的慢变化放在同一张图上。">
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>心率几乎一样，为什么 HRV 差了 11.5 ms？</h1>
+<p class="dek">同一段腕部 PPG，两种检峰器给出不同的脉搏间期变异性。再看 N2 睡眠里，怎样把脑电的快振荡和呼吸的慢变化放在同一张图上。</p>
+<div class="byline"><time datetime="2026-12-26">2026 年 12 月 26 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期目录</h2><ol>
+<li><a href="#driving-prv">驾驶 PPG · 心率相近时，逐搏差多少？</a></li>
+<li><a href="#n2-coupling">N2 睡眠 · 把脑电和呼吸放到共同频率轴</a></li>
+<li><a href="#msptd">MSPTDfast · PPG 逐搏检测的速度基线</a></li>
+<li><a href="#deepconvlstm">经典 · 活动识别如何保留动作先后顺序</a></li>
+<li><a href="#hidden-adapter">跨域标准化 · 用到了多少测试数据？</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p class="lead">把两种检峰器跑在同一段腕部 PPG 上，平均心率对齐，能不能就拿脉搏间期算 RMSSD？一篇真实道路驾驶研究用相同的搏动做了对照。另一篇从 N2 睡眠切入，处理另一种对齐问题：先提取脑电功率的慢变化，再和呼吸、心搏间期放在同一时间轴。</p>
+<h2>精读 2 篇</h2>
+<section class="deep" id="driving-prv" data-paper-id="DOI:10.3390/bioengineering0004791823">
+<h3>平均心率对得上，连续两拍的间隔对得上吗？</h3>
+<p class="meta">Poh Ping Em、Tai Shie Teoh｜Bioengineering 14(1), 32 · 2027 年卷期，正式版 2026 年 12 月 25 日上线<br><span lang="en">Agreement of Wrist-Worn EmbracePlus Onboard Systolic Peaks with the MSPTDfast Detector for Heart Rate Variability in Real-World Driving</span></p>
+<p>论文拿了 11 名驾驶员的 18 次实际道路记录，总计 25.5 小时。一条峰序列来自 EmbracePlus 机载算法，另一条由 MSPTDfast v.2 从同一腕带导出的 64 Hz 血容量脉搏波（BVP）中离线检出。研究比较的是腕部脉搏间期算出的变异性（常称 PRV，论文沿用 HRV），没有同步 ECG 作为真值。</p>
+<p>第一步比调滤波器更简单。作者用机载时间戳作零点，观察前后各 1 秒的平均波形，发现导出信号在零点附近是谷。对这批导出波形翻转符号后，零点才靠近平均收缩峰。换设备、固件或导出格式时，先抽样做这项极性检查。</p>
+<figure class="figure"><a href="assets/2026-12-26/driving-fig3.png" target="_blank" rel="noopener" aria-label="放大原文图 3"><img src="assets/2026-12-26/driving-fig3.png" alt="左右两图比较机载收缩峰时间戳附近的导出 BVP 与取反后的 BVP。" loading="lazy"></a><figcaption>看蓝色虚线所在的 0 ms。同一组机载峰时间戳在原始导出 BVP 上落在谷附近，取反后落在峰附近。灰带是 18 次驾驶之间的一个标准差。 Poh Ping Em、Tai Shie Teoh，<a href="https://www.mdpi.com/2306-5354/14/1/32">Agreement of Wrist-Worn EmbracePlus Onboard Systolic Peaks with the MSPTDfast Detector for Heart Rate Variability in Real-World Driving</a>，Bioengineering 14(1), 32，DOI:10.3390/bioengineering0004791823。<a href="https://www.mdpi.com/2306-5354/14/1/32#bioengineering-14-00032-f003">原文图 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。</figcaption></figure>
+<h4>先让两边用同样的搏动，再看间期统计</h4>
+<p>作者先估计每次驾驶两组峰序列的固定时差，再按 150 ms 容差匹配。只有相邻两拍在两边都一一配对、且两边都没有跳过中间搏动时，这段间期才进入主比较。按场次汇总，有效配对间期占 59.0%，峰匹配 F1 平均 0.818。这样的切法减少漏拍数量差异的干扰，也会把比较集中到更容易匹配的片段。</p>
+<p>在配对间期上，<strong>平均心率差只有 +0.02 bpm，RMSSD 却差 +11.5 ms</strong>（95% CI 9.1–14.8 ms，一致性界限 −1.2 至 24.2 ms）。pNN50 相差 +12.1 个百分点。正号表示机载结果更高。RMSSD 对相邻间期之差取平方、平均后开平方。峰时间的抖动很容易进到这个指标里，整段平均心率则可以相当接近。</p>
+<figure class="figure"><a href="assets/2026-12-26/driving-fig4.png" target="_blank" rel="noopener" aria-label="放大原文图 4"><img src="assets/2026-12-26/driving-fig4.png" alt="原文图 4 的四幅差值图比较平均心率、SDNN、RMSSD、pNN50，各有 18 个场次点。" loading="lazy"></a><figcaption>对照 (a) 和 (c)。每个点是一场驾驶，横轴是 MSPTDfast 算出的值，纵轴是机载结果减去它。平均心率和 RMSSD 的量纲、纵轴范围都不同。 Poh Ping Em、Tai Shie Teoh，<a href="https://www.mdpi.com/2306-5354/14/1/32">Agreement of Wrist-Worn EmbracePlus Onboard Systolic Peaks with the MSPTDfast Detector for Heart Rate Variability in Real-World Driving</a>，Bioengineering 14(1), 32，DOI:10.3390/bioengineering0004791823。<a href="https://www.mdpi.com/2306-5354/14/1/32#bioengineering-14-00032-f004">原文图 4</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。</figcaption></figure>
+<h4>容差一收紧，误差小了，留下来的片段也少了</h4>
+<p>把配对容差从 150 ms 收到 20 ms，RMSSD 差值从 11.5 降到 3.7 ms，但配对间期覆盖的记录时间从 <strong>55.3% 降到 38.0%</strong>。较易配对的时段运动更小。用两种检峰器各自的完整序列计算，RMSSD 仍相差 7.0 ms。比较两种处理方案时，最好把统计口径和覆盖率摆在同一张表。</p>
+<figure class="figure"><a href="assets/2026-12-26/driving-fig5.png" target="_blank" rel="noopener" aria-label="放大原文图 5"><img src="assets/2026-12-26/driving-fig5.png" alt="原文图 5 展示配对容差从 150 毫秒收紧到 20 毫秒时，各变异性指标差值的变化。" loading="lazy"></a><figcaption>横轴从左向右是容差收紧。看 (c) 的黑色粗线，RMSSD 差值随之降低。覆盖率没有画在这张图里，记录时长占比要连同表 9 一起读。 Poh Ping Em、Tai Shie Teoh，<a href="https://www.mdpi.com/2306-5354/14/1/32">Agreement of Wrist-Worn EmbracePlus Onboard Systolic Peaks with the MSPTDfast Detector for Heart Rate Variability in Real-World Driving</a>，Bioengineering 14(1), 32，DOI:10.3390/bioengineering0004791823。<a href="https://www.mdpi.com/2306-5354/14/1/32#bioengineering-14-00032-f005">原文图 5</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。</figcaption></figure>
+<blockquote class="sidenote"><strong>译读 · §3.4、图 5 与表 9</strong><br>更严的容差挑出了更小的一组共同搏动，RMSSD 差值随之缩小，其中包含了样本选择的影响。原研究没有据此换算峰定位相对 ECG 的改善量。</blockquote>
+<p><strong>可以做的对照。</strong>腕带旁另加同步胸带 ECG，选静坐、轻腕动、转向或握力变化三种任务。两个 PPG 算法分别对同一组 ECG R 峰报峰匹配 F1、间期 MAE 和 RMSSD 误差；固定节律与窗口，用相同保留覆盖率比较，再列出完整序列结果。比较 PPG 峰时间时，另看 ECG 到光电脉搏的延迟变化，别把它都归给检测器。</p>
+<p class="sources"><a href="https://www.mdpi.com/2306-5354/14/1/32">期刊全文</a> · <a href="https://zenodo.org/records/25292303">作者数据与分析代码</a> · DOI:10.3390/bioengineering0004791823</p>
+</section>
+<section class="deep" id="n2-coupling" data-paper-id="DOI:10.3390/signals0004765766">
+<h3>脑电在 8–13 Hz，怎么和约 0.25 Hz 的呼吸一起分析？</h3>
+<p class="meta">Yutaka Yoshida、Kiyoko Yokoyama｜Signals 8(1), 4 · 2027 年卷期，正式版 2026 年 12 月 25 日上线<br><span lang="en">A Physiological Signal-Processing Framework for Network Physiology of Brain–Cardiorespiratory–Vascular Interactions: Application to N2 Sleep</span></p>
+<p>同时采了 EEG、ECG 和呼吸，直接把几条原始波形一起降采样，会丢掉脑电频带本身的信息。Yoshida 和 Yokoyama 借用了类似音频包络分析的思路：先在原始 EEG 上用 Morlet 小波算时频功率，分别积分到 θ（4–8 Hz）和 α（8–13 Hz），再每 0.5 秒平均，得到两路在 2 Hz 网格上的功率曲线。分析的是振荡强度变化得多快。</p>
+<p>模拟先验收这一步。用 6 Hz、10 Hz 两路正弦，分别施加 0.10 Hz、0.25 Hz 的振幅调制。用默认六周期小波，恢复的带功率和设定的包络功率相关约 0.992、0.988。这个对照的真值已知，能检查频率轴有没有被混淆。</p>
+<figure class="figure"><a href="assets/2026-12-26/n2-fig3.jpg" target="_blank" rel="noopener" aria-label="放大原文图 3"><img src="assets/2026-12-26/n2-fig3.jpg" alt="原文图 3 展示模拟脑电、两路频带功率及其调制谱。" loading="lazy"></a><figcaption>先看右下 (d) 的 0.10 与 0.25 Hz 两个峰，再回看 (b)(c)。这两个峰是功率起伏的频率，载波仍是 6 与 10 Hz。 Yutaka Yoshida、Kiyoko Yokoyama，<a href="https://www.mdpi.com/2624-6120/8/1/4">A Physiological Signal-Processing Framework for Network Physiology of Brain–Cardiorespiratory–Vascular Interactions: Application to N2 Sleep</a>，Signals 8(1), 4，DOI:10.3390/signals0004765766。<a href="https://www.mdpi.com/2624-6120/8/1/4#signals-08-00004-f003">原文图 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。转为 JPEG，保留原分辨率与整幅图。</figcaption></figure>
+<h4>对齐的对象是五路慢变量</h4>
+<p>将 ECG 的 R–R 间期分配到后一个 R 峰，把逐搏收缩压放到实测压力峰，再插值到共同网格。呼吸也按 0.5 秒聚合。真实数据来自 MIT-BIH 多导睡眠数据库，取 6 名男性的 16 段 N2，每段 6 分钟，避开有标注的呼吸暂停和运动事件。按段看，θ 与 α 的调制功率中，0–0.5 Hz 分别占 0–1 Hz 总量的 <strong>68.3% 和 70.0%</strong>（均值）。</p>
+<figure class="figure"><a href="assets/2026-12-26/n2-fig7.jpg" target="_blank" rel="noopener" aria-label="放大原文图 7"><img src="assets/2026-12-26/n2-fig7.jpg" alt="原文图 7 展示同一段 N2 中两路 EEG 带功率、R–R 间期、收缩压和呼吸的功率谱。" loading="lazy"></a><figcaption>五个小图横轴都在 0–0.5 Hz。先找呼吸谱主峰，再看同一个频率附近的 RRI 与 SBP。各图纵轴单位与尺度不同。 Yutaka Yoshida、Kiyoko Yokoyama，<a href="https://www.mdpi.com/2624-6120/8/1/4">A Physiological Signal-Processing Framework for Network Physiology of Brain–Cardiorespiratory–Vascular Interactions: Application to N2 Sleep</a>，Signals 8(1), 4，DOI:10.3390/signals0004765766。<a href="https://www.mdpi.com/2624-6120/8/1/4#signals-08-00004-f007">原文图 7</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。转为 JPEG，保留原分辨率与整幅图。</figcaption></figure>
+<p>作者用五变量自回归（MVAR）分解每个目标信号的预测功率，比较低频 0.04–0.15 Hz 和高频 0.15–0.50 Hz 的相对功率贡献（RPC）。分母按目标归一，涵盖各来源和三个频段。在高频，呼吸对 RRI 的平均贡献是 <strong>12.1%</strong>，对收缩压是 <strong>21.3%</strong>。这两项表示模型在对应目标内分配到的预测功率份额。</p>
+<figure class="figure"><a href="assets/2026-12-26/n2-fig8.jpg" target="_blank" rel="noopener" aria-label="放大原文图 8"><img src="assets/2026-12-26/n2-fig8.jpg" alt="原文图 8 用堆叠频谱展示一个代表性 N2 片段中每一路输入对各目标的分解贡献。" loading="lazy"></a><figcaption>先看 RRI 和 SBP 面板呼吸主频附近的颜色，再看两路 EEG 功率面板以自身贡献为主。图是一个片段，组均值见正文表 10。 Yutaka Yoshida、Kiyoko Yokoyama，<a href="https://www.mdpi.com/2624-6120/8/1/4">A Physiological Signal-Processing Framework for Network Physiology of Brain–Cardiorespiratory–Vascular Interactions: Application to N2 Sleep</a>，Signals 8(1), 4，DOI:10.3390/signals0004765766。<a href="https://www.mdpi.com/2624-6120/8/1/4#signals-08-00004-f008">原文图 8</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。转为 JPEG，保留原分辨率与整幅图。</figcaption></figure>
+<blockquote class="sidenote"><strong>译读 · §3.10、表 10</strong><br>分别循环平移各路信号，保留单路的时间结构，同时打乱模态间的对齐。在 1,000 个替代样本里，两项高频呼吸贡献均未超过实测值。这个检验提供了时间耦合的证据，仍可能受共同驱动或同步偏差影响。</blockquote>
+<p><strong>可以做的对照。</strong>用有同步 PSG 的头戴 EEG 与腕部 PPG 复做包络分析。先固定窗口，分别用原始对齐、按已测设备时差校正、独立循环移位三种条件估计呼吸和间期耦合，按人留出，并检查结果对窗口长度的敏感度。腕部脉搏间期会带入传导时延；验证时保留 ECG 的 RRI 另跑一条。原文收缩压来自有创血压，只有 PPG 时可先做 EEG—呼吸—间期三路，不用它替代血压结果。</p>
+<p class="sources"><a href="https://www.mdpi.com/2624-6120/8/1/4">期刊全文与补充材料</a> · <a href="https://physionet.org/content/slpdb/1.0.0/">PhysioNet 原始数据</a> · DOI:10.3390/signals0004765766</p>
+</section>
+<h2>扫读 3 篇</h2>
+<section class="scan" id="msptd" data-paper-id="DOI:10.1088/1361-6579/adb89e">
+<h3>给 PPG 检峰找一个省算力的基线</h3>
+<p class="meta">Peter H Charlton、Erick Javier Argüello-Prada、Jonathan Mant、Panicos A Kyriacou｜Physiological Measurement 46, 035002 · 正式版 2025 年 3 月 11 日上线<br><span lang="en">The MSPTDfast photoplethysmography beat detection algorithm: design, benchmarking, and open-source distribution</span></p>
+<p>传统 MSPTD 在不同局部尺度检查峰和谷。v.2 先把搜索信号降到约 20 Hz，并跳过对应极慢心率的尺度。驾驶精读使用的就是这个版本。</p>
+<blockquote class="sidenote"><strong>译读 · Discussion §4.1</strong><br>内部验证中，v.2 执行时间约为原 MSPTD 的 1/3 到 1/20，搏动检测 F1 接近；之后又用四套数据比较检测效果和用时。</blockquote>
+<p><strong>下载建议。</strong>做腕部 PPG 逐搏检测，值得下载代码当基线。若关心运动中的 RMSSD，另外测时间戳抖动和重采样后的定位精度，峰匹配 F1 只回答找没找到。</p>
+<p class="sources"><a href="https://iopscience.iop.org/article/10.1088/1361-6579/adb89e">期刊论文</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11894679/">PMC 开放全文</a> · <a href="https://github.com/peterhcharlton/ppg-beats">作者工具箱</a> · DOI:10.1088/1361-6579/adb89e</p>
+</section>
+<section class="scan" id="deepconvlstm" data-paper-id="DOI:10.3390/s16010115">
+<h3>卷积找局部波形，LSTM 分开门和关门</h3>
+<p class="meta">Francisco Javier Ordóñez、Daniel Roggen｜Sensors 16(1), 115 · 2015 年 12 月 31 日修订，正式版 2016 年 1 月 18 日上线<br><span lang="en">Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable Activity Recognition</span></p>
+<p>DeepConvLSTM 让卷积学习多传感器局部形状，再把仍保留时间顺序的特征交给 LSTM。开关门这类局部波形相近、顺序不同的动作，适合拿来做结构对照。</p>
+<blockquote class="sidenote"><strong>译读 · 结果表 4、图 6</strong><br>在 OPPORTUNITY 手势识别里，去掉 Null 类的 F1 为 0.866，论文的 CNN 基线为 0.783。保留 Null 后的两项分数分别为 0.915 和 0.883。</blockquote>
+<p><strong>下载建议。</strong>做活动起止或想找一条好复核的序列基线，下载方法和图 6。自己的数据还要单测换人、换位置，以及无动作时的误触发。</p>
+<p class="sources"><a href="https://www.mdpi.com/1424-8220/16/1/115">期刊全文</a> · <a href="https://github.com/STRCWearlab/DeepConvLSTM">作者代码</a> · DOI:10.3390/s16010115</p>
+</section>
+<section class="scan" id="hidden-adapter" data-paper-id="ARXIV:2612.03549">
+<h3>换设备时，增益可能来自测试文件自己的均值</h3>
+<p class="meta">Simhaa T T｜arXiv 预印本 · v1 发布于 2026 年 12 月 2 日<br><span lang="en">The Hidden Adapter: Transductive Standardisation in Time Series Domain Adaptation</span></p>
+<p>作者检查 AdaTime 的预处理：每个文件用自己的均值和标准差。模型即使只在源域训练，部署时仍可能用掉整个无标签测试文件的统计量。用固定模型只换归一化参数，就能单独估计这一步的增益。</p>
+<blockquote class="sidenote"><strong>译读 · §4、图 2 与表 24</strong><br>四个数据集上，只改标准化的统计量，源域模型的 macro-F1 增加约 4.8–15.0 个百分点。WISDM 的差异在校正后未达显著。</blockquote>
+<p><strong>下载建议。</strong>做跨设备活动识别或在线 PPG 质量评估，值得看预处理对照。把源域固定统计量、上线前单独校准和用整个测试文件三种条件分开报。如果幅度就是目标信息的一部分，按窗标准化还可能抹掉灌注或接触状态变化。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.03549v1">arXiv 全文</a> · <a href="https://arxiv.org/abs/2612.03549">版本记录</a> · <a href="https://github.com/Simhaatt/domain-adaption">作者代码</a> · ARXIV:2612.03549</p>
+</section>
+</main>
+<footer class="footer"><a href="index.html">返回论文手记档案</a> · <a href="ai-paper-notes-2026-12-25.html">上一期</a></footer>
+</div>
+</body>
+</html>
