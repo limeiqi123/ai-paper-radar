@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短冲刺拼起来，能替代一次全力跑吗？｜AI 论文手记</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="训练中拼出的速度曲线均值很准，个体误差有多大？再看一篇可穿戴睡眠经典，为什么静卧清醒比睡着更难识别。">
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>短冲刺拼起来，能替代一次全力跑吗？</h1>
+<p class="dek">训练中拼出的速度曲线均值很准，个体误差有多大？再看一篇可穿戴睡眠经典，为什么静卧清醒比睡着更难识别。</p>
+<div class="byline"><time datetime="2026-12-29">2026 年 12 月 29 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期目录</h2><ol>
+<li><a href="#sprint-rebuild">训练 GNSS · 用短冲刺拼出速度曲线</a></li>
+<li><a href="#wearable-wake">睡眠经典 · 安静躺着时，腕部活动计会漏掉什么</a></li>
+<li><a href="#dard">DARD · 高频动作和少见动作如何一起学</a></li>
+<li><a href="#ecg-to-ppg">睡眠迁移 · ECG 预训练能帮到腕部 PPG 吗</a></li>
+<li><a href="#soft-dtw">经典迁移 · 把语音的时间对齐变成损失</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p class="lead">可穿戴设备擅长连着记录，但你真正想测的事件未必完整出现。日常训练里只有几段短冲刺，能不能拼出一次全力跑？整夜监测里也有一类容易漏掉的片段：人很安静，却还醒着。今天看两篇论文各用了什么参照，在哪些条件下结果才成立。</p>
+<h2>精读 2 篇</h2>
+<section class="deep" id="sprint-rebuild" data-paper-id="DOI:10.3390/s0004640798">
+<h3>有十几段短冲刺，能拼出一条加速能力曲线吗？</h3>
+<p class="meta">Daniel Geneau、Ming-Chang Tsai、Patrick Cormier、Marc Klimstra｜Sensors 27(1), 152 · 2027 年卷期，正式版 2026 年 12 月 28 日上线<br><span lang="en">Developing Acceleration–Velocity Measures from Consolidated Maximal Efforts at Different Velocities: A Novel Method of ‘In Situ’ Athlete Monitoring</span></p>
+<p>想从训练里的穿戴数据更新运动员的加速能力，每次专门测 40 米全力跑成本不低。Geneau 等用加拿大女子国家队项目的 15 名足球运动员做对照。每人有两次 40 米全力冲刺和后续 12 场次训练的 10 Hz GNSS 记录。两次全力跑用于定参数和估计重测误差；一致性分析把平均速度较高的那一次当参照。</p>
+<p>算法先从滤波后的速度找持续正加速度至少 3 秒的片段。把起始速度按 0.1 m/s 分档，用跨过相邻速度档的耗时把片段放到同一时间轴。每个时间档取最大速度，末端保留 1 秒平台，拟合 S 形速度曲线，再求导得到加速度曲线。最后用加速度–速度关系估算 A₀（拟合的零速度加速度）、V₀（拟合的零加速度速度）和斜率。</p>
+<figure class="figure"><a href="assets/2026-12-29/sprint-fig1.png" target="_blank" rel="noopener" aria-label="放大原文图 1"><img src="assets/2026-12-29/sprint-fig1.png" alt="图 1 左半展示短冲刺、速度包络和拟合加速度，右半展示从 GNSS 数据到加速度–速度指标的流程。" loading="lazy"></a><figcaption>看左图浅色短曲线怎样接到红色速度包络。蓝线是对速度拟合曲线求导得到的加速度，读图时注意左右两条纵轴。 Daniel Geneau、Ming-Chang Tsai、Patrick Cormier、Marc Klimstra，<a href="https://www.mdpi.com/1424-8220/27/1/152">Developing Acceleration–Velocity Measures from Consolidated Maximal Efforts at Different Velocities: A Novel Method of ‘In Situ’ Athlete Monitoring</a>，Sensors 27(1), 152，DOI:10.3390/s0004640798。<a href="https://www.mdpi.com/1424-8220/27/1/152#sensors-27-00152-f001">原文图 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。</figcaption></figure>
+<h4>检测窗口太短，会把什么当成冲刺？</h4>
+<p>作者在检测时长 1.0–4.5 秒和速度档宽 0.1–1.0 m/s 上搜索 360 种组合。拟合优度在约 2.9–3.7 秒间都很接近，最后结合 A₀ 偏差保留 3.0 秒和 0.1 m/s。按运动员留一重选参数时，15 折都保留了 0.1 m/s，时长落在 3.0–3.2 秒。同一队的结果支持这个阈值区间，换队伍或设备还得复核。</p>
+<figure class="figure"><a href="assets/2026-12-29/sprint-fig2.jpg" target="_blank" rel="noopener" aria-label="放大原文图 2"><img src="assets/2026-12-29/sprint-fig2.jpg" alt="图 2 比较窗口和速度档宽的参数网格、末端平台前后的拟合，以及三个最终指标的偏差。" loading="lazy"></a><figcaption>左侧热图看高分是一片区域。右图围绕 30 个采样点看 A₀ 偏差何时接近零。小的拟合分数差异，可能对应明显不同的指标偏差。 Daniel Geneau、Ming-Chang Tsai、Patrick Cormier、Marc Klimstra，<a href="https://www.mdpi.com/1424-8220/27/1/152">Developing Acceleration–Velocity Measures from Consolidated Maximal Efforts at Different Velocities: A Novel Method of ‘In Situ’ Athlete Monitoring</a>，Sensors 27(1), 152，DOI:10.3390/s0004640798。<a href="https://www.mdpi.com/1424-8220/27/1/152#sensors-27-00152-f002">原文图 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。转为 JPEG，保留原分辨率和整幅图。</figcaption></figure>
+<h4>均值偏差小，离个体复测的精度还有多远？</h4>
+<p>相对较快的基准跑，分段法估计 A₀ 的平均差为 <strong>+0.04 m/s²</strong>，传统按速度分箱取加速度上缘的 BP-cloud 为 <strong>+1.03 m/s²</strong>。分段法 A₀ 的 95% 一致性界限是 <strong>−1.58 至 +1.65 m/s²</strong>。两次基准跑给出的 A₀ 最小可检测变化约 1.38 m/s²，单个运动员仍可能出现足以掩盖小幅进步的误差。</p>
+<figure class="figure"><a href="assets/2026-12-29/sprint-fig4.jpg" target="_blank" rel="noopener" aria-label="放大原文图 4"><img src="assets/2026-12-29/sprint-fig4.jpg" alt="图 4 左列比较指标分布，中列是分段法相对全力跑的差值，右列是 BP-cloud 相对全力跑的差值。" loading="lazy"></a><figcaption>先看第一行中、右两图的实线偏差和虚线一致性界限。分段法把差值中心移到零附近，单人的点仍散得很开。 Daniel Geneau、Ming-Chang Tsai、Patrick Cormier、Marc Klimstra，<a href="https://www.mdpi.com/1424-8220/27/1/152">Developing Acceleration–Velocity Measures from Consolidated Maximal Efforts at Different Velocities: A Novel Method of ‘In Situ’ Athlete Monitoring</a>，Sensors 27(1), 152，DOI:10.3390/s0004640798。<a href="https://www.mdpi.com/1424-8220/27/1/152#sensors-27-00152-f004">原文图 4</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。转为 JPEG，保留原分辨率和整幅图。</figcaption></figure>
+<blockquote class="sidenote"><strong>译读 · §3.3–3.4、图 4 与表 2</strong><br>三个分段估计的群体平均偏差都很小。若按逐人误差看，其一致性界限半宽仍比重复做基准测试的最小可检测变化大约 15%–39%。</blockquote>
+<p><strong>可以做的对照。</strong>用同一批设备和两次标准跑建立重测误差。再在留出的运动员上比较完整训练资料、去掉低速启动片段、去掉高速片段三组，对照 A₀、V₀ 的偏差、速度档覆盖率和个体一致性界限。原文只有一组女子足球运动员；对训练中缺少接近全力的片段、采样率不同、以转向为主的项目，需要重新评估。</p>
+<p class="sources"><a href="https://www.mdpi.com/1424-8220/27/1/152">期刊全文与补充材料</a> · <a href="https://www.mdpi.com/1424-8220/27/1/152/notes">正式版记录</a> · DOI:10.3390/s0004640798</p>
+</section>
+<section class="deep" id="wearable-wake" data-paper-id="DOI:10.1038/s41746-019-0210-1">
+<h3>人躺着没动，能用哪些信号判断还醒着？</h3>
+<p class="meta">Alexander J. Boe、Lori L. McGee Koch、Megan K. O’Brien 等｜npj Digital Medicine 2, 131 · 正式版 2019 年 12 月 20 日上线<br><span lang="en">Automating sleep stage classification using wireless, wearable sensors</span></p>
+<p>如果想判断入睡时刻，静躺清醒是最容易被活动计当成睡着的一类。Boe 等给 11 名健康年轻成人做单夜同步对照，记录多导睡眠监测（PSG）、ActiWatch，以及手腕加速度、胸部 ECG 和远端皮温。PSG 由技术人员按 30 秒评分，作为参考。ActiWatch 输出 30 秒的睡醒判定，多传感器算法使用 2 分钟片段的活动、心搏和温度特征，采用袋装决策树并按人留一验证。两套算法都和 PSG 比，但输出时窗不一样。</p>
+<figure class="figure"><a href="assets/2026-12-29/sleep-fig1.jpg" target="_blank" rel="noopener" aria-label="放大原文图 1"><img src="assets/2026-12-29/sleep-fig1.jpg" alt="图 1 为 ActiWatch 的两类混淆矩阵，横轴是真实状态，纵轴是预测状态。" loading="lazy"></a><figcaption>看左列。参考为清醒的片段中，61.5% 被划为睡眠。右列说明睡眠很容易识别，总准确率会掩盖两类召回率的差距。 Alexander J. Boe、Lori L. McGee Koch、Megan K. O’Brien 等，<a href="https://www.nature.com/articles/s41746-019-0210-1">Automating sleep stage classification using wireless, wearable sensors</a>，npj Digital Medicine 2, 131，DOI:10.1038/s41746-019-0210-1。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6925191/figure/Fig1/">原文图 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。</figcaption></figure>
+<h4>增加传感器之后，清醒召回和睡眠召回各怎样变？</h4>
+<p>按 11 人平均，ActiWatch 的清醒召回 <strong>38.5%</strong>、睡眠召回 <strong>96.4%</strong>。多模态模型的两类召回是 <strong>74.4% 与 90.0%</strong>，清醒召回在不同人之间的标准差为 23.7 个百分点。结果支持把清醒召回单列，不能把全部提升归给某个传感器。</p>
+<p>作者还做了减配。在三分类中，用非优势手加速度、同侧手部皮温加胸部 ECG，清醒、NREM、REM 的 AUROC 为 0.88、0.77、0.65；完整传感器组合则为 0.90、0.74、0.66。作者观察到只用 ECG 时，清醒与 NREM 的分数下降；REM 没有同样的下降趋势。</p>
+<figure class="figure"><a href="assets/2026-12-29/sleep-fig2.jpg" target="_blank" rel="noopener" aria-label="放大原文图 2"><img src="assets/2026-12-29/sleep-fig2.jpg" alt="图 2 从左到右比较二、三、四类模型，分别显示混淆矩阵、ROC 和受试者分布。" loading="lazy"></a><figcaption>先比顶部 A 和 C 的清醒对角元素，再看 C 里深睡和 REM 列有多少被划进浅睡。这个小样本里，识别清醒和细分睡眠用的是不同难度的任务。 Alexander J. Boe、Lori L. McGee Koch、Megan K. O’Brien 等，<a href="https://www.nature.com/articles/s41746-019-0210-1">Automating sleep stage classification using wireless, wearable sensors</a>，npj Digital Medicine 2, 131，DOI:10.1038/s41746-019-0210-1。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6925191/figure/Fig2/">原文图 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。</figcaption></figure>
+<blockquote class="sidenote"><strong>译读 · Results、图 2</strong><br>分三类时，主要混淆发生在 NREM 和 REM。分四类后，浅睡被过度预测，受试者间的表现差异也较大。</blockquote>
+<p><strong>可以做的对照。</strong>用有 PSG 的整夜数据，在同样窗口、同一批受试者和同一模型下，依次比较加速度、加速度＋心搏间期、再加皮温。单列静卧清醒召回、入睡时间误差和每类分期召回。把整晚按人划开，另留恢复期、失眠或夜间觉醒多的记录做独立测试。实验室单夜的效果需要在居家环境复核。</p>
+<p class="sources"><a href="https://www.nature.com/articles/s41746-019-0210-1">期刊全文</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6925191/">PMC 开放全文</a> · <a href="https://rogersgroup.northwestern.edu/files/2019/sleepnpj.pdf">Northwestern 作者存档</a> · DOI:10.1038/s41746-019-0210-1</p>
+</section>
+<h2>扫读 3 篇</h2>
+<section class="scan" id="dard" data-paper-id="DOI:10.1016/j.neucom.2026.135022">
+<h3>少见动作识别不好，先看损失还是注意力？</h3>
+<p class="meta">Tingpei Huang、Feng Lin、Siqi Ling、Jianhang Liu、Shibao Li｜Neurocomputing 706, 135022 · 期刊论文，2026 年 12 月 28 日卷期<br><span lang="en">DARD: Dual attention network with residual-level regularization and dynamic hybrid loss for multimodal human activity recognition using wearable sensors</span></p>
+<p>把残差网络、GRU、时空双注意力和动态混合损失放进活动识别，评估 OPPORTUNITY、PAMAP2 和 WISDM。适合用来思考少见动作的损失权重，以及哪一步才带来增益。</p>
+<blockquote class="sidenote"><strong>译读 · Abstract、Introduction</strong><br>模型分别增强有用的传感器交互和关键时刻，并用残差层 DropPath 作正则。动态损失用来处理类别不均衡。</blockquote>
+<p><strong>下载建议。</strong>有全文权限、在做长尾动作识别，优先读 §4 的拆分与消融。迁到可穿戴数据时固定按人切分，在同一骨干上单独换损失，报告少类召回与宏 F1。本期据公开摘要和引言筛读。</p>
+<p class="sources"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0925231226024203">出版社摘要及正文入口</a> · <a href="https://doi.org/10.1016/j.neucom.2026.135022">DOI 入口</a> · DOI:10.1016/j.neucom.2026.135022</p>
+</section>
+<section class="scan" id="ecg-to-ppg" data-paper-id="DOI:10.1088/1361-6579/ae5458">
+<h3>用 ECG 学到的睡眠表示，换成 PPG 需要微调吗？</h3>
+<p class="meta">Shagen Djanian、Thomas Dyhre Nielsen、Søren H Nielsen、Anders Bruun｜Physiological Measurement 47, 045007 · 2026 年 3 月 18 日接收，4 月 15 日正式发表<br><span lang="en">Towards real-time sleep stage classification: a deep learning approach leveraging PPG and ECG</span></p>
+<p>用 MESA ECG 预训练，再用腕部 PPG 学睡眠分期。作者提供 13 名受试者同时采 PSG 与腕部 PPG 的 AAUWSS 数据，并比较多种训练组合。</p>
+<blockquote class="sidenote"><strong>译读 · Results / AAUWSS 测试表</strong><br>在该表的三分类对照里，仅用 AAUWSS PPG 训练的准确率为 0.48，加入 ECG 预训练后微调是 0.67，直接使用 ECG 模型是 0.26。</blockquote>
+<p><strong>下载建议。</strong>要搭 ECG→PPG 基线，值得下载数据说明与代码。中心窗实验会看到待判窗以后的数据。若做实时提醒，另看论文的因果窗对照，并在同延时预算下比较。</p>
+<p class="sources"><a href="https://iopscience.iop.org/article/10.1088/1361-6579/ae5458">期刊全文</a> · <a href="https://zenodo.org/records/16919071">作者 AAUWSS 数据</a> · <a href="https://github.com/sdjanian/sf_sleep">作者代码</a> · DOI:10.1088/1361-6579/ae5458</p>
+</section>
+<section class="scan" id="soft-dtw" data-paper-id="ARXIV:1703.01541">
+<h3>同一个波形略快略慢，损失能不能少罚一点？</h3>
+<p class="meta">Marco Cuturi、Mathieu Blondel｜ICML 2017 会议论文 · arXiv 初版 2017 年 3 月 5 日，v2 于 2018 年 2 月 20 日更新<br><span lang="en">Soft-DTW: a Differentiable Loss Function for Time-Series</span></p>
+<p>传统动态时间规整（DTW）常用在语音对齐，找一条成本最低的时间匹配路径。Soft-DTW 让多个匹配路径参与损失，便于训练波形预测模型。</p>
+<blockquote class="sidenote"><strong>译读 · §2、§3</strong><br>用平滑最小值替代对齐代价的硬最小值，损失对序列可求梯度。原实现计算值及梯度的时间和空间成本均为二次量级。</blockquote>
+<p><strong>下载建议。</strong>做 PPG 单搏模板或重复动作对齐，可以读推导和样例。做脉搏传导时间、PR 或 QT 时限时，小时间差本身就有意义。可以限定对齐范围，与逐点损失对照，再单独检查真实间期误差。</p>
+<p class="sources"><a href="https://proceedings.mlr.press/v70/cuturi17a.html">PMLR 会刊全文</a> · <a href="https://arxiv.org/abs/1703.01541">arXiv 版本</a> · <a href="https://github.com/mblondel/soft-dtw">作者代码</a> · ARXIV:1703.01541</p>
+</section>
+</main>
+<footer class="footer"><a href="index.html">返回论文手记档案</a> · <a href="ai-paper-notes-2026-12-28.html">上一期</a></footer>
+</div>
+</body>
+</html>
