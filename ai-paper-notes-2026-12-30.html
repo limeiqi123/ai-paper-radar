@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>绊了一下，步态多久能恢复？｜AI 论文手记</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="腰部惯导怎样区分短暂扰动和持续偏离？再看儿童居家睡眠验证，为什么同一算法换个位置，整夜的结论就可能变。">
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>绊了一下，步态多久能恢复？</h1>
+<p class="dek">腰部惯导怎样区分短暂扰动和持续偏离？再看儿童居家睡眠验证，为什么同一算法换个位置，整夜的结论就可能变。</p>
+<div class="byline"><time datetime="2026-12-30">2026 年 12 月 30 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期目录</h2><ol>
+<li><a href="#fall-trajectory">腰部惯导 · 绊一下后有没有回到正常走路</a></li>
+<li><a href="#pediatric-placement">儿童睡眠 · 腕戴和髋戴要不要用同一套规则</a></li>
+<li><a href="#child-lstm">儿童睡醒 LSTM · 窗口分类与整夜偏差分开验</a></li>
+<li><a href="#ecg-tpeak">单导联 ECG · T 波时限的测量与验证边界</a></li>
+<li><a href="#cpc-har">经典迁移 · 用未来片段学运动信号表示</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p class="lead">做可穿戴告警时，峰值回答的是「刚才动得多大」，恢复曲线回答的是「后来有没有回到原来的状态」。睡眠评估也有类似差别：逐分钟分类分数不错，整夜醒了多久仍可能估错。本期把这两类指标放回原始对照里看。</p>
+<h2>精读 2 篇</h2>
+<section class="deep" id="fall-trajectory" data-paper-id="DOI:10.3390/electronics0004668440">
+<h3>都出现一个尖峰，怎么描述绊倒后的恢复？</h3>
+<p class="meta">Xue Wang、Adnan Al-Anbuky｜Electronics 16(1), 160 · 2027 年卷期，正式版 2026 年 12 月 29 日上线<br><span lang="en">Explainable Fall-Risk Movement Assessment with Temporal Deviation Analysis</span></p>
+<p>单个腰部惯导的窗口分类可以标出异常动作，但做事后复核时，还想知道身体有没有快速恢复。Wang 和 Al-Anbuky 把问题拆成两部分：原型以 50 Hz 采六轴惯导，在 4 秒滚动窗口上每约 400 毫秒输出一次评分；另用 KFall 完整试验回放，计算事件前后相对正常步行的偏离。原型只跑通数据流，本文的数值来自公开数据集。</p>
+<p>离线分析从每个窗口提取六轴的均值、标准差、峰值绝对值等 26 维特征。标准化参数只用训练受试者，计算当前向量距训练集中正常步行均值的欧氏距离，再做有界缩放。用 1 秒窗、0.1 秒步长形成偏离轨迹。以整段的最大偏离描述扰动强度，以事件后中位偏离减去事件前中位偏离描述残余。</p>
+<figure class="figure"><a href="assets/2026-12-30/fall-fig8.png" target="_blank" rel="noopener" aria-label="放大原文图 8"><img src="assets/2026-12-30/fall-fig8.png" alt="图 8A 对比 0.5、1、2、4 秒窗，图 8B 对照同一人的未摔倒踉跄与模拟绊倒。" loading="lazy"></a><figcaption>先看上图。0.5 秒曲线跟着单步跳动，2 秒和 4 秒平滑掉峰与恢复过程。再看下图橙线在冲击后回落，但仍高于事件前。横轴是窗口中心时刻。 Xue Wang、Adnan Al-Anbuky，<a href="https://www.mdpi.com/2079-9292/16/1/160">Explainable Fall-Risk Movement Assessment with Temporal Deviation Analysis</a>。<a href="https://www.mdpi.com/2079-9292/16/1/160#electronics-16-00160-f008">原文图 8</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。</figcaption></figure>
+<h4>回不到原水平，在多少人身上看得到？</h4>
+<p>在 7 名留出受试者的 KFall 试验中，有有效事后区间的 33 段未摔倒踉跄，残余偏离中位数约 <strong>−0.03</strong>；35 段模拟绊倒约 <strong>+0.27</strong>。每个受试者的中位差方向都一样。不过未跌倒试验缺少事件标签。把对齐点从角速度峰改成偏离峰，未跌倒组的中位数变为 <strong>+0.13</strong>。倒地后姿势也会抬高残余，论文去除与重力相关的特征后观察到这一效应减弱。</p>
+<figure class="figure"><a href="assets/2026-12-30/fall-fig9.png" target="_blank" rel="noopener" aria-label="放大原文图 9"><img src="assets/2026-12-30/fall-fig9.png" alt="图 9 按受试者显示事后残余偏离，连接每人两种条件的中位数。" loading="lazy"></a><figcaption>小点是一段试验，大点是这个人的中位数。对照每条连线，组间方向一致，个别试验仍跨过零线。纵轴是无量纲分数。 Xue Wang、Adnan Al-Anbuky，<a href="https://www.mdpi.com/2079-9292/16/1/160">Explainable Fall-Risk Movement Assessment with Temporal Deviation Analysis</a>。<a href="https://www.mdpi.com/2079-9292/16/1/160#electronics-16-00160-f009">原文图 9</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。</figcaption></figure>
+<h4>阈值在留出组上全对，换数据会怎样？</h4>
+<p>验证集选定峰值阈值 0.880。在这次按人留出的固定拆分，35 次模拟绊倒与 34 次踉跄全部分对。重做按人五折，在有有效事后区间的试验上，峰值规则的灵敏度 0.96、特异度 0.90。再把 KFall 的峰值阈值用到探索性的 SisFall 两类对照，120 次模拟跌倒都检出，120 次未跌倒踉跄里只判对 69 次。图 10 的灰带来自这组验证样本，换库需要重验阈值。</p>
+<figure class="figure"><a href="assets/2026-12-30/fall-fig10.png" target="_blank" rel="noopener" aria-label="放大原文图 10"><img src="assets/2026-12-30/fall-fig10.png" alt="图 10 横轴是峰值偏离，纵轴是事件后残余；比较 33 次未跌倒和 35 次模拟跌倒。" loading="lazy"></a><figcaption>看竖向灰带和水平虚点线。右上部是这次划分中的多数跌倒试验。因为图中需要纵轴残余，比只测峰值的分析少一个无完整事后区间的样本。 Xue Wang、Adnan Al-Anbuky，<a href="https://www.mdpi.com/2079-9292/16/1/160">Explainable Fall-Risk Movement Assessment with Temporal Deviation Analysis</a>。<a href="https://www.mdpi.com/2079-9292/16/1/160#electronics-16-00160-f010">原文图 10</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。</figcaption></figure>
+<blockquote class="sidenote"><strong>译读 · §5.4、图 9–10</strong><br>峰值已经很好地区分这两类模拟动作，残余阈值没有进一步提高区分效果。它留下的是另一类信息，即扰动后动作停在怎样的状态。</blockquote>
+<p><strong>可以做的对照。</strong>用有视频事件标签的数据，固定训练、验证和独立设备测试。并排比峰值、躯干倾角、峰值加残余三组，统计带同一时间预算的事件召回、每人每天误报和盲测恢复时间误差。若改为线上检测，改用只含历史数据的窗口，并把等待事后区间的延迟计入结果。这里的事件分析来自年轻人的模拟动作。</p>
+<p class="sources"><a href="https://www.mdpi.com/2079-9292/16/1/160">期刊全文</a> · <a href="https://sites.google.com/view/kfalldataset/home">KFall 数据项目</a> · DOI:10.3390/electronics0004668440</p>
+</section>
+<section class="deep" id="pediatric-placement" data-paper-id="DOI:10.1186/s12966-024-01590-x">
+<h3>同一个睡醒算法，从手腕挪到髋部会漏掉什么？</h3>
+<p class="meta">K. A. Meredith-Jones、J. J. Haszard、A. Graham-DeMello 等｜International Journal of Behavioral Nutrition and Physical Activity 21, 40 · 2024 年 4 月 16 日发表，6 月 8 日勘误<br><span lang="en">Validation of actigraphy sleep metrics in children aged 8 to 16 years: considerations for device type, placement and algorithms</span></p>
+<p>儿童活动监测数据常见手腕、髋部混用。Meredith-Jones 等让 137 名 8–16 岁参与者在家佩戴两类三轴加速度计，并做夜间多导睡眠监测（PSG）。ActiGraph 放手腕与髋部，Axivity 放手腕、下背部和大腿。11 个算法版本都拿去对照 PSG，包含 Sadeh、Cole–Kripke、Count-scaled 和按体位角变化找睡眠窗口的 HDCZA。</p>
+<p>表 3 用逐分钟比较。以睡眠为正类，灵敏度是该睡时有多常判睡，特异度是该醒时有多常判醒。主分析把两段 30 秒 PSG 合成 1 分钟，只要其中一段为醒，整分钟记醒。作者另外换成只要有一段睡就记睡，查看标签口径的影响。</p>
+<h4>固定设备和算法，只移一个位置</h4>
+<p>同款 ActiGraph 打开 Count-scaled，清醒召回从髋部的 <strong>56.8%</strong> 到腕部的 <strong>69.7%</strong>。换 HDCZA，同一比较是 <strong>85.9% 与 87.5%</strong>。前一套的佩戴位置差距更明显，也说明判断「腕戴更好」时要说明使用的算法和指标。</p>
+<figure class="figure"><a href="assets/2026-12-30/pediatric-placement.png" target="_blank" rel="noopener" aria-label="放大表 3 对照图"><img src="assets/2026-12-30/pediatric-placement.png" alt="用原文表 3 独立绘制的四个清醒召回及置信区间，比较 ActiGraph 腕戴和髋戴。" loading="lazy"></a><figcaption>看上排 Count-scaled 两条的距离，再看下排 HDCZA。细线是原报告的 95% 置信区间。 K. A. Meredith-Jones、J. J. Haszard、A. Graham-DeMello 等，<a href="https://link.springer.com/article/10.1186/s12966-024-01590-x">Validation of actigraphy sleep metrics in children aged 8 to 16 years: considerations for device type, placement and algorithms</a>。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11020269/#Tab3">原文表 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。根据表 3 数字独立绘制。</figcaption></figure>
+<h4>逐分钟得分较高，整夜醒了多久还会估错</h4>
+<p>图 1 固定在腕戴 Axivity 上，换两种算法。睡眠时段长度（SPT，从睡眠开始到结束的时段）的一致性界限，Count-scaled 为 <strong>−165 至 +172 分钟</strong>，HDCZA 为 <strong>−212 至 +250 分钟</strong>。换成入睡后清醒时长（WASO），两者界限都很宽，较长的 WASO 在图中常被低估。逐分钟分类的平均得分，无法替代每晚汇总指标对 PSG 的误差。</p>
+<figure class="figure"><a href="assets/2026-12-30/pediatric-fig1.jpg" target="_blank" rel="noopener" aria-label="放大原文图 1"><img src="assets/2026-12-30/pediatric-fig1.jpg" alt="原文图 1 的四张 Bland–Altman 图，展示腕戴 Axivity 的睡眠时段和入睡后清醒时长误差。" loading="lazy"></a><figcaption>上排是 SPT，下排是 WASO。先看红色虚线之间多宽，再看右下方长 WASO 的点多偏在哪一侧。纵轴差值单位是分钟。 K. A. Meredith-Jones、J. J. Haszard、A. Graham-DeMello 等，<a href="https://link.springer.com/article/10.1186/s12966-024-01590-x">Validation of actigraphy sleep metrics in children aged 8 to 16 years: considerations for device type, placement and algorithms</a>。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11020269/figure/Fig1/">原文图 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。</figcaption></figure>
+<blockquote class="sidenote"><strong>译读 · Results、表 3 与图 1</strong><br>腕戴通常保留更多能识别清醒的运动变化。选算法要看主要终点，尤其是睡眠时段和入睡后清醒时长的排序可能不同。勘误确认原表 5 中的一处算法名称应为 HDCZA。</blockquote>
+<p><strong>可以做的对照。</strong>在同一批儿童的同步腕部、髋部与 PSG 数据上，分别固定两种标签合并规则，各比较一次位置差异。每人每晚同时报清醒召回、总睡眠时长偏差和 WASO 一致性界限，另列夜间觉醒较多的样本。若打算用于长期家庭监测，再加多夜复测与非佩戴识别。</p>
+<p class="sources"><a href="https://link.springer.com/article/10.1186/s12966-024-01590-x">期刊全文</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11020269/">PMC 开放全文</a> · <a href="https://link.springer.com/article/10.1186/s12966-024-01608-4">期刊勘误</a> · DOI:10.1186/s12966-024-01590-x</p>
+</section>
+<h2>扫读 3 篇</h2>
+<section class="scan" id="child-lstm" data-paper-id="DOI:10.1093/sleep/zsag282">
+<h3>儿童数据训练后，整夜时长还会少估多少？</h3>
+<p class="meta">Pin-Wei Chen、Christopher Cielo、Jonathan A. Mitchell 等｜Sleep · 期刊论文，2026 年 10 月 24 日上线，11 月 30 日校订排版<br><span lang="en">The sleep–wake classification performance of pediatric-trained machine learning algorithms for raw accelerometer data</span></p>
+<p>65 名 5.3–17.7 岁儿童在实验室同步佩戴 GENEActiv 与 PSG。用 30 秒加速度窗提取频谱特征，再按人留一对照八种分类器。</p>
+<blockquote class="sidenote"><strong>译读 · Results、表 2</strong><br>本队列的局部—全局 LSTM 平衡准确率为 0.85，清醒特异度为 0.83，但每夜睡眠时长平均少估约 25 分钟。</blockquote>
+<p><strong>下载建议。</strong>做儿童原始加速度的睡醒基线，值得读预处理和表 2。复做时可在同一骨干上单独比较儿童、成人和混合训练数据，以估计年龄分布的影响。</p>
+<p class="sources"><a href="https://academic.oup.com/sleep/advance-article/doi/10.1093/sleep/zsag282/8996764">期刊全文</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42921813/">PubMed 摘要</a> · DOI:10.1093/sleep/zsag282</p>
+</section>
+<section class="scan" id="ecg-tpeak" data-paper-id="DOI:10.3390/jcm0004744616">
+<h3>T 峰到 T 末这段间期，换采集方式还能量准吗？</h3>
+<p class="meta">Federica Moscucci、Giorgio Pacifico、Eglantina Cela 等｜Journal of Clinical Medicine 16(1), 242 · 2027 年卷期，正式版 2026 年 12 月 29 日更新<br><span lang="en">A Single-Lead ECG Marker to Grade Short-Term Risk in Stage C Heart Failure</span></p>
+<p>在 116 名稳定期心衰门诊患者的 5 分钟 II 导联 ECG 上，比较复极特征与 90 天复合结局。T 峰到 T 末的平均间期在开发队列 AUC 约 0.90，共 19 个结局事件。</p>
+<blockquote class="sidenote"><strong>译读 · §3.3、表 6</strong><br>把这一特征加到 NT-proBNP 和 NYHA 分级，C 统计量由 0.81 到 0.85，增量的自助法 95% 区间为 0.00–0.12。另一个住院队列用的是不同的结局时间。</blockquote>
+<p><strong>下载建议。</strong>若研究单导联的波形时限值得读测量定义。到可穿戴数据上先做同步导联的 T 末重复性与质量分层，再谈风险验证。</p>
+<p class="sources"><a href="https://www.mdpi.com/2077-0383/16/1/242">期刊全文</a> · <a href="https://www.mdpi.com/2077-0383/16/1/242/notes">出版版本记录</a> · DOI:10.3390/jcm0004744616</p>
+</section>
+<section class="scan" id="cpc-har" data-paper-id="DOI:10.1145/3463506">
+<h3>用无标签训练数据，能不能先学会动作的时间结构？</h3>
+<p class="meta">Harish Haresamudram、Irfan Essa、Thomas Plötz｜Proceedings of the ACM on IMWUT 5(2) · 2021 年 6 月正式发表，arXiv 初版 2020 年 12 月 9 日<br><span lang="en">Contrastive Predictive Coding for Human Activity Recognition</span></p>
+<p>把曾用于语音潜在表征的对比预测编码迁到身体运动传感器。先用无标签流预训练表示，再用少量标注训练动作分类头。</p>
+<blockquote class="sidenote"><strong>译读 · Method / Contrastive Predictive Coding</strong><br>让前段上下文预测后续的潜在特征。在多个候选里找到真正邻接的后段，训练信号来自时间关系。</blockquote>
+<p><strong>下载建议。</strong>动作标签少时可以读方法和对照。迁到 PPG 质量时，负例若总来自不同用户或设备，模型可能只认出身份或采集配置；可加入同人同设备的负例，并按人留出验证。</p>
+<p class="sources"><a href="https://doi.org/10.1145/3463506">ACM 论文入口</a> · <a href="https://arxiv.org/abs/2012.05333">arXiv 版本</a> · <a href="https://github.com/harkash/contrastive-predictive-coding-for-har">作者代码</a> · DOI:10.1145/3463506</p>
+</section>
+</main>
+<a class="previous" href="ai-paper-notes-2026-12-29.html">上一期 · 12 月 29 日</a>
+<footer class="footer"><a href="index.html">AI 论文手记 · 查看全部期次</a></footer>
+</div>
+</body>
+</html>
