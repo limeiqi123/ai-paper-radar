@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>做睡眠预测，一晚的数据怎么切？｜AI 论文手记</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="同样看 240 分钟，睡眠呼吸暂停和低睡眠效率最合适的切法不同。再看心电与脑电融合后，少漏报了多少，又多报了多少。">
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>做睡眠预测，一晚的数据怎么切？</h1>
+<p class="dek">同样看 240 分钟，睡眠呼吸暂停和低睡眠效率最合适的切法不同。再看心电与脑电融合后，少漏报了多少，又多报了多少。</p>
+<div class="byline"><time datetime="2027-01-01">2027 年 1 月 1 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期目录</h2><ol>
+<li><a href="#sleep-context">睡眠预测 · 同样 240 分钟，连续看还是分段看</a></li>
+<li><a href="#ecg-eeg-fusion">心电 × 脑电 · 融合少漏报，多了多少误报</a></li>
+<li><a href="#sampling-adc">采样与量化 · 软件降采样和改硬件各说明什么</a></li>
+<li><a href="#sleep-rag">睡眠报告 · 引文看着相关，能不能支持结论</a></li>
+<li><a href="#parallel-wavegan">音频经典 · 多种 STFT 窗长怎样约束重建</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p class="lead">夜间信号可以切成短段分别打分，也可以把连续几小时一次交给模型。本文用一个固定时长的对照来挑窗长，再看另一个常见决策：加一路传感器后，告警是否真的更好用。</p>
+<h2>精读 2 篇</h2>
+<section id="sleep-context" class="deep" data-paper-id="arXiv:2612.46860">
+<h3>同样用 240 分钟，分成三段还是两段？</h3>
+<p class="meta">Boshra Khajehpiri、Fiona C. Baker、Massimiliano de Zambotti、Eric Granger、Mohamad Forouzanfar｜arXiv 预印本 v1 · 2026 年 12 月 29 日提交（UTC）<br><span lang="en">How Much of the Night Do You Need? Task-Specific Temporal Budgeting for Polysomnography Prediction with Foundation Models</span></p>
+<p>如果模型已经能对 30 秒睡眠片段打分，整晚取平均是否足够？Khajehpiri 等在四个 NSRR 队列中筛出约 16,350 次有效多导睡眠监测（PSG），每次记录至少 240 分钟，覆盖七种整夜级分类任务。低睡眠效率用总睡眠时间占卧床时间不到 85% 来定义；中重度呼吸暂停用 AHI ≥ 15 次/小时划分。每个任务只纳入有该标签的人。</p>
+<p>先冻结 SleepFM，把脑电及眼电、呼吸、心电和肌电表示交给下游模型。作者分别训练双向 LSTM、Transformer 和均值池化头，比较 30 秒至 240 分钟的六档窗长。推理时对同一人的不重叠时间窗分别打分，再平均概率。这里的 30 秒窗是给下游头的 30 秒表示，SleepFM 上游特征仍由 5 分钟信号块提取。</p>
+<h4>短窗多看几次，可以追回多少？</h4>
+<p>固定 Transformer 和减少通道的 PSG 配置，在每个窗长都用尽可用窗口。低睡眠效率的 AUROC 从 30 秒的 <strong>0.707</strong> 升到 240 分钟的 <strong>0.831</strong>。呼吸暂停从 0.753 升至 120 分钟的 0.857，240 分钟为 0.854。短窗聚合增加了覆盖，连续上下文依然影响结果。</p>
+<figure class="figure"><a href="assets/2027-01-01/sleep-window-scores.png" target="_blank" rel="noopener" aria-label="放大图片"><img src="assets/2027-01-01/sleep-window-scores.png" alt="低睡眠效率和中重度睡眠呼吸暂停的 AUROC，比较六档窗长。" loading="lazy"></a><figcaption>看蓝线到右端仍在升，橙线在 120 分钟附近变平。每个点都汇总该窗长下所有可用窗。 Boshra Khajehpiri、Fiona C. Baker、Massimiliano de Zambotti、Eric Granger、Mohamad Forouzanfar，<a href="https://arxiv.org/html/2612.46860v1">How Much of the Night Do You Need? Task-Specific Temporal Budgeting for Polysomnography Prediction with Foundation Models</a>。<a href="https://arxiv.org/html/2612.46860v1#S2.T1">原文表 1</a>。按原文表 1 数据独立绘制。</figcaption></figure>
+<h4>锁定总时长，再比较切法</h4>
+<p>表 4 把下游输入的总时长固定为 240 分钟。测试表格里的最佳组合，呼吸暂停是 <strong>80 分钟 × 3</strong>（AUROC 0.822），低睡眠效率是 <strong>120 分钟 × 2</strong>（0.768）。同一行的年龄组也是 120 分钟 × 2，肥胖分类则是 240 分钟 × 1。这是检验窗长和覆盖的对照。各模型实际延迟和显存还需要直接测量。</p>
+<figure class="figure"><a href="assets/2027-01-01/sleep-fixed-budget.png" target="_blank" rel="noopener" aria-label="放大图片"><img src="assets/2027-01-01/sleep-fixed-budget.png" alt="四项任务处理同样 240 分钟时，各自最佳的窗长、窗数和 AUROC。" loading="lazy"></a><figcaption>每行彩条都表示同样的总时长，分隔表示窗口边界。最右是各任务自己的 AUROC。 Boshra Khajehpiri、Fiona C. Baker、Massimiliano de Zambotti、Eric Granger、Mohamad Forouzanfar，<a href="https://arxiv.org/html/2612.46860v1">How Much of the Night Do You Need? Task-Specific Temporal Budgeting for Polysomnography Prediction with Foundation Models</a>。<a href="https://arxiv.org/html/2612.46860v1#S2.T4">原文表 4</a>。按原文表 4 数据独立绘制。</figcaption></figure>
+<blockquote class="sidenote"><strong>译读 · §2.5、表 4 与图 3–4</strong><br>在较小的总时长内，多段短窗可达到或超过单个较长窗。时长增加后，占优的配置随预测任务而变。</blockquote>
+<p><strong>可以做的对照。</strong>在腕部 PPG 和加速度记录中，固定测试人群、通道与总可用时长，比较三种分窗方案。让同一组窗口覆盖前半夜和后半夜，单列低质量片段较多的夜晚，同时报 AUROC、固定误报下的召回以及延迟。原文使用多导 PSG 和足够长的有效记录；低灌注和断续佩戴会改变可用窗数。</p>
+<p class="sources"><a href="https://arxiv.org/html/2612.46860v1">预印本全文</a> · <a href="https://arxiv.org/html/2612.46860v1#S2.F3">原文图 3</a> · <a href="https://arxiv.org/html/2612.46860v1#S2.F4">原文图 4</a> · <a href="https://arxiv.org/abs/2612.46860">arXiv 版本记录</a> · <a href="https://github.com/boshrakh95/NSRR-tools">作者代码</a> · <a href="https://sleepdata.org/">NSRR 数据入口</a> · arXiv:2612.46860</p>
+</section>
+<section id="ecg-eeg-fusion" class="deep" data-paper-id="DOI:10.3389/fphys.2026.2029596">
+<h3>心电、脑电一起用，少漏报的代价是多少？</h3>
+<p class="meta">Yilong Qin、Zhibo Zhao、Hang Wang、Chunchen Wang、Jing Dai、Zhijun Gao、Yang Liu、Yue Gong、Lu Wang、Xinsheng Cao、Lin Yang、Qin Yao｜Frontiers in Physiology 17 · 期刊正式版，2026 年 12 月 29 日发表<br><span lang="en">Modality-specific ECG–EEG fusion for detecting flight-induced spatial disorientation from autonomic and cross-density brain-network features</span></p>
+<p>做多传感器告警时，一个实用问题是多一路信号能不能在相同误报下找回更多事件。Qin 等在模拟飞行里同步采三导联 ECG 和 32 通道 EEG。30 名有飞行经验的健康男性进入分析。模型把五种已确认的空间定向障碍场景合为一类，与正常飞行比较。</p>
+<p>心电分支用 11 个心率及变异性特征训练随机森林。脑电分支从六档连接密度下的网络特征组成序列，交给小型 Transformer。两路各自给出正常和异常的概率，再用一个小型多层感知机融合。训练融合器时用外层训练折内部按人留出的概率，避免它只学会利用分支在训练样本上的高置信度。</p>
+<figure class="figure"><a href="assets/2027-01-01/fusion-fig3.png" target="_blank" rel="noopener" aria-label="放大图片"><img src="assets/2027-01-01/fusion-fig3.png" alt="两路单模态分类器分别输出概率，拼接后送入融合 MLP。" loading="lazy"></a><figcaption>从左往右看，进入融合的是两路的类别概率。B 是批次大小，图中的 4、8、2 分别标输入、隐藏和输出维数。 Yilong Qin、Zhibo Zhao、Hang Wang、Chunchen Wang、Jing Dai、Zhijun Gao、Yang Liu、Yue Gong、Lu Wang、Xinsheng Cao、Lin Yang、Qin Yao，<a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.2029596/full">Modality-specific ECG–EEG fusion for detecting flight-induced spatial disorientation from autonomic and cross-density brain-network features</a>。<a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.2029596/full#f3">原文图 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。将期刊图无损转为 PNG，保留完整图幅。</figcaption></figure>
+<h4>排序提高了，固定阈值会怎样？</h4>
+<p>按参与者分组做五折验证，表 9A 的折均 AUROC 为心电 0.912、脑电 0.920、融合 <strong>0.969</strong>。配对重采样支持融合的 AUROC 优势。融合相对脑电的平衡准确率差为 +0.028，95% CI −0.010 至 +0.066。图 10 采用汇总全部折外窗的口径，因此 AUROC 数字略有不同。</p>
+<figure class="figure"><a href="assets/2027-01-01/fusion-fig10.png" target="_blank" rel="noopener" aria-label="放大图片"><img src="assets/2027-01-01/fusion-fig10.png" alt="三种模型的折外 ROC、精确率召回曲线和概率校准曲线。" loading="lazy"></a><figcaption>中间图的虚线是正类窗所占的 83.3%，适合作为这个实验中的 PR-AUC 参照。右图看蓝线接近理想校准线的程度。 Yilong Qin、Zhibo Zhao、Hang Wang、Chunchen Wang、Jing Dai、Zhijun Gao、Yang Liu、Yue Gong、Lu Wang、Xinsheng Cao、Lin Yang、Qin Yao，<a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.2029596/full">Modality-specific ECG–EEG fusion for detecting flight-induced spatial disorientation from autonomic and cross-density brain-network features</a>。<a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.2029596/full#f10">原文图 10</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。将期刊图无损转为 PNG，保留完整图幅。</figcaption></figure>
+<p>阈值固定为 0.5 时，与脑电单路相比，融合把异常窗漏判从 <strong>182 降到 32</strong>，正常窗误判从 <strong>7 增到 29</strong>。60 秒窗每隔 10 秒滑一步，连续误判可能由同一次扰动产生。使用者看到几次告警，要计入防抖规则再算。</p>
+<figure class="figure"><a href="assets/2027-01-01/fusion-fig11.png" target="_blank" rel="noopener" aria-label="放大图片"><img src="assets/2027-01-01/fusion-fig11.png" alt="同一阈值下，心电、脑电与融合的折外混淆矩阵。" loading="lazy"></a><figcaption>比较中间和右图的左下角、右上角，分别是漏判和误判。括号内百分比以全部 864 个窗为分母。 Yilong Qin、Zhibo Zhao、Hang Wang、Chunchen Wang、Jing Dai、Zhijun Gao、Yang Liu、Yue Gong、Lu Wang、Xinsheng Cao、Lin Yang、Qin Yao，<a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.2029596/full">Modality-specific ECG–EEG fusion for detecting flight-induced spatial disorientation from autonomic and cross-density brain-network features</a>。<a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.2029596/full#f11">原文图 11</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。将期刊图无损转为 PNG，保留完整图幅。</figcaption></figure>
+<blockquote class="sidenote"><strong>译读 · Results、表 9A–B 与图 11</strong><br>融合在这批模拟器记录上提高了两类排序指标。设在同一个阈值时，灵敏度升高、特异度下降；阈值效应和模型区分能力需要分别查看。</blockquote>
+<p><strong>可以做的对照。</strong>把方法移到有同步 EEG 和 ECG 的可穿戴事件检测，先固定每小时可接受的误报次数，再比较单路与融合的事件级召回和延迟。另做一路接触不良的对照。这里的事件和飞行阶段绑定，且来自单一模拟器队列；换场景时需要单独检查模型是否学到阶段和动作线索。</p>
+<p class="sources"><a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2026.2029596/full">期刊全文与补充资料</a> · DOI:10.3389/fphys.2026.2029596</p>
+</section>
+<h2>扫读 3 篇</h2>
+<section id="sampling-adc" class="scan" data-paper-id="Preprints.org:202612.3567v1">
+<h3>用软件降采样，能替代真机低速采集吗？</h3>
+<p class="meta">Dumitru-Daniel Bonciog、Adriana Berdich、Valentin-Laurențiu Ordodi｜Preprints.org 范围综述预印本 v1 · 2026 年 12 月 31 日上线<br><span lang="en">Sampling Rate and ADC Resolution in Wearable Physiological Monitoring: A Scoping Review of ECG, PPG, EMG, EEG and EDA</span></p>
+<p>这篇综述整理了 ECG、PPG、EMG、EEG 和皮电的采样率与模数转换器位深证据，把从高采样率数据重新抽样和采集时实际改变设置分开看。</p>
+<blockquote class="sidenote"><strong>译读 · 摘要与纳入结果</strong><br>纳入 160 份报告，109 份涉及对高采样率记录降采样，只有 15 份在采集时比较了设置。证据来自单一数据库及引文追踪。</blockquote>
+<p><strong>下载建议。</strong>准备给硬件定规格时值得扫读。可先用软件试筛候选值，再用真机比较逐搏间期误差和丢拍，记录模拟滤波及量化变化。</p>
+<p class="sources"><a href="https://www.preprints.org/manuscript/202612.3567">预印本原文</a> · Preprints.org:202612.3567v1</p>
+</section>
+<section id="sleep-rag" class="scan" data-paper-id="arXiv:2612.47513">
+<h3>给睡眠报告加参考文献，再验一遍引用准不准</h3>
+<p class="meta">Young-Seok Kweon、Gi-Hwan Shin｜arXiv 预印本 v1 · 2026 年 12 月 30 日提交，作者注明 BCI 2027 已接收<br><span lang="en">xSleep-RAG: Retrieval-Augmented Generation for Explainable Sleep Foundation Models</span></p>
+<p>先用 SleepFM 输出睡眠与风险信息，再从 PubMed 检索文献，让生成模型带着引文解释。作者把文字相关性、引文支持度和最终预测拆开评分。</p>
+<blockquote class="sidenote"><strong>译读 · 表 II、IV</strong><br>取前五篇时，引文召回 79.40%，引文精度 60.92%。扩到十篇，召回为 80.34%，精度降到 49.12%。这些是论文的自动评估结果。</blockquote>
+<p><strong>下载建议。</strong>若在做可穿戴报告，值得读评估定义。可以让人工复核员逐句检查支持关系，尤其区分报道人群相关性的论文和能支持个人判断的证据。</p>
+<p class="sources"><a href="https://arxiv.org/abs/2612.47513">arXiv 原文与版本记录</a> · <a href="https://brain.korea.ac.kr/bci2027/">BCI 2027 会议官网</a> · arXiv:2612.47513</p>
+</section>
+<section id="parallel-wavegan" class="scan" data-paper-id="DOI:10.1109/ICASSP40776.2020.9053795">
+<h3>做波形去噪，一种频谱窗口够用吗？</h3>
+<p class="meta">Ryuichi Yamamoto、Eunwoo Song、Jae-Min Kim｜IEEE ICASSP 2020 正式论文 · arXiv 初版 2019 年 10 月 25 日，2020 年 2 月 6 日修订<br><span lang="en">Parallel WaveGAN: A Fast Waveform Generation Model Based on Generative Adversarial Networks with Multi-Resolution Spectrogram</span></p>
+<p>这篇语音生成经典把对抗损失与多分辨率短时傅里叶变换（STFT）损失结合，生成波形时同时约束多种时间尺度上的谱幅。</p>
+<blockquote class="sidenote"><strong>译读 · §3.2、公式 3–7</strong><br>改变 FFT 点数、窗长与帧移，从不同分辨率比较预测与参考的谱幅差，再合并这些损失。</blockquote>
+<p><strong>下载建议。</strong>做 ECG 或 PPG 去噪时可读 §3.2。先做时域损失、时域加单分辨率、时域加多分辨率三组。谱幅相似时，逐搏时间和局部波形仍可能偏移，需另测 R 峰或脉搏峰误差。</p>
+<p class="sources"><a href="https://doi.org/10.1109/ICASSP40776.2020.9053795">IEEE 会议论文</a> · <a href="https://arxiv.org/abs/1910.11480">开放全文</a> · <a href="https://r9y9.github.io/projects/pwg/">作者项目</a> · DOI:10.1109/ICASSP40776.2020.9053795</p>
+</section>
+</main>
+<a class="previous" href="ai-paper-notes-2026-12-31.html">上一期 · 12 月 31 日</a>
+<footer class="footer"><a href="index.html">AI 论文手记 · 查看全部期次</a></footer>
+</div>
+</body>
+</html>
