@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPG 少漏搏，逐搏时距也会更准吗？｜AI 论文手记</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="同一批前臂 PPG 换了滤波器，漏搏更少，已匹配心搏的间期误差却更大。另一篇用步态随访解释为什么要保留「预测不变」这个基线。">
+<style>:root{--ink:#222c30;--muted:#667277;--line:#d8ddde;--accent:#2b586b;--paper:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f5;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.86}a{color:var(--accent);text-underline-offset:3px}.page{max-width:720px;margin:auto;background:var(--paper);min-height:100vh;padding:0 28px 72px}.mast{padding:40px 0 0;border-top:5px solid #274c5d}.brand{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.12em}.mast h1{font-size:clamp(31px,7vw,43px);line-height:1.34;letter-spacing:-.035em;margin:20px 0 17px;color:#1b282e;font-weight:780}.dek{font-size:18px;line-height:1.65;color:#445359;margin:0 0 20px}.byline{font-size:12px;color:#798489;display:flex;flex-wrap:wrap;gap:7px 13px;padding:16px 0 20px;border-bottom:1px solid var(--line)}.lead{font-size:17px;margin-top:28px}.article p{font-size:16px;margin:15px 0 18px}.article h2{font-size:24px;line-height:1.42;margin:48px 0 18px;color:#1d3038;font-weight:760}.article h3{font-size:18px;margin:31px 0 12px;color:#223d47}.article strong{font-weight:760}.rule{height:1px;background:var(--line);margin:35px 0}.sidenote{border-left:3px solid #a3bbc1;padding:4px 0 4px 16px;color:#526268;font-size:15px;margin:20px 0}.sidenote b{color:#263d45}.paper-meta{padding:14px 0 0;font-size:13px;color:#657277}.paper-meta p{font-size:13px;margin:2px 0}.figure{margin:26px 0 28px}.figure img{display:block;width:100%;height:auto;border:1px solid #e5e8e8;background:#fff}.figure a{display:block;cursor:zoom-in}.figure figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:#737e81}.figure figcaption strong{color:#4e5c61}.figure-intro{font-size:13px;color:#617078;margin:2px 0 10px}.protocol{border-top:1px solid #aebbc0;border-bottom:1px solid #aebbc0;padding:17px 0;margin:26px 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center}.protocol .unit{font-size:13px;line-height:1.45}.protocol .unit strong{display:block;font-size:16px;color:#244b59}.protocol .arrow{color:#7e959c;font-size:19px}.protocol small{color:#6b797d;font-size:12px;display:block;margin-top:5px}.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 7px;border-top:2px solid #304b56;border-bottom:1px solid #a7b5ba}.table-note{font-size:12px;color:#758286;margin:0 0 18px}.paper-table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px;line-height:1.5}.paper-table th{text-align:left;white-space:nowrap;padding:12px 10px;color:#31464d;background:#f4f6f6;border-bottom:1px solid #bcc9ca}.paper-table td{padding:12px 10px;border-bottom:1px solid #e3e8e8;vertical-align:top}.paper-table tr:last-child td{border-bottom:0}.paper-table td:first-child{font-weight:700;min-width:142px}.paper-table .best{font-weight:800;color:#1d5569}.paper-table small{display:block;color:#758286;font-size:11px;font-weight:400}.number-note{display:flex;gap:15px;margin:26px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.number-note .num{flex:none;font-size:26px;line-height:1.2;font-weight:760;color:#274e5d;letter-spacing:-.02em}.number-note p{font-size:14px;margin:0}.term{background:#f2f5f5;border-bottom:1px solid #ccd9db;padding:0 3px}.takeaway{font-size:16px;border-left:3px solid #325e69;padding:11px 0 11px 18px;margin:25px 0;color:#304850}.takeaway strong{display:block;margin-bottom:3px}.read-list{padding-left:22px;margin:15px 0}.read-list li{margin:10px 0;padding-left:3px}.smallprint{font-size:13px!important;color:#6e7b80}.refs{margin-top:47px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#627177}.refs h2{font-size:17px;margin:0 0 10px}.refs p{font-size:13px;margin:6px 0}.refs a{overflow-wrap:anywhere}.footer{font-size:12px;color:#859093;margin-top:45px;padding-top:14px;border-top:1px solid #e5e8e9;text-align:center}@media(max-width:600px){body{background:#fff}.page{padding:0 20px 60px}.mast{padding-top:27px}.mast h1{font-size:32px}.dek{font-size:16px}.article h2{font-size:22px;margin-top:42px}.article p{font-size:16px}.protocol{grid-template-columns:1fr;gap:3px}.protocol .arrow{transform:rotate(90deg);width:25px;text-align:center;font-size:17px}.number-note{gap:11px}.number-note .num{font-size:23px}}@media(max-width:360px){.page{padding-left:17px;padding-right:17px}.mast h1{font-size:29px}} .edition-nav{border-block:1px solid #d8ddde;padding:14px 0 18px;margin:25px 0 31px}.edition-nav h2{font-size:16px;margin:0 0 5px}.edition-nav ol{padding-left:23px;margin:5px 0}.edition-nav li{margin:4px 0;font-size:14px}.edition-nav a{padding:4px 0}.article h3{font-size:23px;line-height:1.45}.article section+section{margin-top:42px;border-top:1px solid #e4e8e8;padding-top:10px}.article .meta,.article .sources{color:#526770;font-size:13px;line-height:1.7}.article .sidenote{font-size:15px}.article figure{margin:24px 0}.article figure img{display:block;width:100%;height:auto;border:1px solid #d9e2e5}.article figcaption{font-size:13px;margin-top:10px;color:#566b74}.previous{display:inline-block;margin:22px 0 0;font-size:14px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:white;padding:8px} .article h4{font-size:17px;margin:25px 0 7px;color:#264b57}.article figure figcaption a{display:inline;cursor:pointer}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="page">
+<header class="mast">
+<div class="brand">AI 论文手记 / 生理信号与可穿戴</div>
+<h1>PPG 少漏搏，逐搏时距也会更准吗？</h1>
+<p class="dek">同一批前臂 PPG 换了滤波器，漏搏更少，已匹配心搏的间期误差却更大。另一篇用步态随访解释为什么要保留「预测不变」这个基线。</p>
+<div class="byline"><time datetime="2027-01-02">2027 年 1 月 2 日</time><span>2 篇精读 · 3 篇扫读</span></div>
+</header>
+<nav class="edition-nav" aria-label="本期目录"><h2>本期目录</h2><ol>
+<li><a href="#ppg-beat-tradeoff">前臂 PPG · 逐搏误差要不要计入漏搏</a></li>
+<li><a href="#gait-change-reference">IMU 步态 · 新病种和随访变化分别怎么验</a></li>
+<li><a href="#damping-timing">PPG 模态 · 去掉波形以后，阻尼还在吗</a></li>
+<li><a href="#physio-validation-units">ECG、BVP、EDA · 窗口足够多时，统计单位怎么定</a></li>
+<li><a href="#vicreg-signal">图像经典 · 不造负样本，怎样防止表示塌缩</a></li>
+</ol></nav>
+<main id="main" class="article">
+<p class="lead">PPG 滤波后可以多找回一些心搏，找回来的间期精度还要另测。步态模型也有两个不同问题：能否给新病种打分，能否量出同一个人变了多少。今天读这两组对照。</p>
+<h2>精读 2 篇</h2>
+<section id="ppg-beat-tradeoff" class="deep" data-paper-id="DOI:10.3390/s26206636">
+<h3>多找出几个峰，为什么匹配后的间期反而更不准？</h3>
+<p class="meta">Matteo Ricci、Daniel Suárez、Vicente Bertomeu-González、Arturo Martínez-Rodrigo、Raúl Alcaraz、José J. Rieta｜Sensors 26(20), 6636 · 期刊正式版，2026 年 10 月 20 日发表<br><span lang="en">A Novel Cluster-Based Approach for PPG Signal Preprocessing: Motion Artifact Filtering and Ambient Light Correction</span></p>
+<p>给可穿戴 PPG 做运动去噪，常会用同步 ECG 查两件事：有没有找到对应的脉搏，以及找到了以后间期差多少。Ricci 等用戴在前臂的 Polar Verity Sense，把三路绿光 PPG 平均成一条 55 Hz 波形。每 10 秒用加速度幅值的标准差和偏度聚成三种活动状态，同时从环境光通道计算接触质量指标。用这两类信息选 Sym4 小波去噪的阈值。环境光负责判定窗的可靠性，波形处理仍在 PPG 上完成。</p>
+<figure class="figure"><a href="assets/2027-01-02/ppg-fig3.png" target="_blank" rel="noopener" aria-label="放大图片"><img src="assets/2027-01-02/ppg-fig3.png" alt="PPG、三轴加速度和环境光进入预处理的流程图。" loading="lazy"></a><figcaption>看两条从下方接入滤波器的箭头。加速度给运动标签，环境光给可靠性标志。 Matteo Ricci、Daniel Suárez、Vicente Bertomeu-González、Arturo Martínez-Rodrigo、Raúl Alcaraz、José J. Rieta，<a href="https://www.mdpi.com/1424-8220/26/20/6636">A Novel Cluster-Based Approach for PPG Signal Preprocessing: Motion Artifact Filtering and Ambient Light Correction</a>。<a href="https://www.mdpi.com/1424-8220/26/20/6636#sensors-26-06636-f003">原文图 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。</figcaption></figure>
+<h4>把漏搏算进误差，排名会变</h4>
+<p>参数用 8 人的记录确定，同一套峰检测器在 27 名留出者上比较各滤波方案。在计入漏搏的间期误差里，一个漏配会被赋相应 R–R 间期那么大的误差。按人汇总时，聚类小波的召回从带通的 0.91 增至 <strong>1.00</strong>，这项误差从 <strong>181.2 降到 128.0 毫秒</strong>。同时，峰值阳性预测值从 1.00 降到 0.92。限在成功匹配的心搏里，间期误差从带通的 <strong>24.6 升到 38.7 毫秒</strong>。训练选阈值时已经纳入漏搏代价。</p>
+<figure class="figure"><a href="assets/2027-01-02/ppg-fig17.png" target="_blank" rel="noopener" aria-label="放大图片"><img src="assets/2027-01-02/ppg-fig17.png" alt="同一个 5 秒片段对比聚类小波与带通、固定小波和自适应滤波。" loading="lazy"></a><figcaption>先看左图 7 秒附近两种滤波结果上的三角标记，再对照 ECG 的竖虚线。作者特意选了方法差异较大的半段用于说明。 Matteo Ricci、Daniel Suárez、Vicente Bertomeu-González、Arturo Martínez-Rodrigo、Raúl Alcaraz、José J. Rieta，<a href="https://www.mdpi.com/1424-8220/26/20/6636">A Novel Cluster-Based Approach for PPG Signal Preprocessing: Motion Artifact Filtering and Ambient Light Correction</a>。<a href="https://www.mdpi.com/1424-8220/26/20/6636#sensors-26-06636-f017">原文图 17</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。</figcaption></figure>
+<h4>滤掉的能量有多少属于脉搏？</h4>
+<p>作者把 0.5–3 Hz 当有效频带。骤降的带外噪声之外，聚类小波连这段的能量也下降了 41.0%（27 人的中位数）。被抑制的低频小波分量与有效带重叠到约 0.86 Hz，对低心率和形态分析尤其值得另查。表 11 里，静息或低活动窗的已检心搏时距误差，带通为 19.3 毫秒，聚类小波为 32.4 毫秒。</p>
+<figure class="figure"><a href="assets/2027-01-02/ppg-fig18.png" target="_blank" rel="noopener" aria-label="放大图片"><img src="assets/2027-01-02/ppg-fig18.png" alt="汇总比较四种滤波前后的有效带能量和带外能量。" loading="lazy"></a><figcaption>蓝柱看有效频带，红柱看带外。纵轴是对数刻度。图中是先汇总能量再算，逐人中位数请对照原文表 8。 Matteo Ricci、Daniel Suárez、Vicente Bertomeu-González、Arturo Martínez-Rodrigo、Raúl Alcaraz、José J. Rieta，<a href="https://www.mdpi.com/1424-8220/26/20/6636">A Novel Cluster-Based Approach for PPG Signal Preprocessing: Motion Artifact Filtering and Ambient Light Correction</a>。<a href="https://www.mdpi.com/1424-8220/26/20/6636#sensors-26-06636-f018">原文图 18</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。原图未改动。</figcaption></figure>
+<blockquote class="sidenote"><strong>译读 · §3.3、表 9–11</strong><br>对运动中的逐搏检测，把漏搏计入评分后，按运动和接触条件设阈值有优势。在已检心搏上，参考带通和 NLMS 自适应滤波的时距更精确。</blockquote>
+<p><strong>可以做的对照。</strong>在同步腕部 PPG–ECG 上，冻结峰匹配规则，按静息、摆臂、接触不稳分层，对照滤波前后召回、阳性预测值、匹配后的间期误差和低心率波形保留率。原文是前臂单设备的日常活动记录，未做跑步等结构化运动。腕戴设备若没有独立环境光通道，接触判定也要重新验证。</p>
+<p class="sources"><a href="https://www.mdpi.com/1424-8220/26/20/6636">期刊全文</a> · <a href="https://www.mdpi.com/1424-8220/26/20/6636#sensors-26-06636-t009">逐搏验证表 9</a> · <a href="https://www.mdpi.com/1424-8220/26/20/6636#sensors-26-06636-t011">按运动分层的表 11</a> · DOI:10.3390/s26206636</p>
+</section>
+<section id="gait-change-reference" class="deep" data-paper-id="DOI:10.1038/s41598-026-84041-w">
+<h3>随访分数变了，模型能赢过「预测不变」吗？</h3>
+<p class="meta">Jingtao Li、Boyi Wei、Yuzhu Jin｜Scientific Reports · 已接收论文在线版，2026 年 12 月 14 日上线<br><span lang="en">Evaluating IMU-based gait impairment models across pathologies and repeated visits</span></p>
+<p>给康复随访做步态评分时，一套模型可能区分不同严重程度，仍难追踪个人进退。Li 等整理了七种病理和健康对照共 260 人、1,356 次惯导试验。以五级视觉步态评分（VGA）为参照，从四个佩戴位置提取时空和波形特征，并汇总到每人的每次评估。文中比较了线性、序数和树模型，再用结合两类特征的 Extra Trees 做主要验证对照。</p>
+<h4>先配平开发集，再留出一个病种</h4>
+<p>原协议比较按人交叉验证和整病种留出（LOPO）。Extra Trees 跨病种的 MAE 增量，在 TechnoConcept 为 0.037 级、XSens 为 0.145 级。但两个协议可用的开发样本数量和评分构成都有变化。作者在相同测试患者上，再造两份人数、VGA 各等级数量一致的开发集，一份含该病种，一份不含。30 组划分的平均差分别缩到 <strong>0.013 和 0.018 级</strong>。</p>
+<figure class="figure"><a href="assets/2027-01-02/gait-matched-gap.png" target="_blank" rel="noopener" aria-label="放大图片"><img src="assets/2027-01-02/gait-matched-gap.png" alt="对照原协议与配平训练集，两种 IMU 下的 MAE 差值。" loading="lazy"></a><figcaption>看每组两根柱的距离。两种设计涉及不同训练池，差值缩小只能提示训练构成值得控制。原图还给出重拟合区间。 Jingtao Li、Boyi Wei、Yuzhu Jin，<a href="https://www.nature.com/articles/s41598-026-84041-w">Evaluating IMU-based gait impairment models across pathologies and repeated visits</a>。<a href="https://www.nature.com/articles/s41598-026-84041-w.pdf#page=9">原文图 5</a>。按图 5 及补充表 S16–S17 的数字独立绘制。</figcaption></figure>
+<p>原协议在重采样受试者后重新拟合模型，两设备 95% 区间都跨零。LOPO 的预测对实际等级回归斜率约 0.45 和 0.48，高低等级的预测被拉近。比较排序能力时，还得看整个量表上的校准。</p>
+<h4>看所有随访者时，改变的信号被什么抵消？</h4>
+<p>取 53 名有重复评分的参与者，比较首末两次的变化量。模型的平均绝对误差为 <strong>0.479 级</strong>，统一预测变化为零是 <strong>0.434 级</strong>。若只留评分变化的 19 人，结果变成 0.762 对 1.211 级。34 人两次的人工等级一样，用恒定基线自然是零误差。要判断模型看到的细小变化有没有意义，还得有更细的独立参照。</p>
+<figure class="figure"><a href="assets/2027-01-02/gait-followup.png" target="_blank" rel="noopener" aria-label="放大图片"><img src="assets/2027-01-02/gait-followup.png" alt="比较全体和评分改变子组中模型及预测不变的随访误差。" loading="lazy"></a><figcaption>看蓝柱与橙柱的相对长短怎样随分母改变。实际应用前往往还不知道谁会变，应首先报告全体结果。 Jingtao Li、Boyi Wei、Yuzhu Jin，<a href="https://www.nature.com/articles/s41598-026-84041-w">Evaluating IMU-based gait impairment models across pathologies and repeated visits</a>。<a href="https://www.nature.com/articles/s41598-026-84041-w.pdf#page=8">原文图 4c</a>。按图 4c 和补充表 S13 的数字独立绘制。</figcaption></figure>
+<blockquote class="sidenote"><strong>译读 · Discussion、图 4–5</strong><br>病种留出也改变了开发集规模和等级分布。随访中，模型相对零变化基线的误差优势只出现在评分确实改变的子组。</blockquote>
+<p><strong>可以做的对照。</strong>在自己的多病种队列保留三套测评：按人留出、整病种留出、开发集配平后的病种留出。随访按全体比较模型和零变化，再按设备及复测间隔列结果。若只有一次人工打分，可在有重复评分的子集估计评分者之间及同一评分者的误差。</p>
+<p class="sources"><a href="https://www.nature.com/articles/s41598-026-84041-w">期刊原文</a> · <a href="https://doi.org/10.6084/m9.figshare.28806086">开放数据与原始说明</a> · DOI:10.1038/s41598-026-84041-w</p>
+</section>
+<h2>扫读 3 篇</h2>
+<section id="damping-timing" class="scan" data-paper-id="Preprints.org:202612.3563v1">
+<h3>只保留 ECG 心搏时间，能复现 PPG 的阻尼指标吗？</h3>
+<p class="meta">Anirban Dutta｜Preprints.org · 预印本 v1，2026 年 12 月 31 日上线<br><span lang="en">Cardiac-Mode Damping Estimated by NExT-DMD Primarily Reflects Beat Timing: Open-Data Evidence from PPG, fNIRS and Arterial Pressure</span></p>
+<p>用自然激励技术和动态模态分解估计心动模式的阻尼，再用仅保留 ECG 心搏时刻的脉冲序列做对照。问题是，估出来的阻尼里有多少信息来自心搏时间。</p>
+<blockquote class="sidenote"><strong>译读 · 摘要结果</strong><br>在 297 人的主要比较中，ECG 定时构造的脉冲序列与指端 PPG 阻尼的 Spearman ρ 为 0.93（95% CI 0.89–0.95）。改成周期性心搏，ρ 降到 0.43。</blockquote>
+<p><strong>下载建议。</strong>做 PPG 模态特征或血管指标时值得看。可以先用同一人的等间隔与真实间期脉冲序列做负对照，再问原波形还有多少独立贡献。</p>
+<p class="sources"><a href="https://www.preprints.org/manuscript/202612.3563">预印本原文</a> · Preprints.org:202612.3563v1</p>
+</section>
+<section id="physio-validation-units" class="scan" data-paper-id="DOI:10.1016/j.bspc.2026.111435">
+<h3>一份生理信号拆成很多窗，统计上能当多少人？</h3>
+<p class="meta">Junyi Lin、Zhengping Wu｜Biomedical Signal Processing and Control 129(B) · 期刊正式版，2027 年 1 月 1 日卷期<br><span lang="en">From reproducible processing to valid inference: A role-specific framework across open ECG, BVP, and EDA datasets</span></p>
+<p>用三个开放数据集分开考察心率变异性年龄差异、跨信号的特征解释和穿戴特征能否提取，强调每个研究问题要有自己的分析单位和参照。</p>
+<blockquote class="sidenote"><strong>译读 · 摘要结果</strong><br>在 40 人的 Fantasia ECG 中，按受试者比较能够复现年龄组 HRV 差异。把重复窗都当独立样本，所得显著性会大幅夸张。</blockquote>
+<p><strong>下载建议。</strong>正在设计统计检验时值得读。对于同一人的多窗记录，可按人聚合或按人重采样。没有同步参照时，把穿戴 PRV 的提取成功率和与 ECG 的一致性分别报告。</p>
+<p class="sources"><a href="https://www.sciencedirect.com/science/article/pii/S1746809426019932">期刊摘要与原文入口</a> · <a href="https://physionet.org/content/fantasia/1.0.0/">Fantasia 数据</a> · DOI:10.1016/j.bspc.2026.111435</p>
+</section>
+<section id="vicreg-signal" class="scan" data-paper-id="arXiv:2105.04906">
+<h3>同一段信号做两种增强，怎样避免编码器只输出常量？</h3>
+<p class="meta">Adrien Bardes、Jean Ponce、Yann LeCun｜ICLR 2022 正式论文 · arXiv 初版 2021 年 5 月 11 日，v3 于 2022 年 1 月 28 日<br><span lang="en">VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning</span></p>
+<p>图像自监督经典。同一图像的两个视图在表示空间里拉近，同时在批次上维持每一维的变化，并压低不同维度的协方差。</p>
+<blockquote class="sidenote"><strong>译读 · §4.1、公式 1–6</strong><br>不变项约束同一样本的两种表示。方差项给每一维设下限，协方差项减少维度之间的冗余。</blockquote>
+<p><strong>下载建议。</strong>做跨设备 PPG 表征值得读。可用同步设备的短窗做正对，按人和设备外测。若一味拉近不同压力、波长的形态，可能丢掉任务要测的波形信息。</p>
+<p class="sources"><a href="https://openreview.net/pdf?id=xm6YD62D1Ub">ICLR 论文</a> · <a href="https://arxiv.org/abs/2105.04906">arXiv 版本</a> · <a href="https://github.com/facebookresearch/vicreg">作者代码</a> · arXiv:2105.04906</p>
+</section>
+</main>
+<a class="previous" href="ai-paper-notes-2027-01-01.html">上一期 · 1 月 1 日</a>
+<footer class="footer"><a href="index.html">AI 论文手记 · 查看全部期次</a></footer>
+</div>
+</body>
+</html>
